@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 04:18+0000\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-10-06 20:48+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -226,8 +226,8 @@ msgstr "حالت فعلی ایمپورت‌های تنبل را دریافت م�
 msgid "This function always returns ``0``."
 msgstr "این تابع همیشه ``0`` را برمی‌گرداند."
 
-msgid "Sets the current lazy imports filter. The *filter* should be a callable that will receive ``(importing_module_name, imported_module_name, [fromlist])`` when an import can potentially be lazy. The ``imported_module_name`` value is the resolved module name, so ``lazy from .spam import eggs`` passes ``package.spam``. The callable must return ``True`` if the import should be lazy and ``False`` otherwise."
-msgstr "فیلتر ایمپورت تنبل فعلی را تنظیم می‌کند. *filter* باید یک شیء قابل فراخوانی باشد که هنگامی که یک ایمپورت بالقوه می‌تواند تنبل باشد، ``(importing_module_name, imported_module_name, [fromlist])`` را دریافت کند. مقدار ``imported_module_name`` نام ماژول حل‌شده است؛ بنابراین، ``lazy from .spam import eggs`` مقدار ``package.spam`` را ارسال می‌کند. شیء قابل فراخوانی باید در صورتی که ایمپورت باید تنبل باشد، ``True`` و در غیر این صورت ``False`` برگرداند."
+msgid "Set the lazy import filter for the current interpreter. The *filter* must be a callable, ``NULL``, or :c:data:`Py_None`. Use ``NULL`` or :c:data:`Py_None` to clear the filter. The callable receives three positional arguments: ``(importing_module_name, imported_module_name, fromlist)``. See :func:`sys.set_lazy_imports_filter` for the arguments and filter behavior."
+msgstr ""
 
 msgid "Return ``0`` on success and ``-1`` with an exception set otherwise."
 msgstr "در صورت موفقیت ``0`` و در غیر این صورت، در حالی که یک استثنا تنظیم شده است، ``-1`` را برمی‌گرداند."
@@ -235,11 +235,13 @@ msgstr "در صورت موفقیت ``0`` و در غیر این صورت، در �
 msgid "Enumeration of possible lazy import modes."
 msgstr "شمارش حالت‌های ممکن برای ایمپورت تنبل."
 
-msgid "Respect the ``lazy`` keyword in source code. This is the default mode."
+#, fuzzy
+#| msgid "Respect the ``lazy`` keyword in source code. This is the default mode."
+msgid "Respect :keyword:`lazy` and :attr:`module.__lazy_modules__`. This is the default mode."
 msgstr "احترام به کلیدواژه‌ی ``lazy`` در کد منبع. این حالت پیش‌فرض است."
 
-msgid "Make all imports lazy by default."
-msgstr "تنظیم تمام ایمپورت‌ها به حالت تنبل به صورت پیش‌فرض."
+msgid "Make eligible module-scope imports lazy by default. See the :ref:`lazy import restrictions <lazy-imports>`."
+msgstr ""
 
 msgid "This function is a building block that enables embedders to implement the :py:meth:`~importlib.abc.Loader.create_module` step of custom static extension importers (e.g. of statically-linked extensions)."
 msgstr "این تابع یک بلوک ساختاری است که به تعبیه‌کنندگان امکان می‌دهد مرحله‌ی :py:meth:`~importlib.abc.Loader.create_module` مربوط به ایمپورت‌کننده‌های افزونه‌ی استاتیک سفارشی (مانند افزونه‌های پیوندیافته‌ی ایستا) را پیاده‌سازی کنند."
@@ -294,6 +296,12 @@ msgstr "کامپایل"
 
 msgid "freeze utility"
 msgstr "ابزار انجماد (freeze)"
+
+#~ msgid "Sets the current lazy imports filter. The *filter* should be a callable that will receive ``(importing_module_name, imported_module_name, [fromlist])`` when an import can potentially be lazy. The ``imported_module_name`` value is the resolved module name, so ``lazy from .spam import eggs`` passes ``package.spam``. The callable must return ``True`` if the import should be lazy and ``False`` otherwise."
+#~ msgstr "فیلتر ایمپورت تنبل فعلی را تنظیم می‌کند. *filter* باید یک شیء قابل فراخوانی باشد که هنگامی که یک ایمپورت بالقوه می‌تواند تنبل باشد، ``(importing_module_name, imported_module_name, [fromlist])`` را دریافت کند. مقدار ``imported_module_name`` نام ماژول حل‌شده است؛ بنابراین، ``lazy from .spam import eggs`` مقدار ``package.spam`` را ارسال می‌کند. شیء قابل فراخوانی باید در صورتی که ایمپورت باید تنبل باشد، ``True`` و در غیر این صورت ``False`` برگرداند."
+
+#~ msgid "Make all imports lazy by default."
+#~ msgstr "تنظیم تمام ایمپورت‌ها به حالت تنبل به صورت پیش‌فرض."
 
 #~ msgid "If the spec's name is dotted and *initfunc* creates the module using only the last component of the name, the module's :attr:`~module.__name__` is set to the full name from the spec."
 #~ msgstr "اگر نام مشخصات (spec) نقطه‌گذاری‌شده باشد و *initfunc* ماژول را فقط با استفاده از آخرین جزء نام ایجاد کند، مقدار :attr:`~module.__name__` ماژول روی نام کامل مشخصات تنظیم می‌شود."

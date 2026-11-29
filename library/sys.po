@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 04:11+0000\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-09-12 18:39+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -631,13 +631,17 @@ msgstr "مقدار فعلی :ref:`محدودیت طول تبدیل عدد صحی
 msgid "Returns the current lazy imports mode as a string."
 msgstr "حالت فعلی ایمپورت‌های تنبل (lazy imports) را به شکل یک رشته برمی‌گرداند."
 
-msgid "``\"normal\"``: Only imports explicitly marked with the ``lazy`` keyword are lazy"
-msgstr "``\"normal\"``: فقط ایمپورت‌هایی که صراحتاً با کلیدواژه‌ی ``lazy`` مشخص شده‌اند، تنبل هستند"
+msgid "``\"normal\"``: Respect :keyword:`lazy` and :attr:`module.__lazy_modules__`. This is the default mode."
+msgstr ""
 
-msgid "``\"all\"``: All top-level imports are potentially lazy"
+#, fuzzy
+#| msgid "``\"all\"``: All top-level imports are potentially lazy"
+msgid "``\"all\"``: Make all eligible module-scope imports potentially lazy."
 msgstr "``\"all\"``: تمام ایمپورت‌های سطح بالا به طور بالقوه تنبل هستند"
 
-msgid "See also :func:`set_lazy_imports` and :pep:`810`."
+#, fuzzy
+#| msgid "See also :func:`set_lazy_imports` and :pep:`810`."
+msgid "See also :func:`set_lazy_imports` and :ref:`lazy-imports`."
 msgstr "همچنین نگاه کنید به :func:`set_lazy_imports` و :pep:`810`."
 
 msgid "Returns the current lazy imports filter function, or ``None`` if no filter is set."
@@ -1206,11 +1210,13 @@ msgstr "پرچم‌هایی را که مفسر برای فراخوانی‌ها�
 msgid "Set the :ref:`integer string conversion length limitation <int_max_str_digits>` used by this interpreter. See also :func:`get_int_max_str_digits`."
 msgstr ":ref:`محدودیت طول تبدیل عدد صحیح به رشته <int_max_str_digits>` را که این مفسر از آن استفاده می‌کند، تنظیم کنید. همچنین :func:`get_int_max_str_digits` را ببینید."
 
-msgid "Sets the global lazy imports mode. The *mode* parameter must be one of the following strings:"
+#, fuzzy
+#| msgid "Sets the global lazy imports mode. The *mode* parameter must be one of the following strings:"
+msgid "Set the lazy import mode for the current interpreter. The *mode* parameter must be one of these strings:"
 msgstr "حالت سراسری ایمپورت‌های تنبل را تنظیم می‌کند. پارامتر *mode* باید یکی از رشته‌های زیر باشد:"
 
-msgid "``\"all\"``: All top-level imports become potentially lazy"
-msgstr "``\"all\"``: تمام ایمپورت‌های سطح بالا به طور بالقوه تنبل می‌شوند"
+msgid "The :ref:`lazy import restrictions <lazy-imports>` also apply in ``\"all\"`` mode. A mode change applies to subsequent import statements. It does not resolve lazy import proxies from earlier statements."
+msgstr ""
 
 msgid "This function is intended for advanced users who need to control lazy imports across their entire application. Library developers should generally not use this function as it affects the runtime execution of applications."
 msgstr "این تابع برای کاربران پیشرفته‌ای در نظر گرفته شده است که نیاز دارند ایمپورت‌های تنبل را در سرتاسر برنامه‌ی خود کنترل کنند. توسعه‌دهندگان کتابخانه‌ها به‌طور کلی نباید از این تابع استفاده کنند زیرا روی اجرای ران‌تایم برنامه‌ها تأثیر می‌گذارد."
@@ -1218,7 +1224,9 @@ msgstr "این تابع برای کاربران پیشرفته‌ای در نظ�
 msgid "In addition to the mode, lazy imports can be controlled via the filter provided by :func:`set_lazy_imports_filter`."
 msgstr "علاوه بر حالت، ایمپورت‌های تنبل را می‌توان از طریق فیلتر ارائه‌شده توسط :func:`set_lazy_imports_filter` کنترل کرد."
 
-msgid "See also :func:`get_lazy_imports` and :pep:`810`."
+#, fuzzy
+#| msgid "See also :func:`get_lazy_imports` and :pep:`810`."
+msgid "See also :func:`get_lazy_imports` and :ref:`lazy-imports`."
 msgstr "همچنین نگاه کنید به :func:`get_lazy_imports` و :pep:`810`."
 
 msgid "Sets the lazy imports filter callback. The *filter* parameter must be a callable or ``None`` to clear the filter."
@@ -1227,8 +1235,12 @@ msgstr "کال‌بک فیلتر ایمپورت‌های تنبل را تنظی�
 msgid "The filter function is called for every potentially lazy import to determine whether it should actually be lazy. It should have the following signature::"
 msgstr "تابع فیلتر برای هر ایمپورتِ به طور بالقوه تنبلی فراخوانی می‌شود تا مشخص شود که آیا واقعاً باید تنبل باشد یا خیر. این تابع باید امضای زیر را داشته باشد::"
 
+#, fuzzy
+#| msgid ""
+#| "def filter(importing_module: str, imported_module: str,\n"
+#| "           fromlist: tuple[str, ...] | None) -> bool"
 msgid ""
-"def filter(importing_module: str, imported_module: str,\n"
+"def filter(importing_module: str | None, imported_module: str,\n"
 "           fromlist: tuple[str, ...] | None) -> bool"
 msgstr ""
 "def filter(importing_module: str, imported_module: str,\n"
@@ -1237,7 +1249,9 @@ msgstr ""
 msgid "The function is called with three positional arguments:"
 msgstr "این تابع با سه آرگومان جایگاهی فراخوانی می‌شود:"
 
-msgid "*importing_module* is the name of the module doing the import"
+#, fuzzy
+#| msgid "*importing_module* is the name of the module doing the import"
+msgid "*importing_module* is the name of the module that executes the import, or ``None`` if its globals do not contain ``__name__``"
 msgstr "*importing_module* نام ماژولی است که ایمپورت را انجام می‌دهد"
 
 msgid "*imported_module* is the resolved name of the module being imported (for example, ``lazy from .spam import eggs`` passes ``package.spam``)"
@@ -1249,10 +1263,15 @@ msgstr "*fromlist* تاپل نام‌هایی است که در حال ایمپو
 msgid "The filter should return ``True`` to allow the import to be lazy, or ``False`` to force an eager import."
 msgstr "این فیلتر باید برای مجاز کردن تنبلی ایمپورت، مقدار ``True`` را برگرداند، یا برای وادار کردن به ایمپورت مشتاقانه، مقدار ``False`` را برگرداند."
 
+msgid "The filter runs when the import statement executes, before proxy creation. If the filter raises an exception, the exception propagates from that statement. The filter cannot make an otherwise eager import lazy."
+msgstr ""
+
 msgid "This is an advanced feature intended for specialized users who need fine-grained control over lazy import behavior."
 msgstr "این یک ویژگی پیشرفته است که برای کاربران متخصصی در نظر گرفته شده است که به کنترل دقیق روی رفتار ایمپورت تنبل نیاز دارند."
 
-msgid "See also :func:`get_lazy_imports_filter` and :pep:`810`."
+#, fuzzy
+#| msgid "See also :func:`get_lazy_imports_filter` and :pep:`810`."
+msgid "See also :func:`get_lazy_imports_filter` and :ref:`lazy-imports`."
 msgstr "همچنین نگاه کنید به :func:`get_lazy_imports_filter` و :pep:`810`."
 
 msgid "Set the system's profile function, which allows you to implement a Python source code profiler in Python.  See chapter :ref:`profile` for more information on the Python profiler.  The system's profile function is called similarly to the system's trace function (see :func:`settrace`), but it is called with different events, for example it isn't called for each executed line of code (only on call and return, but the return event is reported even when an exception has been set). The function is thread-specific, but there is no way for the profiler to know about context switches between threads, so it does not make sense to use this in the presence of multiple threads. Also, its return value is not used, so it can simply return ``None``.  Error in the profile function will cause itself unset."
@@ -1702,3 +1721,9 @@ msgstr "اعلان مفسر"
 
 msgid "..."
 msgstr "..."
+
+#~ msgid "``\"normal\"``: Only imports explicitly marked with the ``lazy`` keyword are lazy"
+#~ msgstr "``\"normal\"``: فقط ایمپورت‌هایی که صراحتاً با کلیدواژه‌ی ``lazy`` مشخص شده‌اند، تنبل هستند"
+
+#~ msgid "``\"all\"``: All top-level imports become potentially lazy"
+#~ msgstr "``\"all\"``: تمام ایمپورت‌های سطح بالا به طور بالقوه تنبل می‌شوند"

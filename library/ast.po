@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-08 09:24+0330\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-10-10 20:54+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -1612,8 +1612,8 @@ msgstr "دستورهای دیگر که فقط داخل توابع یا حلقه�
 msgid "Imports"
 msgstr "ایمپورت‌ها"
 
-msgid "An import statement. ``names`` is a list of :class:`alias` nodes."
-msgstr "یک دستور ایمپورت. ``names`` فهرستی از گره‌های :class:`alias` است."
+msgid "An import statement. ``names`` is a list of :class:`alias` nodes. ``is_lazy`` is ``1`` for ``lazy import`` and ``0`` for ``import``. The field records the source syntax and does not reflect runtime controls."
+msgstr ""
 
 msgid ""
 ">>> print(ast.dump(ast.parse('import x,y,z'), indent=4))\n"
@@ -1636,8 +1636,16 @@ msgstr ""
 "                alias(name='z')],\n"
 "            is_lazy=0)])"
 
-msgid "Represents ``from x import y``. ``module`` is a raw string of the 'from' name, without any leading dots, or ``None`` for statements such as ``from . import foo``. ``level`` is an integer holding the level of the relative import (0 means absolute import)."
+msgid "Added ``is_lazy`` for :ref:`lazy imports <lazy-imports>`."
+msgstr ""
+
+#, fuzzy
+#| msgid "Represents ``from x import y``. ``module`` is a raw string of the 'from' name, without any leading dots, or ``None`` for statements such as ``from . import foo``. ``level`` is an integer holding the level of the relative import (0 means absolute import)."
+msgid "Represents ``from x import y``. ``module`` is a raw string of the 'from' name, without any leading dots, or ``None`` for statements such as ``from . import foo``. ``level`` is an integer holding the level of the relative import (0 means absolute import). ``is_lazy`` is ``1`` for ``lazy from ... import`` and ``0`` for ``from ... import``."
 msgstr "نشان‌دهنده‌ی ``from x import y`` است. ``module`` یک رشته خام از نام 'from'، بدون هیچ نقطه‌ی ابتدایی، یا ``None`` برای دستورهایی مانند ``from . import foo`` است. ``level`` یک عدد صحیح است که سطح ایمپورت نسبی را نگه می‌دارد (۰ به معنای ایمپورت مطلق است)."
+
+msgid "The ``is_lazy`` field records the source syntax. It does not reflect runtime controls such as :func:`sys.set_lazy_imports` or :attr:`module.__lazy_modules__`."
+msgstr ""
 
 msgid ""
 ">>> print(ast.dump(ast.parse('from y import x,y,z'), indent=4))\n"
@@ -3463,6 +3471,9 @@ msgstr "در دستور زبان AST"
 
 msgid "* (asterisk)"
 msgstr "* (ستاره)"
+
+#~ msgid "An import statement. ``names`` is a list of :class:`alias` nodes."
+#~ msgstr "یک دستور ایمپورت. ``names`` فهرستی از گره‌های :class:`alias` است."
 
 #~ msgid ""
 #~ ">>> print(ast.dump(ast.parse(\"\"\"\\\n"

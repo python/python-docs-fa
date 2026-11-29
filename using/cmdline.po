@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 04:11+0000\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-10-06 20:26+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -494,7 +494,9 @@ msgstr ":samp:`-X pathconfig_warnings={0,1}` اگر درست باشد (``1``) آ
 msgid ":samp:`-X tlbc={0,1}` enables (1, the default) or disables (0) thread-local bytecode in builds configured with :option:`--disable-gil`.  When disabled, this also disables the specializing interpreter.  See also :envvar:`PYTHON_TLBC`."
 msgstr ":samp:`-X tlbc={0,1}` در ساخت‌هایی که با :option:`--disable-gil` پیکربندی شده‌اند، بایت‌کد نخ‌محلی را فعال (1، پیش‌فرض) یا غیرفعال (0) می‌کند.  در صورت غیرفعال بودن، مفسر تخصص‌ساز (specializing interpreter) نیز غیرفعال می‌شود.  همچنین ببینید: :envvar:`PYTHON_TLBC`."
 
-msgid ":samp:`-X lazy_imports={all,normal}` controls lazy import behavior. ``all`` makes all imports lazy by default, and ``normal`` (the default) respects the ``lazy`` keyword in source code. See also :envvar:`PYTHON_LAZY_IMPORTS`."
+#, fuzzy
+#| msgid ":samp:`-X lazy_imports={all,normal}` controls lazy import behavior. ``all`` makes all imports lazy by default, and ``normal`` (the default) respects the ``lazy`` keyword in source code. See also :envvar:`PYTHON_LAZY_IMPORTS`."
+msgid ":samp:`-X lazy_imports={all,normal}` controls lazy import behavior. ``all`` makes eligible module-scope imports lazy by default. ``normal`` (the default) respects :keyword:`lazy` and :attr:`module.__lazy_modules__`. The :ref:`lazy import restrictions <lazy-imports>` apply in both modes. See also :envvar:`PYTHON_LAZY_IMPORTS` and :func:`sys.set_lazy_imports`."
 msgstr ":samp:`-X lazy_imports={all,normal}` رفتار ایمپورت تنبل را کنترل می‌کند. مقدار ``all`` تمام ایمپورت‌ها را به طور پیش‌فرض تنبل می‌کند، و ``normal`` (پیش‌فرض) به کلیدواژه ``lazy`` در کد منبع احترام می‌گذارد. همچنین ببینید :envvar:`PYTHON_LAZY_IMPORTS`."
 
 msgid "It also allows passing arbitrary values and retrieving them through the :data:`sys._xoptions` dictionary."
@@ -881,7 +883,9 @@ msgstr "اگر روی ``1`` تنظیم شود، بایت‌کد نخ‌محلی 
 msgid "See also the :option:`-X tlbc <-X>` command-line option."
 msgstr "همچنین گزینه‌ی خط فرمان :option:`-X tlbc <-X>` را ببینید."
 
-msgid "Controls lazy import behavior. Accepts two values: ``all`` makes all imports lazy by default, and ``normal`` (the default) respects the ``lazy`` keyword in source code."
+#, fuzzy
+#| msgid "Controls lazy import behavior. Accepts two values: ``all`` makes all imports lazy by default, and ``normal`` (the default) respects the ``lazy`` keyword in source code."
+msgid "Control lazy import behavior. The variable accepts two values. ``all`` makes eligible module-scope imports lazy by default. ``normal`` (the default) respects :keyword:`lazy` and :attr:`module.__lazy_modules__`. The :ref:`lazy import restrictions <lazy-imports>` apply in both modes."
 msgstr "رفتار ایمپورت تنبل را کنترل می‌کند. دو مقدار را می‌پذیرد: ``all`` تمام ایمپورت‌ها را به‌طور پیش‌فرض تنبل می‌کند، و ``normal`` (پیش‌فرض) به کلیدواژه ``lazy`` در کد منبع احترام می‌گذارد."
 
 msgid "See also the :option:`-X lazy_imports <-X>` command-line option."

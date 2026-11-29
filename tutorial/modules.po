@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 20:08+0330\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-09-15 11:04+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -112,8 +112,22 @@ msgstr ""
 msgid "More on Modules"
 msgstr "بیشتر درباره‌ی ماژول‌ها"
 
-msgid "A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the *first* time the module name is encountered in an import statement. [#]_ (They are also run if the file is executed as a script.)"
+#, fuzzy
+#| msgid "A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the *first* time the module name is encountered in an import statement. [#]_ (They are also run if the file is executed as a script.)"
+msgid "A module can contain executable statements as well as function definitions. These statements initialize the module. Python executes them only the *first* time it loads the module. [#]_ (They are also run if the file is executed as a script.)"
 msgstr "یک ماژول می‌تواند علاوه بر تعریف توابع، شامل دستورهای اجرایی نیز باشد. هدف از این دستورها مقداردهی اولیه‌ی ماژول است. این دستورها فقط در *اولین* باری که نام ماژول در یک دستور ایمپورت دیده می‌شود اجرا می‌شوند. [#]_ (همچنین اگر پرونده به‌عنوان یک اسکریپت اجرا شود، این دستورها اجرا خواهند شد.)"
+
+msgid "A :ref:`lazy import <lazy-imports>` delays this execution until the first use of the imported name. For example, in a new interpreter session::"
+msgstr ""
+
+msgid ""
+">>> lazy import fibo\n"
+">>> fibo.fib(10)  # Loads the module, then calls fib().\n"
+"0 1 1 2 3 5 8"
+msgstr ""
+
+msgid "Lazy imports are permitted only at module scope and outside :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks."
+msgstr ""
 
 msgid "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user's global variables. On the other hand, if you know what you are doing you can touch a module's global variables with the same notation used to refer to its functions, ``modname.itemname``."
 msgstr "هر ماژول فضای نام خصوصی خود را دارد که توسط تمام توابع تعریف‌شده در ماژول، به‌عنوان فضای نام سراسری استفاده می‌شود. بنابراین، نویسنده‌ی یک ماژول می‌تواند بدون نگرانی از تداخل تصادفی با متغیرهای سراسری کاربر، از متغیرهای سراسری درون ماژول استفاده کند. از طرف دیگر، اگر بدانید چه کاری انجام می‌دهید، می‌توانید با همان نگارشی که برای ارجاع به توابع ماژول استفاده می‌کنید، به متغیرهای سراسری ماژول دسترسی پیدا کنید: ``modname.itemname``."

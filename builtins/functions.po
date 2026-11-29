@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 04:11+0000\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-09-24 07:55+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: none\n"
@@ -1866,8 +1866,11 @@ msgstr "آرگومان ``strict`` اضافه شد."
 msgid "This is an advanced function that is not needed in everyday Python programming, unlike :func:`importlib.import_module`."
 msgstr "این تابع پیشرفته‌ای است که برخلاف :func:`importlib.import_module` در برنامه‌نویسی روزمره‌ی پایتون معمولاً به آن نیازی نخواهید داشت."
 
-msgid "This function is invoked by the :keyword:`import` statement.  It can be replaced (by importing the :mod:`builtins` module and assigning to ``builtins.__import__``) in order to change semantics of the :keyword:`!import` statement, but doing so is **strongly** discouraged as it is usually simpler to use import hooks (see :pep:`302`) to attain the same goals and does not cause issues with code which assumes the default import implementation is in use.  Direct use of :func:`__import__` is also discouraged in favor of :func:`importlib.import_module`."
-msgstr "این تابع توسط دستور :keyword:`import` فراخوانی می‌شود. برای تغییر معنای دستور :keyword:`!import` می‌توان آن را (با وارد کردن ماژول :mod:`builtins` و انتساب به ``builtins.__import__``) جایگزین کرد، اما انجام این کار **اکیداً توصیه نمی‌شود**، زیرا معمولاً استفاده از import hookها (به :pep:`302` مراجعه کنید) برای دستیابی به همان هدف ساده‌تر است و با کدی که فرض می‌کند پیاده‌سازی پیش‌فرض import در حال استفاده است نیز مشکلی ایجاد نمی‌کند. همچنین استفاده‌ی مستقیم از :func:`__import__` به نفع :func:`importlib.import_module` توصیه نمی‌شود."
+msgid "Eager :keyword:`import` statements call this function. For :ref:`lazy imports <lazy-imports>`, Python calls this function at resolution."
+msgstr ""
+
+msgid "You can replace :func:`__import__` through an assignment to ``builtins.__import__``.  :ref:`Import hooks <import-hooks>` usually provide a simpler way to customize imports. A replacement can cause problems for code that expects the default import implementation. Do not replace :func:`__import__` unless import hooks cannot supply the required behavior. To import a module by name, use :func:`importlib.import_module`."
+msgstr ""
 
 msgid "The function imports the module *name*, potentially using the given *globals* and *locals* to determine how to interpret the name in a package context. The *fromlist* gives the names of objects or submodules that should be imported from the module given by *name*.  The standard implementation does not use its *locals* argument at all and uses its *globals* only to determine the package context of the :keyword:`import` statement."
 msgstr "این تابع ماژول *name* را ایمپورت می‌کند و در صورت نیاز از *globals* و *locals* داده‌شده برای تعیین نحوه‌ی تفسیر نام در زمینه‌ی یک بسته استفاده می‌کند. آرگومان *fromlist* نام اشیا یا زیرماژول‌هایی را مشخص می‌کند که باید از ماژول مشخص‌شده توسط *name* وارد شوند. پیاده‌سازی استاندارد اصلاً از آرگومان *locals* استفاده نمی‌کند و از *globals* تنها برای تعیین زمینه‌ی بسته در دستور :keyword:`import` بهره می‌برد."
@@ -1999,6 +2002,9 @@ msgstr "ایمپورت"
 
 msgid "builtins"
 msgstr "توکارها"
+
+#~ msgid "This function is invoked by the :keyword:`import` statement.  It can be replaced (by importing the :mod:`builtins` module and assigning to ``builtins.__import__``) in order to change semantics of the :keyword:`!import` statement, but doing so is **strongly** discouraged as it is usually simpler to use import hooks (see :pep:`302`) to attain the same goals and does not cause issues with code which assumes the default import implementation is in use.  Direct use of :func:`__import__` is also discouraged in favor of :func:`importlib.import_module`."
+#~ msgstr "این تابع توسط دستور :keyword:`import` فراخوانی می‌شود. برای تغییر معنای دستور :keyword:`!import` می‌توان آن را (با وارد کردن ماژول :mod:`builtins` و انتساب به ``builtins.__import__``) جایگزین کرد، اما انجام این کار **اکیداً توصیه نمی‌شود**، زیرا معمولاً استفاده از import hookها (به :pep:`302` مراجعه کنید) برای دستیابی به همان هدف ساده‌تر است و با کدی که فرض می‌کند پیاده‌سازی پیش‌فرض import در حال استفاده است نیز مشکلی ایجاد نمی‌کند. همچنین استفاده‌ی مستقیم از :func:`__import__` به نفع :func:`importlib.import_module` توصیه نمی‌شود."
 
 #~ msgid "Footnotes"
 #~ msgstr "پانویس‌ها"

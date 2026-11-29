@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 04:11+0000\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-09-15 13:17+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -289,14 +289,34 @@ msgstr "نوع شیءهای پروکسی محلی قاب، که روی ویژگ�
 msgid ":pep:`667`"
 msgstr ":pep:`667`"
 
-msgid "The type of lazy import proxy objects. These objects are created when a module is lazily imported and serve as placeholders until the module is actually accessed. This type can be used to detect lazy imports programmatically."
-msgstr "نوع شیءهای پروکسی ایمپورت تنبل. این شیءها زمانی ایجاد می‌شوند که یک ماژول به صورت تنبل ایمپورت شود و تا زمانی که واقعاً به ماژول دسترسی پیدا شود، به عنوان جای‌نگهدار عمل می‌کنند. این نوع می‌تواند برای شناسایی برنامه‌نویسی ایمپورت‌های تنبل استفاده شود."
+msgid "The type of :ref:`lazy import proxies <lazy-imports>`. A proxy represents a module or an imported attribute until resolution. You cannot create instances of this type directly."
+msgstr ""
 
-msgid ":pep:`810`"
-msgstr ":pep:`810`"
+msgid "A direct read of an imported global name resolves its proxy. Access through :func:`globals` or :attr:`module.__dict__` returns the proxy itself::"
+msgstr ""
 
-msgid "Reify the lazy import and return the \"real\" object being imported."
-msgstr "реализовать (مفهوم‌سازی/متحقق‌سازی) ایمپورت تنبل و بازگرداندن شیء «واقعی» که در حال ایمپورت شدن است."
+msgid ""
+"import types\n"
+"lazy import json\n"
+"\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # True\n"
+"json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # False"
+msgstr ""
+
+msgid ":ref:`lazy-imports`"
+msgstr ""
+
+msgid "Resolve the lazy import and return the imported module or attribute. This method can leave the proxy in its namespace. To replace the proxy explicitly, assign the result to the imported name::"
+msgstr ""
+
+msgid ""
+"lazy import json\n"
+"json = globals()[\"json\"].resolve()"
+msgstr ""
+
+msgid "Each call to :func:`!resolve` call does a fresh import. The proxy itself does not store :func:`!resolve`'s result, relying on the import mechanism to use :attr:`sys.modules` to reuse modules that have already been imported."
+msgstr ""
 
 msgid "The type of objects defined in extension modules with ``PyGetSetDef``, such as :attr:`FrameType.f_locals <frame.f_locals>` or ``array.array.typecode``. This type is used as descriptor for object attributes; it has the same purpose as the :class:`property` type, but for classes defined in extension modules."
 msgstr "نوع اشیاء تعریف‌شده در ماژول‌های توسعه با ``PyGetSetDef``، مانند :attr:`FrameType.f_locals <frame.f_locals>` یا ``array.array.typecode``. این نوع به‌عنوان توصیف‌گر برای ویژگی‌های شیء استفاده می‌شود؛ همان هدفی را دارد که نوع :class:`property` دارد، اما برای کلاس‌های تعریف‌شده در ماژول‌های توسعه."
@@ -441,3 +461,12 @@ msgstr "تابع توکار"
 
 msgid "compile"
 msgstr "کامپایل"
+
+#~ msgid "The type of lazy import proxy objects. These objects are created when a module is lazily imported and serve as placeholders until the module is actually accessed. This type can be used to detect lazy imports programmatically."
+#~ msgstr "نوع شیءهای پروکسی ایمپورت تنبل. این شیءها زمانی ایجاد می‌شوند که یک ماژول به صورت تنبل ایمپورت شود و تا زمانی که واقعاً به ماژول دسترسی پیدا شود، به عنوان جای‌نگهدار عمل می‌کنند. این نوع می‌تواند برای شناسایی برنامه‌نویسی ایمپورت‌های تنبل استفاده شود."
+
+#~ msgid ":pep:`810`"
+#~ msgstr ":pep:`810`"
+
+#~ msgid "Reify the lazy import and return the \"real\" object being imported."
+#~ msgstr "реализовать (مفهوم‌سازی/متحقق‌سازی) ایمپورت تنبل و بازگرداندن شیء «واقعی» که در حال ایمپورت شدن است."

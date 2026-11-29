@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-01 14:41+0330\n"
+"POT-Creation-Date: 2026-11-29 04:11+0000\n"
 "PO-Revision-Date: 2026-10-06 20:25+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -31,13 +31,17 @@ msgstr "سیستم ایمپورت"
 msgid "Python code in one :term:`module` gains access to the code in another module by the process of :term:`importing` it.  The :keyword:`import` statement is the most common way of invoking the import machinery, but it is not the only way.  Functions such as :func:`importlib.import_module` and built-in :func:`__import__` can also be used to invoke the import machinery."
 msgstr "کد پایتون در یک :term:`ماژول <module>`، با فرآیند :term:`ایمپورت <importing>` کردن ماژول دیگر، به کد آن دسترسی پیدا می‌کند. دستور :keyword:`import` رایج‌ترین روش برای فراخوانی سازوکار ایمپورت است، اما تنها روش نیست. همچنین می‌توان از توابعی مانند :func:`importlib.import_module` و تابع توکار :func:`__import__` برای فراخوانی سازوکار ایمپورت استفاده کرد."
 
-msgid "The :keyword:`import` statement combines two operations; it searches for the named module, then it binds the results of that search to a name in the local scope.  The search operation of the :keyword:`!import` statement is defined as a call to the :func:`__import__` function, with the appropriate arguments. The return value of :func:`__import__` is used to perform the name binding operation of the :keyword:`!import` statement.  See the :keyword:`!import` statement for the exact details of that name binding operation."
+#, fuzzy
+#| msgid "The :keyword:`import` statement combines two operations; it searches for the named module, then it binds the results of that search to a name in the local scope.  The search operation of the :keyword:`!import` statement is defined as a call to the :func:`__import__` function, with the appropriate arguments. The return value of :func:`__import__` is used to perform the name binding operation of the :keyword:`!import` statement.  See the :keyword:`!import` statement for the exact details of that name binding operation."
+msgid "An eager :keyword:`import` statement performs two operations. It searches for the named module, then binds the result to a name in the local scope. The search operation of the :keyword:`!import` statement is defined as a call to the :func:`__import__` function, with the appropriate arguments. The return value of :func:`__import__` is used to perform the name binding operation of the :keyword:`!import` statement.  See the :keyword:`!import` statement for the exact details of that name binding operation."
 msgstr "دستور :keyword:`import` دو عملیات را ترکیب می‌کند؛ این دستور به دنبال ماژول نام‌برده جست‌وجو می‌کند، سپس نتایج آن جست‌وجو را به یک نام در محدوده محلی مقید می‌کند. عملیات جست‌وجوی دستور :keyword:`!import` به‌عنوان فراخوانی تابع :func:`__import__`، با آرگومان‌های مناسب تعریف شده است. مقدار بازگشتی :func:`__import__` برای انجام عملیات مقیدسازی نامِ دستور :keyword:`!import` استفاده می‌شود. برای جزئیات دقیق آن عملیات اتصال نام، دستور :keyword:`!import` را ببینید."
 
 msgid "A direct call to :func:`__import__` performs only the module search and, if found, the module creation operation.  While certain side-effects may occur, such as the importing of parent packages, and the updating of various caches (including :data:`sys.modules`), only the :keyword:`import` statement performs a name binding operation."
 msgstr "فراخوانی مستقیمِ :func:`__import__` فقط جست‌وجوی ماژول و در صورت پیدا شدن، عملیات ایجاد ماژول را انجام می‌دهد. اگرچه ممکن است عوارض جانبی خاصی، مانند ایمپورت شدن بسته‌های والد و به‌روزرسانی نهانگاه‌های مختلف (از جمله :data:`sys.modules`)، رخ دهد، تنها دستور :keyword:`import` عملیات پیوند نام را انجام می‌دهد."
 
-msgid "When an :keyword:`import` statement is executed, the standard builtin :func:`__import__` function is called. Other mechanisms for invoking the import system (such as :func:`importlib.import_module`) may choose to bypass :func:`__import__` and use their own solutions to implement import semantics."
+#, fuzzy
+#| msgid "When an :keyword:`import` statement is executed, the standard builtin :func:`__import__` function is called. Other mechanisms for invoking the import system (such as :func:`importlib.import_module`) may choose to bypass :func:`__import__` and use their own solutions to implement import semantics."
+msgid "When an eager :keyword:`import` statement executes, Python calls the standard built-in :func:`__import__` function. Other mechanisms for invoking the import system (such as :func:`importlib.import_module`) may choose to bypass :func:`__import__` and use their own solutions to implement import semantics."
 msgstr "هنگامی که یک دستور :keyword:`import` اجرا می‌شود، تابع توکار استاندارد :func:`__import__` فراخوانی می‌شود. سایر سازوکارهای فراخوانی سیستم ایمپورت (مانند :func:`importlib.import_module`) ممکن است انتخاب کنند که :func:`__import__` را دور بزنند و از راه‌حل‌های خود برای پیاده‌سازی معناشناسی ایمپورت استفاده کنند."
 
 msgid "When a module is first imported, Python searches for the module and if found, it creates a module object [#fnmo]_, initializing it.  If the named module cannot be found, a :exc:`ModuleNotFoundError` is raised.  Python implements various strategies to search for the named module when the import machinery is invoked.  These strategies can be modified and extended by using various hooks described in the sections below."
@@ -45,6 +49,9 @@ msgstr "هنگامی که یک ماژول برای نخستین بار ایمپ�
 
 msgid "The import system has been updated to fully implement the second phase of :pep:`302`. There is no longer any implicit import machinery - the full import system is exposed through :data:`sys.meta_path`. In addition, native namespace package support has been implemented (see :pep:`420`)."
 msgstr "سامانه‌ی ایمپورت برای پیاده‌سازی کامل فاز دوم :pep:`302` به‌روزرسانی شده است. دیگر هیچ سازوکار ایمپورت ضمنی وجود ندارد؛ سامانه‌ی کامل ایمپورت از طریق :data:`sys.meta_path` در معرض قرار گرفته است. علاوه بر این، پشتیبانی از بسته‌های فضای نام بومی پیاده‌سازی شده است (به :pep:`420` مراجعه کنید)."
+
+msgid "With :ref:`lazy imports <lazy-imports>`, an import statement can bind a proxy before the module search and execution occur. The first use of the imported name resolves the proxy through the import system. The sections below describe the module search and execution at that point. Direct calls to :func:`__import__` and :func:`importlib.import_module` remain eager in both lazy import modes."
+msgstr ""
 
 msgid ":mod:`importlib`"
 msgstr ":mod:`importlib`"
