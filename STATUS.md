@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-11-29)
+(به‌روزرسانی: 2026-12-01)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -150,7 +150,6 @@
 | library/cmdlinelibs.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/code.po | 100.0% | 0.0% | 33 | 0 | 0 |
 | library/codeop.po | 100.0% | 0.0% | 14 | 0 | 0 |
-| library/collections.po | 100.0% | 0.0% | 247 | 0 | 0 |
 | library/colorsys.po | 100.0% | 0.0% | 13 | 0 | 0 |
 | library/compileall.po | 100.0% | 0.0% | 63 | 0 | 0 |
 | library/compression.po | 100.0% | 0.0% | 7 | 0 | 0 |
@@ -282,7 +281,6 @@
 | library/sndhdr.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/socketserver.po | 100.0% | 0.0% | 100 | 0 | 0 |
 | library/spwd.po | 100.0% | 0.0% | 4 | 0 | 0 |
-| library/sqlite3.po | 100.0% | 0.0% | 481 | 0 | 0 |
 | library/stat.po | 100.0% | 0.0% | 93 | 0 | 0 |
 | library/string.po | 100.0% | 0.0% | 224 | 0 | 0 |
 | library/string.templatelib.po | 100.0% | 0.0% | 56 | 0 | 0 |
@@ -371,7 +369,6 @@
 | library/socket.po | 99.7% | 0.0% | 391 | 0 | 1 |
 | library/doctest.po | 99.7% | 0.3% | 380 | 1 | 0 |
 | whatsnew/3.9.po | 99.7% | 0.3% | 379 | 1 | 0 |
-| whatsnew/3.14.po | 99.7% | 0.3% | 1108 | 3 | 0 |
 | library/subprocess.po | 99.7% | 0.3% | 319 | 1 | 0 |
 | library/multiprocessing.po | 99.7% | 0.3% | 621 | 2 | 0 |
 | howto/enum.po | 99.7% | 0.3% | 308 | 1 | 0 |
@@ -383,6 +380,7 @@
 | reference/compound_stmts.po | 99.6% | 0.4% | 497 | 2 | 0 |
 | library/statistics.po | 99.6% | 0.4% | 247 | 1 | 0 |
 | howto/functional.po | 99.6% | 0.4% | 246 | 1 | 0 |
+| library/collections.po | 99.6% | 0.4% | 246 | 1 | 0 |
 | library/http.po | 99.6% | 0.4% | 246 | 1 | 0 |
 | c-api/intro.po | 99.6% | 0.4% | 243 | 1 | 0 |
 | library/profiling.sampling.po | 99.6% | 0.2% | 465 | 1 | 1 |
@@ -409,6 +407,7 @@
 | library/locale.po | 99.4% | 0.6% | 165 | 1 | 0 |
 | library/warnings.po | 99.4% | 0.0% | 165 | 0 | 1 |
 | c-api/object.po | 99.4% | 0.6% | 160 | 1 | 0 |
+| whatsnew/3.14.po | 99.4% | 0.4% | 1110 | 5 | 2 |
 | library/http.cookiejar.po | 99.4% | 0.6% | 158 | 1 | 0 |
 | library/annotationlib.po | 99.4% | 0.6% | 157 | 1 | 0 |
 | library/mailbox.po | 99.4% | 0.6% | 308 | 2 | 0 |
@@ -466,10 +465,10 @@
 | library/timeit.po | 98.6% | 1.4% | 70 | 1 | 0 |
 | library/tomllib.po | 98.6% | 1.4% | 68 | 1 | 0 |
 | reference/import.po | 98.5% | 1.0% | 201 | 2 | 1 |
-| whatsnew/changelog.po | 98.5% | 0.3% | 15726 | 55 | 180 |
 | c-api/type.po | 98.5% | 1.5% | 200 | 3 | 0 |
 | c-api/datetime.po | 98.5% | 1.5% | 66 | 1 | 0 |
 | howto/isolating-extensions.po | 98.5% | 1.5% | 132 | 2 | 0 |
+| whatsnew/changelog.po | 98.5% | 0.3% | 15726 | 55 | 187 |
 | library/smtplib.po | 98.5% | 1.5% | 129 | 2 | 0 |
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
@@ -489,6 +488,7 @@
 | library/ftplib.po | 98.0% | 2.0% | 96 | 2 | 0 |
 | extending/first-extension-module.po | 97.9% | 2.1% | 143 | 3 | 0 |
 | howto/logging-cookbook.po | 97.9% | 1.8% | 424 | 8 | 1 |
+| library/sqlite3.po | 97.9% | 1.5% | 471 | 7 | 3 |
 | library/msvcrt.po | 97.9% | 2.1% | 47 | 1 | 0 |
 | faq/library.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | library/collections.abc.po | 97.9% | 1.4% | 140 | 2 | 1 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.7%** | **0.8%** | **90095** | **717** | **490** |
+| **مجموع** | **98.7%** | **0.8%** | **90086** | **727** | **502** |
 <!-- TRANSLATION_STATUS_END -->
