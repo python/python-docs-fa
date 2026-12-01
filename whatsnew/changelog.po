@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 04:10+0000\n"
+"POT-Creation-Date: 2026-12-01 04:15+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -81,6 +81,9 @@ msgstr ":gh:`143008`: اصلاح شرایط رقابت هنگام مقدارده
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`162752`: Fix a performance regression in the :term:`free-threaded build` when assigning a special method to a class, such as ``C.__getitem__ = f``, while other threads are running. Replacing a Python function with another can now avoid stopping the world when the type slots are already up to date."
+msgstr ""
 
 msgid ":gh:`152276`: For the :term:`free-threaded build`, avoid an assertion failure when an object becomes immortal while queued for biased reference counting (BRC) merging."
 msgstr ""
@@ -159,6 +162,9 @@ msgid ":gh:`159449`: Fix a free-threaded asyncio race leading to segfaults."
 msgstr ""
 
 msgid ":gh:`159434`: Fix reading a function's :attr:`~function.__annotations__` using borrowed references to :attr:`~function.__annotate__` and the internal annotations tuple while running code that can replace them.  If ``__annotations__`` is set while ``__annotate__`` runs, the newly set value is now kept."
+msgstr ""
+
+msgid ":gh:`159320`: Enable stack size limit detection on musl and other non-glibc Linux platforms (like Android), instead of relying on a fixed stack size limit."
 msgstr ""
 
 msgid ":gh:`159136`: Setting ``__name__``, ``__qualname__``, ``__doc__`` or ``__module__`` on a function no longer stops all threads in the free-threaded build. This fixes a large slowdown in multi-threaded code using :func:`functools.wraps` since 3.14.7."
@@ -251,6 +257,12 @@ msgid ":gh:`162282`: Fix quadratic-time cost in :meth:`urllib.robotparser.RobotF
 msgstr ""
 
 msgid ":gh:`149584`: Read stack chunks directly in :mod:`profiling.sampling`, without the page cache. This removes a redundant retry on macOS that can read a replacement chunk after the target process reuses the same address."
+msgstr ""
+
+msgid ":gh:`161805`: Fix :func:`sysconfig.get_config_vars` so that it adjusts ``-arch`` options on macOS even when they appear at the very end of ``CFLAGS`` et al."
+msgstr ""
+
+msgid ":gh:`157579`: The error handler :class:`~tempfile.TemporaryDirectory` uses to clean up unreadable and inaccessible files no longer fails for temporary directories created using :class:`bytes` paths."
 msgstr ""
 
 msgid ":gh:`162016`: Fix :meth:`subprocess.Popen.communicate` hanging or blocking past its *timeout* while writing to the child's stdin on macOS and FreeBSD.  This works around a kernel bug most likely seen on loaded hosts with many pipes in active use at once."
@@ -661,6 +673,9 @@ msgstr ""
 msgid "Build"
 msgstr "ساخت"
 
+msgid ":gh:`162531`: Remove obsolete references to ``.pyo`` files from the build, install and clean scripts. Python has not created ``.pyo`` files since 3.5 (:pep:`488`)."
+msgstr ""
+
 msgid ":gh:`162308`: Use the newly built interpreter to check extension modules in native builds configured with :option:`--with-build-python`. This also applies when generating missing standard library module information. Cross builds continue to use the build interpreter without importing target extension modules."
 msgstr ""
 
@@ -714,6 +729,12 @@ msgstr ""
 msgid ":gh:`140774`: Fix :func:`os.chmod` with ``follow_symlinks=True``, :func:`os.fchmod` and :meth:`pathlib.Path.chmod` on Windows: clearing the read-only attribute of a file which has no other attribute set is no longer silently ignored."
 msgstr ""
 
+msgid "macOS"
+msgstr "مک‌اواس"
+
+msgid ":gh:`162362`: Fix a bug where importing :mod:`!ctypes.util` on macOS could load ``libc.dylib`` from the current working directory. Patch by Maurycy Pawłowski-Wieroński."
+msgstr ""
+
 msgid "IDLE"
 msgstr "IDLE"
 
@@ -722,6 +743,9 @@ msgstr ""
 
 msgid "C API"
 msgstr "رابط C API"
+
+msgid ":gh:`160840`: When a type's internal :term:`method resolution order` data is cleared as the type  is being torn down during garbage collection, :c:func:`PyType_GetModuleByToken` and :c:func:`PyType_GetModuleByDef` can now still retrieve its module."
+msgstr ""
 
 msgid ":gh:`158401`: :c:func:`Py_INCREF`, :c:func:`Py_XINCREF`, :c:func:`Py_DECREF` and :c:func:`Py_XDECREF` are now implemented as function calls on all limited C API versions.  Previously, they were only implemented as function calls on the limited C API version 3.12 or newer. Patch by Victor Stinner:"
 msgstr ""
@@ -1601,9 +1625,6 @@ msgstr ":gh:`86427`: اصلاح کدگذاری جریان‌های استاند�
 
 msgid ":gh:`87587`: :func:`os.device_encoding` on Windows now returns the code page of any console file descriptor, not only 0, 1 and 2, and returns ``None`` for other character devices like ``NUL``.  The UTF-8 code page is now reported as ``\"utf-8\"`` instead of ``\"cp65001\"``."
 msgstr ":gh:`87587`: :func:`os.device_encoding` در ویندوز اکنون کدپیج هر توصیف‌گر پرونده‌ی کنسولی را برمی‌گرداند، نه فقط ۰، ۱ و ۲، و برای سایر دستگاه‌های نویسه‌ای مانند ``NUL`` مقدار ``None`` را برمی‌گرداند. کدپیج UTF-8 اکنون به‌جای ``\"cp65001\"`` به شکل ``\"utf-8\"`` گزارش می‌شود."
-
-msgid "macOS"
-msgstr "مک‌اواس"
 
 msgid ":gh:`159739`: Propagate errors that occur while converting macOS system proxy settings."
 msgstr ":gh:`159739`: انتقال دادن (propagate) خطاهایی که هنگام تبدیل تنظیمات پراکسی (proxy) سیستم macOS رخ می‌دهند."

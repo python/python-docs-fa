@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-28 04:13+0000\n"
+"POT-Creation-Date: 2026-12-01 04:15+0000\n"
 "PO-Revision-Date: 2026-09-13 16:38+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: none\n"
@@ -3816,17 +3816,33 @@ msgstr "``PyMutex_IsLocked()`` : :c:func:`PyMutex_IsLocked`"
 msgid "The `pythoncapi-compat project`_ can be used to get most of these new functions on Python 3.13 and older."
 msgstr "می‌توان از `pythoncapi-compat project`_ برای به‌دست آوردن بیشتر این توابع جدید در پایتون 3.13 و نسخه‌های قدیمی‌تر استفاده کرد."
 
+msgid "Notable changes in 3.14.1"
+msgstr "تغییرات قابل توجه در 3.14.1"
+
+msgid "Add :c:func:`PyUnstable_ThreadState_SetStackProtection` and :c:func:`PyUnstable_ThreadState_ResetStackProtection` functions to set the stack protection base address and stack protection size of a Python thread state. (Contributed by Victor Stinner in :gh:`139653`.)"
+msgstr "توابع :c:func:`PyUnstable_ThreadState_SetStackProtection` و :c:func:`PyUnstable_ThreadState_ResetStackProtection` برای تنظیم نشانی پایه‌ی محافظت از پشته و اندازه‌ی محافظت از پشته‌ی وضعیت یک نخ پایتون اضافه شدند. (مشارکت‌شده توسط Victor Stinner در :gh:`139653`.)"
+
 msgid "Notable changes in 3.14.5"
 msgstr "تغییرات قابل توجه در 3.14.5"
 
 msgid "The incremental garbage collector shipped in Python 3.14.0-3.14.4 has been reverted back to the generational garbage collector from 3.13, due to a number of `reports <https://github.com/python/cpython/issues/142516>`__ of significant memory pressure in production environments. See :ref:`whatsnew314-incremental-gc` for details."
 msgstr "زباله‌روب افزایشی که در پایتون 3.14.0-3.14.4 عرضه شده بود، به دلیل تعدادی `گزارش <https://github.com/python/cpython/issues/142516>`__ مبنی بر فشار حافظه‌ی قابل‌توجه در محیط‌های عملیاتی، به زباله‌روب نسلی نسخه‌ی 3.13 بازگردانی شده است. برای جزئیات به :ref:`whatsnew314-incremental-gc` مراجعه کنید."
 
+#, fuzzy
+#| msgid "Notable changes in 3.14.1"
+msgid "Notable changes in 3.14.10"
+msgstr "تغییرات قابل توجه در 3.14.1"
+
+msgid "The :mod:`ssl` module now rejects TLS certificate chains that contain one of a set of compromised eMudhra intermediate CA certificates.  The affected certificates are identified by their public key, so cross-signed copies that reuse the same key are blocked as well.  It is a defense-in-depth backstop that applies even when an application supplies its own root CA bundle, and regardless of whether the platform trust store has removed trust. (Contributed by Christian Heimes in :gh:`160040` for :cve:`2026-115557`.)"
+msgstr ""
+
+#, fuzzy
+#| msgid "Notable changes in 3.14.1"
+msgid "Notable changes in 3.14.11"
+msgstr "تغییرات قابل توجه در 3.14.1"
+
+msgid ":c:func:`Py_INCREF`, :c:func:`Py_XINCREF`, :c:func:`Py_DECREF` and :c:func:`Py_XDECREF` are now implemented as function calls on all limited C API versions.  Previously, they were only implemented as function calls on the limited C API version 3.12 or newer. Patch by Victor Stinner: (Contributed by Victor Stinner in :gh:`158401`.)"
+msgstr ""
+
 #~ msgid ":c:type:`Py_UNICODE` type and the :c:macro:`!Py_UNICODE_WIDE` macro: Use :c:type:`wchar_t` instead."
 #~ msgstr "نوع :c:type:`Py_UNICODE` و ماکروی :c:macro:`!Py_UNICODE_WIDE`: به‌جای آن از :c:type:`wchar_t` استفاده کنید."
-
-#~ msgid "Notable changes in 3.14.1"
-#~ msgstr "تغییرات قابل توجه در 3.14.1"
-
-#~ msgid "Add :c:func:`PyUnstable_ThreadState_SetStackProtection` and :c:func:`PyUnstable_ThreadState_ResetStackProtection` functions to set the stack protection base address and stack protection size of a Python thread state. (Contributed by Victor Stinner in :gh:`139653`.)"
-#~ msgstr "توابع :c:func:`PyUnstable_ThreadState_SetStackProtection` و :c:func:`PyUnstable_ThreadState_ResetStackProtection` برای تنظیم نشانی پایه‌ی محافظت از پشته و اندازه‌ی محافظت از پشته‌ی وضعیت یک نخ پایتون اضافه شدند. (مشارکت‌شده توسط Victor Stinner در :gh:`139653`.)"
