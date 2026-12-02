@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-01)
+(به‌روزرسانی: 2026-12-02)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -302,7 +302,6 @@
 | library/token.po | 100.0% | 0.0% | 100 | 0 | 0 |
 | library/trace.po | 100.0% | 0.0% | 43 | 0 | 0 |
 | library/tty.po | 100.0% | 0.0% | 17 | 0 | 0 |
-| library/typing.po | 100.0% | 0.0% | 861 | 0 | 0 |
 | library/unittest.mock.po | 100.0% | 0.0% | 448 | 0 | 0 |
 | library/unix.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/urllib.error.po | 100.0% | 0.0% | 14 | 0 | 0 |
@@ -359,12 +358,12 @@
 | whatsnew/3.5.po | 100.0% | 0.0% | 578 | 0 | 0 |
 | whatsnew/index.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | reference/datamodel.po | 99.9% | 0.0% | 915 | 0 | 1 |
+| library/typing.po | 99.9% | 0.1% | 860 | 1 | 0 |
 | library/datetime.po | 99.9% | 0.1% | 692 | 1 | 0 |
 | library/tkinter.po | 99.8% | 0.2% | 1252 | 2 | 0 |
 | library/codecs.po | 99.8% | 0.2% | 568 | 1 | 0 |
 | whatsnew/3.6.po | 99.8% | 0.2% | 543 | 1 | 0 |
 | whatsnew/2.7.po | 99.8% | 0.2% | 497 | 1 | 0 |
-| reference/lexical_analysis.po | 99.8% | 0.2% | 477 | 1 | 0 |
 | library/tkinter.ttk.po | 99.8% | 0.2% | 475 | 1 | 0 |
 | library/socket.po | 99.7% | 0.0% | 391 | 0 | 1 |
 | library/doctest.po | 99.7% | 0.3% | 380 | 1 | 0 |
@@ -383,6 +382,7 @@
 | library/collections.po | 99.6% | 0.4% | 246 | 1 | 0 |
 | library/http.po | 99.6% | 0.4% | 246 | 1 | 0 |
 | c-api/intro.po | 99.6% | 0.4% | 243 | 1 | 0 |
+| reference/lexical_analysis.po | 99.6% | 0.2% | 476 | 1 | 1 |
 | library/profiling.sampling.po | 99.6% | 0.2% | 465 | 1 | 1 |
 | library/configparser.po | 99.6% | 0.4% | 226 | 1 | 0 |
 | whatsnew/2.5.po | 99.6% | 0.4% | 450 | 2 | 0 |
@@ -448,7 +448,6 @@
 | using/mac.po | 99.0% | 1.0% | 95 | 1 | 0 |
 | c-api/long.po | 98.9% | 0.5% | 181 | 1 | 1 |
 | library/json.po | 98.9% | 1.1% | 181 | 2 | 0 |
-| using/ios.po | 98.9% | 1.1% | 90 | 1 | 0 |
 | library/pdb.po | 98.9% | 1.1% | 177 | 2 | 0 |
 | library/binascii.po | 98.9% | 1.1% | 88 | 1 | 0 |
 | library/optparse.po | 98.9% | 1.1% | 526 | 6 | 0 |
@@ -468,10 +467,10 @@
 | c-api/type.po | 98.5% | 1.5% | 200 | 3 | 0 |
 | c-api/datetime.po | 98.5% | 1.5% | 66 | 1 | 0 |
 | howto/isolating-extensions.po | 98.5% | 1.5% | 132 | 2 | 0 |
-| whatsnew/changelog.po | 98.5% | 0.3% | 15726 | 55 | 187 |
 | library/smtplib.po | 98.5% | 1.5% | 129 | 2 | 0 |
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
+| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 57 | 191 |
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
 | library/xml.dom.minidom.po | 98.4% | 0.0% | 60 | 0 | 1 |
@@ -526,6 +525,7 @@
 | c-api/import.po | 95.3% | 2.3% | 82 | 2 | 2 |
 | reference/simple_stmts.po | 95.3% | 0.6% | 307 | 2 | 13 |
 | library/dis.po | 95.3% | 1.4% | 405 | 6 | 14 |
+| using/ios.po | 95.3% | 2.4% | 81 | 2 | 2 |
 | using/configure.po | 95.1% | 4.9% | 465 | 24 | 0 |
 | faq/extending.po | 95.1% | 1.6% | 58 | 1 | 2 |
 | library/xmlrpc.client.po | 94.8% | 3.4% | 110 | 4 | 2 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.7%** | **0.8%** | **90086** | **727** | **502** |
+| **مجموع** | **98.6%** | **0.8%** | **90075** | **731** | **509** |
 <!-- TRANSLATION_STATUS_END -->
