@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 04:15+0000\n"
+"POT-Creation-Date: 2026-12-02 04:15+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -81,6 +81,14 @@ msgstr ":gh:`143008`: اصلاح شرایط رقابت هنگام مقدارده
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`162678`: Fix truth testing using the truth value of the :meth:`~object.__len__` result without checking that it is a non-negative integer, when :meth:`~object.__bool__` is defined but accessing it raises :exc:`AttributeError`."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`144446`: Fix data races in the free-threaded build when reading frame object attributes while another thread is executing the frame."
+msgid ":gh:`162711`: Fix a performance regression in the :term:`free-threaded build` where a thread ran slower while the main thread was executing the same function concurrently."
+msgstr ":gh:`144446`: رفع رقابت‌های داده‌ای در ساخت نخ‌آزاد هنگام خواندن ویژگی‌های شیء قاب در حالی که نخ دیگری در حال اجرای قاب است."
 
 msgid ":gh:`162752`: Fix a performance regression in the :term:`free-threaded build` when assigning a special method to a class, such as ``C.__getitem__ = f``, while other threads are running. Replacing a Python function with another can now avoid stopping the world when the type slots are already up to date."
 msgstr ""
@@ -282,6 +290,9 @@ msgid ":gh:`161945`: :meth:`zipfile.ZipFile.open` now raises :exc:`~zipfile.BadZ
 msgstr ":issue:`39064`: کلاس :class:`zipfile.ZipFile` اکنون هنگام خواندن یک پرونده‌ی zip خراب که در آن آفست پوشه‌ی مرکزی منفی است، به جای ``ValueError`` استثنای :exc:`zipfile.BadZipFile` را بالا می‌آورد."
 
 msgid ":gh:`152845`: Fix :mod:`zipfile` dropping the UTF-8 (EFS) flag for existing entries when rewriting an archive in append mode, and honor an explicitly set flag on new entries. Patch by Kasra Ghodsi."
+msgstr ""
+
+msgid ":gh:`161966`: Fix :exc:`UnboundLocalError` in :mod:`email` header parsing when a domain literal in a ``Message-ID``, ``References`` or ``In-Reply-To`` header starts with whitespace, such as ``<a@[ x]>``."
 msgstr ""
 
 msgid ":gh:`161840`: Propagate exceptions raised while getting the length of the assigned value in :mod:`ctypes` array slice assignment instead of replacing them with a :exc:`ValueError`."
@@ -713,6 +724,11 @@ msgid "Windows"
 msgstr "Windows"
 
 #, fuzzy
+#| msgid ":gh:`156369`: Updated Windows builds to use OpenSSL 3.5.8."
+msgid ":gh:`162936`: Update Windows builds to use OpenSSL 3.5.10."
+msgstr ":gh:`156369`: به‌روزرسانی ساخت‌های ویندوز برای استفاده از OpenSSL 3.5.8."
+
+#, fuzzy
 #| msgid ":gh:`151159`: Updated bundled version of OpenSSL to 3.5.7."
 msgid ":gh:`161735`: Updated bundled version of ``zlib-ng`` to v2.2.5."
 msgstr ":gh:`151159`: به‌روزرسانی نسخه‌ی بسته‌بندی‌شده‌ی OpenSSL به ۳.۵.۷."
@@ -733,6 +749,12 @@ msgid "macOS"
 msgstr "مک‌اواس"
 
 msgid ":gh:`162362`: Fix a bug where importing :mod:`!ctypes.util` on macOS could load ``libc.dylib`` from the current working directory. Patch by Maurycy Pawłowski-Wieroński."
+msgstr ""
+
+msgid "iOS"
+msgstr ""
+
+msgid ":gh:`162115`: The iOS build utility script now contains better support for integrating third-party code into a project's site-packages folder. The testbed has been modified to use this script, ensuring that sub-interpreters can find all installed third-party dependencies."
 msgstr ""
 
 msgid "IDLE"
