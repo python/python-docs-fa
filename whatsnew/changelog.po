@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 04:15+0000\n"
+"POT-Creation-Date: 2026-12-03 04:14+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -45,6 +45,9 @@ msgstr ""
 msgid ":gh:`162493`: Update bundled `libexpat <https://libexpat.github.io/>`_ to version 2.11.0 for the fixes to :cve:`2026-124317`, :cve:`2026-128241`, and :cve:`2026-134703`."
 msgstr ":gh:`149698`: به‌روزرسانی `libexpat <https://libexpat.github.io/>`_ بسته‌بندی‌شده به نسخه‌ی ۲.۸.۱ برای رفع آسیب‌پذیری :cve:`2026-45186`."
 
+msgid ":cve:`2026-16052`, :gh:`161707`: :mod:`http.cookies` now raises :exc:`~http.cookies.CookieError` on any attempt to set a value string that contains the reserved separator character ``;`` to any attribute except :attr:`~http.cookies.Morsel.comment`."
+msgstr ""
+
 msgid ":cve:`2026-115791`, :gh:`161705`: Remove ``sys.path[0]`` in :mod:`gzip`, :mod:`tarfile` and :mod:`zipfile` command line interface to prevent shadowing standard library modules from extracted files. Issue reported by Jelle Zijlstra, patch by Gregory P. Smith and Victor Stinner."
 msgstr ""
 
@@ -57,6 +60,9 @@ msgid ":gh:`161192`: Update bundled `libexpat <https://libexpat.github.io/>`_ to
 msgstr ":gh:`149698`: به‌روزرسانی `libexpat <https://libexpat.github.io/>`_ بسته‌بندی‌شده به نسخه‌ی ۲.۸.۱ برای رفع آسیب‌پذیری :cve:`2026-45186`."
 
 msgid ":cve:`2026-116566`, :gh:`160898`: :func:`socket.getaddrinfo` now rejects null bytes within *host* and *port* parameters as this previously caused the values to be silently truncated."
+msgstr ""
+
+msgid ":cve:`2026-115559`, :gh:`160369`: :meth:`imaplib.IMAP4.starttls` now rejects unexpected plaintext buffered after the STARTTLS response, preventing it from being processed as TLS-protected data."
 msgstr ""
 
 msgid ":gh:`160499`: Fix unbounded memory growth in :mod:`asyncio` TLS connections when a peer stops reading but keeps sending records that make OpenSSL generate its own replies (such as TLS 1.2 renegotiation alerts).  Reading from the peer is now paused when this output accumulates, instead of only when application data does."
@@ -217,6 +223,9 @@ msgstr ":gh:`151773`: رفع فروپاشی در :func:`contextvars.ContextVar.s
 msgid "Library"
 msgstr "کتابخانه"
 
+msgid ":gh:`162698`: Fix the asyncio call graph to show the task waiting for the next result from asyncio.as_completed(). Patch by Timofei Ivankov."
+msgstr ""
+
 msgid ":gh:`162650`: Fix :mod:`tkinter` calls from other threads failing with :exc:`RuntimeError` after a nested :meth:`!mainloop` exited, for example after :meth:`!SimpleDialog.go` returned."
 msgstr ""
 
@@ -254,6 +263,11 @@ msgstr ""
 
 msgid ":gh:`162246`: Fix a reference leak in :class:`io.BufferedRWPair` when :meth:`~object.__init__` is called more than once: the previous reader and writer are now released."
 msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`111174`: Fix crash in :meth:`io.BytesIO.getbuffer` called repeatedly for empty BytesIO."
+msgid ":gh:`154997`: Fix a crash in :meth:`io.BufferedIOBase.detach`."
+msgstr ":gh:`111174`: رفع فروپاشی در :meth:`io.BytesIO.getbuffer` هنگامی که به‌صورت مکرر برای یک BytesIO خالی فراخوانی می‌شود."
 
 msgid ":gh:`162217`: Fix :exc:`asyncio.InvalidStateError` being logged when the standard input of an :mod:`asyncio` subprocess is closed after a task waiting in :meth:`proc.stdin.wait_closed() <asyncio.StreamWriter.wait_closed>` was cancelled."
 msgstr ""
@@ -565,6 +579,9 @@ msgstr ""
 msgid ":gh:`155233`: Fix :meth:`asyncio.Barrier.wait` returning duplicate indices when a waiting task is cancelled before the barrier is released.```"
 msgstr ""
 
+msgid ":gh:`158313`: Fix :mod:`ssl` leaving a system error on the OpenSSL error queue of the thread after raising :exc:`OSError`, which made later I/O on other SSL sockets in the same thread fail with the same error."
+msgstr ""
+
 msgid ":gh:`158166`: Fix the type of the ``msg`` attribute of :exc:`xml.etree.ElementTree.ParseError` in the pure Python implementation: it is now a string, as in the C implementation."
 msgstr ""
 
@@ -684,6 +701,11 @@ msgstr ""
 msgid "Build"
 msgstr "ساخت"
 
+#, fuzzy
+#| msgid ":gh:`156369`: Update Android and iOS build scripts to use OpenSSL 3.5.8."
+msgid ":gh:`162936`: Update Android and iOS build scripts to use OpenSSL 3.5.10."
+msgstr ":gh:`156369`: به‌روزرسانی اسکریپت‌های ساخت اندروید و iOS برای استفاده از OpenSSL 3.5.8."
+
 msgid ":gh:`162531`: Remove obsolete references to ``.pyo`` files from the build, install and clean scripts. Python has not created ``.pyo`` files since 3.5 (:pep:`488`)."
 msgstr ""
 
@@ -747,6 +769,11 @@ msgstr ""
 
 msgid "macOS"
 msgstr "مک‌اواس"
+
+#, fuzzy
+#| msgid ":gh:`156369`: Update macOS installer to use OpenSSL 3.5.8."
+msgid ":gh:`162936`: Update macOS installer to use OpenSSL 3.5.10."
+msgstr ":gh:`156369`: به‌روزرسانی نصب‌کننده‌ی macOS برای استفاده از OpenSSL 3.5.8."
 
 msgid ":gh:`162362`: Fix a bug where importing :mod:`!ctypes.util` on macOS could load ``libc.dylib`` from the current working directory. Patch by Maurycy Pawłowski-Wieroński."
 msgstr ""
