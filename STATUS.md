@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-02)
+(به‌روزرسانی: 2026-12-03)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -470,8 +470,8 @@
 | library/smtplib.po | 98.5% | 1.5% | 129 | 2 | 0 |
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
-| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 57 | 191 |
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
+| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 60 | 195 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
 | library/xml.dom.minidom.po | 98.4% | 0.0% | 60 | 0 | 1 |
 | library/marshal.po | 98.3% | 1.7% | 59 | 1 | 0 |
@@ -480,7 +480,6 @@
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
 | builtins/functions.po | 98.1% | 1.3% | 530 | 7 | 3 |
 | howto/perf_profiling.po | 98.1% | 1.9% | 53 | 1 | 0 |
-| library/http.cookies.po | 98.1% | 1.9% | 53 | 1 | 0 |
 | whatsnew/3.15.po | 98.1% | 1.1% | 817 | 9 | 7 |
 | library/tracemalloc.po | 98.1% | 1.9% | 153 | 3 | 0 |
 | library/array.po | 98.0% | 2.0% | 100 | 2 | 0 |
@@ -536,6 +535,7 @@
 | library/struct.po | 94.2% | 5.3% | 194 | 11 | 1 |
 | howto/abi3t-migration.po | 93.9% | 5.6% | 168 | 10 | 1 |
 | c-api/function.po | 93.6% | 2.1% | 44 | 1 | 2 |
+| library/http.cookies.po | 93.0% | 1.8% | 53 | 1 | 3 |
 | library/multiprocessing.shared_memory.po | 92.9% | 7.1% | 52 | 4 | 0 |
 | library/email.generator.po | 92.7% | 7.3% | 38 | 3 | 0 |
 | library/types.po | 92.1% | 1.8% | 105 | 2 | 7 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.6%** | **0.8%** | **90075** | **731** | **509** |
+| **مجموع** | **98.6%** | **0.8%** | **90075** | **734** | **516** |
 <!-- TRANSLATION_STATUS_END -->
