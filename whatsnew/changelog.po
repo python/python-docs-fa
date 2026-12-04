@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 04:14+0000\n"
+"POT-Creation-Date: 2026-12-04 04:09+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -97,6 +97,9 @@ msgid ":gh:`162711`: Fix a performance regression in the :term:`free-threaded bu
 msgstr ":gh:`144446`: رفع رقابت‌های داده‌ای در ساخت نخ‌آزاد هنگام خواندن ویژگی‌های شیء قاب در حالی که نخ دیگری در حال اجرای قاب است."
 
 msgid ":gh:`162752`: Fix a performance regression in the :term:`free-threaded build` when assigning a special method to a class, such as ``C.__getitem__ = f``, while other threads are running. Replacing a Python function with another can now avoid stopping the world when the type slots are already up to date."
+msgstr ""
+
+msgid ":gh:`162764`: Reduce the latency of stop-the-world pauses in the :term:`free-threaded build`. Threads that detach (for example, to block on a lock or around a blocking call) while a pause is pending now notify the requesting thread, and threads waiting to re-attach after a previous pause are asked to stop. Previously, such pauses could be delayed by about one millisecond."
 msgstr ""
 
 msgid ":gh:`152276`: For the :term:`free-threaded build`, avoid an assertion failure when an object becomes immortal while queued for biased reference counting (BRC) merging."
@@ -224,6 +227,9 @@ msgid "Library"
 msgstr "کتابخانه"
 
 msgid ":gh:`162698`: Fix the asyncio call graph to show the task waiting for the next result from asyncio.as_completed(). Patch by Timofei Ivankov."
+msgstr ""
+
+msgid ":gh:`161384`: Fix :attr:`ipaddress.IPv6Network.exploded` for networks with a scope ID and avoid redundant string round-tripping in ``_BaseV6._explode_shorthand_ip_string()``."
 msgstr ""
 
 msgid ":gh:`162650`: Fix :mod:`tkinter` calls from other threads failing with :exc:`RuntimeError` after a nested :meth:`!mainloop` exited, for example after :meth:`!SimpleDialog.go` returned."
@@ -789,6 +795,14 @@ msgstr "IDLE"
 
 msgid ":gh:`161477`: Fix ``repr()`` of ``idlelib.redirector.WidgetRedirector`` and ``idlelib.redirector.OriginalCommand``, which displayed a spurious one-element tuple."
 msgstr ""
+
+msgid "Tools/Demos"
+msgstr "Tools/Demos"
+
+#, fuzzy
+#| msgid ":gh:`141510`: Add built-in :class:`frozendict` type. Patch by Victor Stinner."
+msgid ":gh:`163039`: Add support for :class:`float` numbers to ``python-gdb.py``. Patch by Victor Stinner."
+msgstr ":gh:`141510`: افزودن نوع :class:`frozendict` توکار. اصلاحیه از Victor Stinner."
 
 msgid "C API"
 msgstr "رابط C API"
@@ -1746,9 +1760,6 @@ msgstr ":gh:`90304`: جلوگیری از خطای راه‌اندازی IDLE ز�
 
 msgid ":gh:`135511`: Fix display of :exc:`NameError` and :exc:`AttributeError` with multi-line message."
 msgstr ":gh:`135511`: رفع مشکل نمایش :exc:`NameError` و :exc:`AttributeError` با پیام‌های چندسطری."
-
-msgid "Tools/Demos"
-msgstr "Tools/Demos"
 
 msgid ":gh:`158451`: ``python-gdb.py`` is now able to format an invalid Unicode string: render invalid characters as ``\\Uhhhhhhhh`` instead of raising an exception. Patch by Victor Stinner."
 msgstr ":gh:`158451`: ``python-gdb.py`` اکنون قادر است یک رشته‌ی یونیکد نامعتبر را قالب‌بندی کند: نویسه‌های نامعتبر را به صورت ``\\Uhhhhhhhh`` به جای ایجاد استثنا رندر کند. وصله توسط Victor Stinner."

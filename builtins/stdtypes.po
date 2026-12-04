@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 04:11+0000\n"
+"POT-Creation-Date: 2026-12-04 04:09+0000\n"
 "PO-Revision-Date: 2026-10-17 07:55+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: none\n"
@@ -2444,6 +2444,35 @@ msgstr ""
 msgid "Return ``True`` if all cased characters [4]_ in the string are uppercase and there is at least one cased character, ``False`` otherwise."
 msgstr "اگر همه‌ی نویسه‌های دارای حالت (cased) [4]_ درون رشته به شکل حروف بزرگ باشند و دست‌کم یک نویسه‌ی دارای حالت وجود داشته باشد، ``True`` و در غیر این صورت ``False`` برمی‌گرداند."
 
+#, fuzzy
+#| msgid ""
+#| ">>> 'abc123'.isalnum()\n"
+#| "True\n"
+#| ">>> 'abc123!@#'.isalnum()\n"
+#| "False\n"
+#| ">>> ''.isalnum()\n"
+#| "False\n"
+#| ">>> ' '.isalnum()\n"
+#| "False"
+msgid ""
+">>> 'BANANA'.isupper()\n"
+"True\n"
+">>> 'banana'.isupper()\n"
+"False\n"
+">>> 'baNana'.isupper()\n"
+"False\n"
+">>> ' '.isupper()\n"
+"False"
+msgstr ""
+">>> 'abc123'.isalnum()\n"
+"True\n"
+">>> 'abc123!@#'.isalnum()\n"
+"False\n"
+">>> ''.isalnum()\n"
+"False\n"
+">>> ' '.isalnum()\n"
+"False"
+
 msgid "Return a string which is the concatenation of the strings in *iterable*. A :exc:`TypeError` will be raised if there are any non-string values in *iterable*, including :class:`bytes` objects.  The separator between elements is the string providing this method. For example:"
 msgstr "رشته‌ای را بازمی‌گرداند که حاصل الحاق رشته‌های موجود در *iterable* است. اگر در *iterable* مقدارهای غیر رشته‌ای وجود داشته باشد، از جمله شیءهای :class:`bytes`، استثنای :exc:`TypeError` پرتاب می‌شود. جداکننده‌ی میان المان‌ها، رشته‌ای است که این متد را فراهم می‌کند. برای مثال:"
 
@@ -2492,8 +2521,26 @@ msgstr ""
 ">>> 'Lower Method Example'.lower()\n"
 "'lower method example'"
 
+#, fuzzy
+#| msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase.  Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains uncased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but e.g. \"Lt\" (Letter, titlecase)."
+msgid "Note that ``s.lower().islower()`` might be ``False`` if ``s`` contains uncased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but for instance \"Lt\" (Letter, titlecase)."
+msgstr "یک کپی از رشته را برمی‌گرداند که در آن تمام نویسه‌های دارای حالت [4]_ به حروف بزرگ تبدیل شده‌اند. توجه داشته باشید که ``s.upper().isupper()`` ممکن است ``False`` باشد اگر ``s`` حاوی نویسه‌های بدون حالت باشد یا اگر دسته یونیکد نویسه‌های حاصل \"Lu\" (حرف، بزرگ) نباشد، بلکه برای مثال \"Lt\" (حرف، حالت عنوان) باشد."
+
+msgid "For example, see the word \"Python\" written in Punjabi:"
+msgstr ""
+
+msgid ""
+">>> 'ازگر'.lower().islower()\n"
+"False"
+msgstr ""
+
 msgid "The lowercasing algorithm used is `described in section 3.13.2 'Default Case Conversion' of the Unicode Standard <https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/#G34078>`__."
 msgstr "الگوریتم کوچک‌سازی حروف استفاده‌شده در `بخش 3.13.2 'Default Case Conversion' از استاندارد یونیکد <https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/#G34078>`__ شرح داده شده است."
+
+#, fuzzy
+#| msgid "See also :meth:`str.lower` and :meth:`str.upper`."
+msgid "See also :meth:`islower` and :meth:`upper`."
+msgstr "همچنین :meth:`str.lower` و :meth:`str.upper` را ببینید."
 
 msgid "Return a copy of the string with leading characters removed.  The *chars* argument is a string specifying the set of characters to be removed.  If omitted or ``None``, the *chars* argument defaults to removing whitespace.  The *chars* argument is not a prefix; rather, all combinations of its values are stripped::"
 msgstr "کپی‌ای از رشته را با حذف نویسه‌های ابتدایی برمی‌گرداند. آرگومان *chars* رشته‌ای است که مجموعه نویسه‌هایی را که باید حذف شوند مشخص می‌کند. اگر ذکر نشود یا ``None`` باشد، آرگومان *chars* به‌طور پیش‌فرض فاصله‌های خالی را حذف می‌کند. آرگومان *chars* یک پیشوند نیست؛ بلکه تمام ترکیب‌های مقادیر آن حذف می‌شوند::"
@@ -3058,12 +3105,32 @@ msgid "See also the :mod:`codecs` module for a more flexible approach to custom 
 msgstr "برای رویکردی انعطاف‌پذیرتر به نگاشت‌های سفارشی نویسه‌ها، ماژول :mod:`codecs` را نیز ببینید."
 
 #, fuzzy
+#| msgid "Return a copy of the string with all the cased characters [4]_ converted to lowercase. For example:"
+msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase."
+msgstr "یک نسخه از رشته را برمی‌گرداند که تمام نویسه‌های دارای حالت (cased) [4]_ آن به حروف کوچک تبدیل شده‌اند. برای مثال:"
+
+msgid ""
+">>> 'Upper Method Example'.upper()\n"
+"'UPPER METHOD EXAMPLE'"
+msgstr ""
+
+#, fuzzy
 #| msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase.  Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains uncased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but e.g. \"Lt\" (Letter, titlecase)."
-msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase.  Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains no cased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but e.g. \"Lt\" (Letter, titlecase)."
+msgid "Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains no cased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but for instance \"Lt\" (Letter, titlecase)."
 msgstr "یک کپی از رشته را برمی‌گرداند که در آن تمام نویسه‌های دارای حالت [4]_ به حروف بزرگ تبدیل شده‌اند. توجه داشته باشید که ``s.upper().isupper()`` ممکن است ``False`` باشد اگر ``s`` حاوی نویسه‌های بدون حالت باشد یا اگر دسته یونیکد نویسه‌های حاصل \"Lu\" (حرف، بزرگ) نباشد، بلکه برای مثال \"Lt\" (حرف، حالت عنوان) باشد."
+
+msgid ""
+">>> 'ازگر'.upper().isupper()\n"
+"False"
+msgstr ""
 
 msgid "The uppercasing algorithm used is `described in section 3.13.2 'Default Case Conversion' of the Unicode Standard <https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/#G34078>`__."
 msgstr "الگوریتم بزرگ‌سازی حروف استفاده‌شده در `بخش 3.13.2 'Default Case Conversion' از استاندارد یونیکد <https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/#G34078>`__ شرح داده شده است."
+
+#, fuzzy
+#| msgid "See also :meth:`index` and :meth:`find`."
+msgid "See also :meth:`isupper` and :meth:`lower`."
+msgstr "همچنین ببینید :meth:`index` و :meth:`find`."
 
 msgid "Return a copy of the string left filled with ASCII ``'0'`` digits to make a string of length *width*. A leading sign prefix (``'+'``/``'-'``) is handled by inserting the padding *after* the sign character rather than before. The original string is returned if *width* is less than or equal to ``len(s)``."
 msgstr "یک کپی از رشته را برمی‌گرداند که از سمت چپ با ارقام ``'0'`` ASCII پر شده است تا رشته‌ای به طول *width* بسازد. پیشوند علامت ابتدایی (``'+'``/``'-'``) به‌گونه‌ای مدیریت می‌شود که پرکننده *بعد از* نویسه علامت درج می‌شود، نه قبل از آن. اگر *width* کمتر یا مساوی با ``len(s)`` باشد، رشته اصلی برگردانده می‌شود."
