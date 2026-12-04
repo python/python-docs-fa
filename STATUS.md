@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-03)
+(به‌روزرسانی: 2026-12-04)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -226,13 +226,11 @@
 | library/itertools.po | 100.0% | 0.0% | 200 | 0 | 0 |
 | library/keyword.po | 100.0% | 0.0% | 7 | 0 | 0 |
 | library/language.po | 100.0% | 0.0% | 3 | 0 | 0 |
-| library/linecache.po | 100.0% | 0.0% | 17 | 0 | 0 |
 | library/lzma.po | 100.0% | 0.0% | 128 | 0 | 0 |
 | library/mailcap.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/markup.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/math.integer.po | 100.0% | 0.0% | 15 | 0 | 0 |
 | library/math.po | 100.0% | 0.0% | 280 | 0 | 0 |
-| library/mimetypes.po | 100.0% | 0.0% | 68 | 0 | 0 |
 | library/mm.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/modulefinder.po | 100.0% | 0.0% | 16 | 0 | 0 |
 | library/modules.po | 100.0% | 0.0% | 3 | 0 | 0 |
@@ -343,7 +341,6 @@
 | tutorial/inputoutput.po | 100.0% | 0.0% | 112 | 0 | 0 |
 | tutorial/interactive.po | 100.0% | 0.0% | 7 | 0 | 0 |
 | tutorial/interpreter.po | 100.0% | 0.0% | 33 | 0 | 0 |
-| tutorial/introduction.po | 100.0% | 0.0% | 120 | 0 | 0 |
 | tutorial/stdlib.po | 100.0% | 0.0% | 67 | 0 | 0 |
 | tutorial/stdlib2.po | 100.0% | 0.0% | 65 | 0 | 0 |
 | tutorial/venv.po | 100.0% | 0.0% | 43 | 0 | 0 |
@@ -357,7 +354,6 @@
 | whatsnew/3.3.po | 100.0% | 0.0% | 682 | 0 | 0 |
 | whatsnew/3.5.po | 100.0% | 0.0% | 578 | 0 | 0 |
 | whatsnew/index.po | 100.0% | 0.0% | 3 | 0 | 0 |
-| reference/datamodel.po | 99.9% | 0.0% | 915 | 0 | 1 |
 | library/typing.po | 99.9% | 0.1% | 860 | 1 | 0 |
 | library/datetime.po | 99.9% | 0.1% | 692 | 1 | 0 |
 | library/tkinter.po | 99.8% | 0.2% | 1252 | 2 | 0 |
@@ -365,6 +361,7 @@
 | whatsnew/3.6.po | 99.8% | 0.2% | 543 | 1 | 0 |
 | whatsnew/2.7.po | 99.8% | 0.2% | 497 | 1 | 0 |
 | library/tkinter.ttk.po | 99.8% | 0.2% | 475 | 1 | 0 |
+| reference/datamodel.po | 99.8% | 0.1% | 914 | 1 | 1 |
 | library/socket.po | 99.7% | 0.0% | 391 | 0 | 1 |
 | library/doctest.po | 99.7% | 0.3% | 380 | 1 | 0 |
 | whatsnew/3.9.po | 99.7% | 0.3% | 379 | 1 | 0 |
@@ -442,10 +439,8 @@
 | library/zlib.po | 99.0% | 1.0% | 102 | 1 | 0 |
 | library/unicodedata.po | 99.0% | 1.0% | 99 | 1 | 0 |
 | howto/urllib2.po | 99.0% | 0.0% | 98 | 0 | 1 |
-| builtins/stdtypes.po | 99.0% | 1.0% | 1643 | 16 | 1 |
 | c-api/stable.po | 99.0% | 1.0% | 96 | 1 | 0 |
 | tutorial/errors.po | 99.0% | 1.0% | 95 | 1 | 0 |
-| using/mac.po | 99.0% | 1.0% | 95 | 1 | 0 |
 | c-api/long.po | 98.9% | 0.5% | 181 | 1 | 1 |
 | library/json.po | 98.9% | 1.1% | 181 | 2 | 0 |
 | library/pdb.po | 98.9% | 1.1% | 177 | 2 | 0 |
@@ -463,6 +458,7 @@
 | library/signal.po | 98.6% | 1.4% | 143 | 2 | 0 |
 | library/timeit.po | 98.6% | 1.4% | 70 | 1 | 0 |
 | library/tomllib.po | 98.6% | 1.4% | 68 | 1 | 0 |
+| library/mimetypes.po | 98.5% | 1.5% | 67 | 1 | 0 |
 | reference/import.po | 98.5% | 1.0% | 201 | 2 | 1 |
 | c-api/type.po | 98.5% | 1.5% | 200 | 3 | 0 |
 | c-api/datetime.po | 98.5% | 1.5% | 66 | 1 | 0 |
@@ -470,11 +466,13 @@
 | library/smtplib.po | 98.5% | 1.5% | 129 | 2 | 0 |
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
+| builtins/stdtypes.po | 98.4% | 1.3% | 1643 | 21 | 5 |
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
-| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 60 | 195 |
+| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 61 | 197 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
 | library/xml.dom.minidom.po | 98.4% | 0.0% | 60 | 0 | 1 |
 | library/marshal.po | 98.3% | 1.7% | 59 | 1 | 0 |
+| tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
 | sphinx.po | 98.3% | 1.0% | 964 | 10 | 7 |
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
@@ -488,10 +486,10 @@
 | howto/logging-cookbook.po | 97.9% | 1.8% | 424 | 8 | 1 |
 | library/sqlite3.po | 97.9% | 1.5% | 471 | 7 | 3 |
 | library/msvcrt.po | 97.9% | 2.1% | 47 | 1 | 0 |
+| using/mac.po | 97.9% | 2.1% | 94 | 2 | 0 |
 | faq/library.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | library/collections.abc.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | using/cmdline.po | 97.9% | 2.1% | 276 | 6 | 0 |
-| library/tempfile.po | 97.8% | 1.1% | 89 | 1 | 1 |
 | c-api/slots.po | 97.8% | 2.2% | 44 | 1 | 0 |
 | c-api/init_config.po | 97.8% | 1.5% | 654 | 10 | 5 |
 | library/email.charset.po | 97.7% | 2.3% | 43 | 1 | 0 |
@@ -533,8 +531,10 @@
 | c-api/reflection.po | 94.4% | 0.0% | 17 | 0 | 1 |
 | howto/annotations.po | 94.2% | 1.9% | 49 | 1 | 2 |
 | library/struct.po | 94.2% | 5.3% | 194 | 11 | 1 |
+| library/linecache.po | 94.1% | 5.9% | 16 | 1 | 0 |
 | howto/abi3t-migration.po | 93.9% | 5.6% | 168 | 10 | 1 |
 | c-api/function.po | 93.6% | 2.1% | 44 | 1 | 2 |
+| library/tempfile.po | 93.5% | 3.2% | 87 | 3 | 3 |
 | library/http.cookies.po | 93.0% | 1.8% | 53 | 1 | 3 |
 | library/multiprocessing.shared_memory.po | 92.9% | 7.1% | 52 | 4 | 0 |
 | library/email.generator.po | 92.7% | 7.3% | 38 | 3 | 0 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.6%** | **0.8%** | **90075** | **734** | **516** |
+| **مجموع** | **98.6%** | **0.8%** | **90067** | **748** | **524** |
 <!-- TRANSLATION_STATUS_END -->
