@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 11:59+0000\n"
+"POT-Creation-Date: 2026-12-05 04:10+0000\n"
 "PO-Revision-Date: 2021-06-28 01:05+0000\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -122,6 +122,18 @@ msgstr "کلاس :class:`Header` همچنین تعدادی متد برای پش�
 
 msgid "Returns an approximation of the :class:`Header` as a string, using an unlimited line length.  All pieces are decoded using the specified encoding and joined together appropriately.  Any pieces with a charset of ``'unknown-8bit'`` are decoded as ASCII using the ``'replace'`` error handler."
 msgstr "یک تقریب از :class:`Header` را به عنوان یک رشته بازمی‌گرداند، با استفاده از طول سطر نامحدود. تمام قطعات با استفاده از کدگذاری مشخص شده کدگشایی شده و به‌صورت مناسب به هم متصل می‌شوند. هر قطعه‌ای که مجموعه نویسه‌های آن ``'unknown-8bit'`` باشد، به عنوان اسکی با استفاده از هندلر خطای ``'replace'`` کدگشایی می‌شود."
+
+msgid "Note that :class:`Header` itself does not do any encoded word decoding.  For example, ``str(Header('=?utf-8?q?Caf=C3=A9?='))`` returns the string unchanged.  To obtain a Header object with the encoded words decoded, use :func:`decode_header` and :func:`make_header`::"
+msgstr ""
+
+msgid ""
+">>> from email.header import decode_header, make_header\n"
+">>> str(make_header(decode_header('=?utf-8?q?Caf=C3=A9?=')))\n"
+"'Café'"
+msgstr ""
+
+msgid "Alternatively, messages parsed with the :data:`email.policy.default` policy decode their headers automatically."
+msgstr ""
 
 msgid "Added handling for the ``'unknown-8bit'`` charset."
 msgstr "پشتیبانی از مجموعه‌نویسه‌ی ``'unknown-8bit'`` افزوده شد."

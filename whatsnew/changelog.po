@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 04:09+0000\n"
+"POT-Creation-Date: 2026-12-05 04:10+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -87,6 +87,9 @@ msgstr ":gh:`143008`: اصلاح شرایط رقابت هنگام مقدارده
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`163121`: Fix a :exc:`SyntaxError` when ``_`` is used as a keyword name in a class pattern right after a positional pattern, as in ``case C(p, _=x):``."
+msgstr ""
 
 msgid ":gh:`162678`: Fix truth testing using the truth value of the :meth:`~object.__len__` result without checking that it is a non-negative integer, when :meth:`~object.__bool__` is defined but accessing it raises :exc:`AttributeError`."
 msgstr ""
@@ -225,6 +228,9 @@ msgstr ":gh:`151773`: رفع فروپاشی در :func:`contextvars.ContextVar.s
 
 msgid "Library"
 msgstr "کتابخانه"
+
+msgid ":gh:`162724`: Fix a leak of per-thread Tcl resources (an event handle on Windows) in :mod:`tkinter` when a thread which made calls to a Tcl interpreter in other thread, or which created a Tcl interpreter, exits."
+msgstr ""
 
 msgid ":gh:`162698`: Fix the asyncio call graph to show the task waiting for the next result from asyncio.as_completed(). Patch by Timofei Ivankov."
 msgstr ""
@@ -466,6 +472,11 @@ msgstr ":gh:`156810`: رفع یک فروپاشی با خطای :exc:`UnicodeEnco
 msgid ":gh:`160561`: Fix a descriptor leak in :func:`socket.fromfd` when the socket constructor rejects its arguments. The duplicated descriptor was never closed."
 msgstr ""
 
+#, fuzzy
+#| msgid ":gh:`105623`: Fix performance degradation in :class:`logging.handlers.RotatingFileHandler`. Patch by Craig Robson."
+msgid ":gh:`160433`: Fix incorrect backup names around daylight saving time changes in :class:`logging.handlers.TimedRotatingFileHandler`, including delayed rollovers."
+msgstr ":gh:`105623`: رفع افت کارایی در :class:`logging.handlers.RotatingFileHandler`. وصله توسط Craig Robson."
+
 msgid ":gh:`60299`: Fix :class:`urllib.request.ProxyDigestAuthHandler` failing to authenticate. It looked up credentials using the target request URL instead of the proxy's authority, so passwords registered via ``add_password()`` against the proxy never matched. Patch by Senthil Kumaran."
 msgstr ""
 
@@ -628,6 +639,11 @@ msgstr ":gh:`151126`: رفع فروپاشی ناشی از تنظیم‌نشدن 
 msgid ":gh:`155935`: Fix :meth:`!importlib.machinery.FileFinder.discover` looping forever when the underlying directory scan keeps failing with :exc:`OSError`. A failing scan now ends the listing instead of being retried."
 msgstr ""
 
+#, fuzzy
+#| msgid ":gh:`155428`: Ensure that :func:`hmac.digest` and :meth:`hmac.HMAC.digest` output identical values when using a digest's block size smaller than 16. Patch by Bénédikt Tran."
+msgid ":gh:`155419`: Ensure that :func:`hashlib.file_digest` honors the current position of the file object when given an :class:`io.BytesIO` object. Patch by Bénédikt Tran."
+msgstr ":gh:`155428`: اطمینان حاصل کنید که :func:`hmac.digest` و :meth:`hmac.HMAC.digest` مقادیر یکسانی را هنگام استفاده از اندازه‌ی بلوک درهم‌سازی کوچک‌تر از ۱۶ خروجی می‌دهند. وصله‌ای از Bénédikt Tran."
+
 msgid ":gh:`155003`: Fix :class:`multiprocessing.shared_memory.SharedMemory` leaking its file descriptor and printing an ignored :exc:`BufferError` when garbage collected while its :attr:`~multiprocessing.shared_memory.SharedMemory.buf` was still in use, for example by a NumPy array. :attr:`!buf` now also stays usable after the :class:`!SharedMemory` object is garbage collected."
 msgstr ""
 
@@ -722,6 +738,9 @@ msgid ":gh:`153668`: Disable ``unicodectype.c`` optimization in regular Windows 
 msgstr ""
 
 msgid ":gh:`162170`: ``make install`` now depends on the ``all`` target, so running it directly after ``./configure --enable-optimizations`` installs the PGO-optimized interpreter rather than an unoptimized build."
+msgstr ""
+
+msgid ":gh:`161821`: When building with ``--with-lto`` and Clang, :program:`configure` now checks that the linker can link LTO objects and falls back to ``lld`` (``-fuse-ld=lld``) if it cannot.  This fixes LTO builds on systems where the default GNU linker lacks the ``LLVMgold.so`` plugin, such as Debian 13."
 msgstr ""
 
 msgid ":gh:`136267`: ``build-details.json`` now takes ``language.version_info``, ``implementation.version`` and ``implementation.hexversion`` from :file:`Include/patchlevel.h` instead of the interpreter running the generator, which can be a different patch release under :option:`--with-build-python`."

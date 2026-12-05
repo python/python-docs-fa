@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 04:11+0000\n"
+"POT-Creation-Date: 2026-12-05 04:10+0000\n"
 "PO-Revision-Date: 2026-10-15 19:39+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -735,8 +735,11 @@ msgstr "شکست وظیفه دیگر به‌صورت بی‌صدا نادیده 
 msgid "Enable Link Time Optimization (LTO) in any build (disabled by default)."
 msgstr "فعال کردن بهینه‌سازی زمان پیوند (LTO) در هر ساخت (به‌طور پیش‌فرض غیرفعال است)."
 
-msgid "The C compiler Clang requires ``llvm-ar`` for LTO (``ar`` on macOS), as well as an LTO-aware linker (``ld.gold`` or ``lld``)."
-msgstr "کامپایلر C یعنی Clang برای LTO نیازمند ``llvm-ar`` (در macOS، ``ar``) و همچنین یک پیونددهنده آگاه از LTO (``ld.gold`` یا ``lld``) است."
+msgid "The C compiler Clang requires ``llvm-ar`` for LTO (``ar`` on macOS), as well as an LTO-aware linker (``ld.gold`` or ``lld``). GNU linkers require the ``LLVMgold.so`` plugin for Clang LTO; ``lld`` does not. On platforms other than macOS, configure tries ``-fuse-ld=lld`` if the configured linker cannot link a Clang LTO program."
+msgstr ""
+
+msgid "Fall back to ``lld`` when the configured linker cannot link Clang LTO programs."
+msgstr ""
 
 msgid "To use ThinLTO feature, use ``--with-lto=thin`` on Clang."
 msgstr "برای بهره‌گیری از ویژگی ThinLTO، در Clang از ``--with-lto=thin`` استفاده کنید."
@@ -1608,6 +1611,9 @@ msgstr "پانوشت‌ها"
 
 msgid "``git clean -fdx`` is an even more extreme way to \"clean\" your checkout. It removes all files not known to Git. When bug hunting using ``git bisect``, this is `recommended between probes <https://github.com/python/cpython/issues/114505#issuecomment-1907021718>`_ to guarantee a completely clean build. **Use with care**, as it will delete all files not checked into Git, including your new, uncommitted work."
 msgstr "``git clean -fdx`` راهی باز هم افراطی‌تر برای «تمیز کردن» چک‌اوت (checkout) شماست. این دستور تمام پرونده‌هایی را که Git آن‌ها را نمی‌شناسد حذف می‌کند. هنگام جست‌وجوی اشکال با استفاده از ``git bisect``، انجام این کار `بین کاوش‌ها توصیه می‌شود <https://github.com/python/cpython/issues/114505#issuecomment-1907021718>`_ تا یک ساخت کاملاً تمیز تضمین شود. **با احتیاط استفاده کنید**، زیرا تمام پرونده‌هایی را که در Git ثبت نشده‌اند حذف خواهد کرد، از جمله کارهای جدید و کامیت‌نشده‌ی شما."
+
+#~ msgid "The C compiler Clang requires ``llvm-ar`` for LTO (``ar`` on macOS), as well as an LTO-aware linker (``ld.gold`` or ``lld``)."
+#~ msgstr "کامپایلر C یعنی Clang برای LTO نیازمند ``llvm-ar`` (در macOS، ``ar``) و همچنین یک پیونددهنده آگاه از LTO (``ld.gold`` یا ``lld``) است."
 
 #~ msgid "make"
 #~ msgstr "make"
