@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-04)
+(به‌روزرسانی: 2026-12-05)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -182,7 +182,6 @@
 | library/email.encoders.po | 100.0% | 0.0% | 15 | 0 | 0 |
 | library/email.errors.po | 100.0% | 0.0% | 26 | 0 | 0 |
 | library/email.examples.po | 100.0% | 0.0% | 20 | 0 | 0 |
-| library/email.header.po | 100.0% | 0.0% | 46 | 0 | 0 |
 | library/email.headerregistry.po | 100.0% | 0.0% | 112 | 0 | 0 |
 | library/email.iterators.po | 100.0% | 0.0% | 12 | 0 | 0 |
 | library/email.mime.po | 100.0% | 0.0% | 38 | 0 | 0 |
@@ -466,11 +465,11 @@
 | library/smtplib.po | 98.5% | 1.5% | 129 | 2 | 0 |
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
-| builtins/stdtypes.po | 98.4% | 1.3% | 1643 | 21 | 5 |
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
-| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 61 | 197 |
+| builtins/stdtypes.po | 98.4% | 1.3% | 1643 | 22 | 5 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
 | library/xml.dom.minidom.po | 98.4% | 0.0% | 60 | 0 | 1 |
+| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 63 | 200 |
 | library/marshal.po | 98.3% | 1.7% | 59 | 1 | 0 |
 | tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
@@ -523,15 +522,16 @@
 | reference/simple_stmts.po | 95.3% | 0.6% | 307 | 2 | 13 |
 | library/dis.po | 95.3% | 1.4% | 405 | 6 | 14 |
 | using/ios.po | 95.3% | 2.4% | 81 | 2 | 2 |
-| using/configure.po | 95.1% | 4.9% | 465 | 24 | 0 |
 | faq/extending.po | 95.1% | 1.6% | 58 | 1 | 2 |
 | library/xmlrpc.client.po | 94.8% | 3.4% | 110 | 4 | 2 |
 | library/netrc.po | 94.7% | 5.3% | 18 | 1 | 0 |
+| using/configure.po | 94.7% | 4.9% | 464 | 24 | 2 |
 | c-api/gen.po | 94.4% | 5.6% | 17 | 1 | 0 |
 | c-api/reflection.po | 94.4% | 0.0% | 17 | 0 | 1 |
 | howto/annotations.po | 94.2% | 1.9% | 49 | 1 | 2 |
 | library/struct.po | 94.2% | 5.3% | 194 | 11 | 1 |
 | library/linecache.po | 94.1% | 5.9% | 16 | 1 | 0 |
+| library/email.header.po | 93.9% | 0.0% | 46 | 0 | 3 |
 | howto/abi3t-migration.po | 93.9% | 5.6% | 168 | 10 | 1 |
 | c-api/function.po | 93.6% | 2.1% | 44 | 1 | 2 |
 | library/tempfile.po | 93.5% | 3.2% | 87 | 3 | 3 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.6%** | **0.8%** | **90067** | **748** | **524** |
+| **مجموع** | **98.6%** | **0.8%** | **90066** | **751** | **532** |
 <!-- TRANSLATION_STATUS_END -->
