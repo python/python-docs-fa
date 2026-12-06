@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-05)
+(به‌روزرسانی: 2026-12-06)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -332,7 +332,6 @@
 | reference/toplevel_components.po | 100.0% | 0.0% | 32 | 0 | 0 |
 | tutorial/appendix.po | 100.0% | 0.0% | 28 | 0 | 0 |
 | tutorial/appetite.po | 100.0% | 0.0% | 17 | 0 | 0 |
-| tutorial/classes.po | 100.0% | 0.0% | 154 | 0 | 0 |
 | tutorial/controlflow.po | 100.0% | 0.0% | 226 | 0 | 0 |
 | tutorial/datastructures.po | 100.0% | 0.0% | 139 | 0 | 0 |
 | tutorial/floatingpoint.po | 100.0% | 0.0% | 76 | 0 | 0 |
@@ -469,7 +468,7 @@
 | builtins/stdtypes.po | 98.4% | 1.3% | 1643 | 22 | 5 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
 | library/xml.dom.minidom.po | 98.4% | 0.0% | 60 | 0 | 1 |
-| whatsnew/changelog.po | 98.4% | 0.4% | 15726 | 63 | 200 |
+| whatsnew/changelog.po | 98.3% | 0.4% | 15726 | 64 | 201 |
 | library/marshal.po | 98.3% | 1.7% | 59 | 1 | 0 |
 | tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
@@ -506,6 +505,7 @@
 | howto/instrumentation.po | 96.9% | 3.1% | 93 | 3 | 0 |
 | library/ssl.po | 96.9% | 1.9% | 558 | 11 | 7 |
 | library/concurrent.futures.po | 96.8% | 0.8% | 120 | 1 | 3 |
+| tutorial/classes.po | 96.8% | 3.2% | 149 | 5 | 0 |
 | c-api/codec.po | 96.7% | 3.3% | 29 | 1 | 0 |
 | library/traceback.po | 96.6% | 3.4% | 113 | 4 | 0 |
 | tutorial/modules.po | 96.6% | 0.9% | 113 | 1 | 3 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.6%** | **0.8%** | **90066** | **751** | **532** |
+| **مجموع** | **98.6%** | **0.8%** | **90061** | **757** | **533** |
 <!-- TRANSLATION_STATUS_END -->
