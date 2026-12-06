@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 04:10+0000\n"
+"POT-Creation-Date: 2026-12-06 04:10+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -280,6 +280,11 @@ msgstr ""
 #| msgid ":gh:`111174`: Fix crash in :meth:`io.BytesIO.getbuffer` called repeatedly for empty BytesIO."
 msgid ":gh:`154997`: Fix a crash in :meth:`io.BufferedIOBase.detach`."
 msgstr ":gh:`111174`: رفع فروپاشی در :meth:`io.BytesIO.getbuffer` هنگامی که به‌صورت مکرر برای یک BytesIO خالی فراخوانی می‌شود."
+
+#, fuzzy
+#| msgid ":gh:`151770`: Fix :meth:`datetime.datetime.fromisoformat` raising :exc:`AssertionError` instead of :exc:`ValueError` for an out-of-range month combined with a ``24:00`` time."
+msgid ":gh:`162306`: Fix :meth:`datetime.datetime.fromisoformat` to raise :exc:`ValueError` for a day of ``0`` combined with a ``24:00`` time, instead of returning the following date."
+msgstr ":gh:`151770`: اصلاح متد :meth:`datetime.datetime.fromisoformat` به طوری که برای ماه خارج از محدوده همراه با زمان ``24:00`` به جای :exc:`AssertionError` خطای :exc:`ValueError` را ایجاد کند."
 
 msgid ":gh:`162217`: Fix :exc:`asyncio.InvalidStateError` being logged when the standard input of an :mod:`asyncio` subprocess is closed after a task waiting in :meth:`proc.stdin.wait_closed() <asyncio.StreamWriter.wait_closed>` was cancelled."
 msgstr ""
@@ -781,6 +786,9 @@ msgid ":gh:`161735`: Updated bundled version of ``zlib-ng`` to v2.2.5."
 msgstr ":gh:`151159`: به‌روزرسانی نسخه‌ی بسته‌بندی‌شده‌ی OpenSSL به ۳.۵.۷."
 
 msgid ":gh:`159118`: Fix a crash (``RPC_NT_INTERNAL_ERROR``) and intermittent window class failures in :mod:`!_wmi` under high concurrency and load by initializing COM as multi-threaded (MTA) instead of apartment-threaded (STA)."
+msgstr ""
+
+msgid ":gh:`159237`: Fix the ``_winapi.CreateProcess`` audit event passing garbage instead of the *command_line* argument to audit hooks."
 msgstr ""
 
 msgid ":gh:`158414`: Fix a hang when writing an incomplete UTF-8 sequence to the Windows console."
