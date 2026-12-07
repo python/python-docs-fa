@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-06)
+(به‌روزرسانی: 2026-12-07)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -418,13 +418,13 @@
 | whatsnew/3.1.po | 99.2% | 0.8% | 131 | 1 | 0 |
 | whatsnew/3.11.po | 99.2% | 0.8% | 770 | 6 | 0 |
 | whatsnew/2.3.po | 99.2% | 0.8% | 384 | 3 | 0 |
-| library/os.po | 99.2% | 0.7% | 1124 | 8 | 1 |
 | c-api/buffer.po | 99.2% | 0.0% | 119 | 0 | 1 |
 | howto/mro.po | 99.2% | 0.8% | 119 | 1 | 0 |
 | library/http.client.po | 99.2% | 0.8% | 119 | 1 | 0 |
 | extending/newtypes.po | 99.2% | 0.8% | 117 | 1 | 0 |
 | library/re.po | 99.1% | 0.7% | 457 | 3 | 1 |
 | whatsnew/3.12.po | 99.1% | 0.9% | 901 | 8 | 0 |
+| library/os.po | 99.1% | 0.7% | 1124 | 8 | 2 |
 | howto/descriptor.po | 99.1% | 0.9% | 224 | 2 | 0 |
 | c-api/module.po | 99.1% | 0.9% | 223 | 2 | 0 |
 | c-api/interp-lifecycle.po | 99.1% | 0.9% | 221 | 2 | 0 |
@@ -465,12 +465,12 @@
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
-| builtins/stdtypes.po | 98.4% | 1.3% | 1643 | 22 | 5 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
 | library/xml.dom.minidom.po | 98.4% | 0.0% | 60 | 0 | 1 |
 | whatsnew/changelog.po | 98.3% | 0.4% | 15726 | 64 | 201 |
 | library/marshal.po | 98.3% | 1.7% | 59 | 1 | 0 |
 | tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
+| builtins/stdtypes.po | 98.3% | 1.3% | 1643 | 22 | 6 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
 | sphinx.po | 98.3% | 1.0% | 964 | 10 | 7 |
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.6%** | **0.8%** | **90061** | **757** | **533** |
+| **مجموع** | **98.6%** | **0.8%** | **90061** | **757** | **535** |
 <!-- TRANSLATION_STATUS_END -->
