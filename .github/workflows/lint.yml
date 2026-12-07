@@ -26,7 +26,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.12'
+          python-version: '3.x'
 
       - name: Install sphinx-lint and polib
         run: pip install sphinx-lint polib
@@ -36,14 +36,6 @@ jobs:
 
       - name: Setup virtual environment
         run: make venv
-        working-directory: ./Doc
-
-      - name: Pin Sphinx to 9.1.0
-        # make venv may resolve an older Sphinx via requirements.txt; pin
-        # explicitly so we get the reordered-ref / translated-display-text
-        # i18n fixes (sphinx-doc/sphinx#14144). Bump this once #14162 lands
-        # upstream and re-check whether the suppression below is still needed.
-        run: ./venv/bin/pip install "sphinx==9.1.0"
         working-directory: ./Doc
 
       - name: Checkout translation files
