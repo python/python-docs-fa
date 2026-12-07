@@ -30,14 +30,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.12'
+          python-version: '3.x'
 
       - name: Setup virtual environment
         run: make venv
-        working-directory: ./Doc
-
-      - name: Pin Sphinx to 9.1.0
-        run: ./venv/bin/pip install "sphinx==9.1.0"
         working-directory: ./Doc
 
       - name: Checkout translation files
