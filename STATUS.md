@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-07)
+(به‌روزرسانی: 2026-12-08)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -364,7 +364,6 @@
 | library/doctest.po | 99.7% | 0.3% | 380 | 1 | 0 |
 | whatsnew/3.9.po | 99.7% | 0.3% | 379 | 1 | 0 |
 | library/subprocess.po | 99.7% | 0.3% | 319 | 1 | 0 |
-| library/multiprocessing.po | 99.7% | 0.3% | 621 | 2 | 0 |
 | howto/enum.po | 99.7% | 0.3% | 308 | 1 | 0 |
 | library/xml.dom.po | 99.7% | 0.3% | 301 | 1 | 0 |
 | library/io.po | 99.7% | 0.3% | 286 | 1 | 0 |
@@ -385,6 +384,7 @@
 | library/zipfile.po | 99.5% | 0.5% | 215 | 1 | 0 |
 | library/select.po | 99.5% | 0.5% | 211 | 1 | 0 |
 | whatsnew/2.6.po | 99.5% | 0.5% | 623 | 3 | 0 |
+| library/multiprocessing.po | 99.5% | 0.5% | 620 | 3 | 0 |
 | library/shutil.po | 99.5% | 0.0% | 195 | 0 | 1 |
 | library/decimal.po | 99.5% | 0.5% | 385 | 2 | 0 |
 | whatsnew/3.2.po | 99.5% | 0.5% | 573 | 3 | 0 |
@@ -467,10 +467,10 @@
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
 | library/xml.dom.minidom.po | 98.4% | 0.0% | 60 | 0 | 1 |
-| whatsnew/changelog.po | 98.3% | 0.4% | 15726 | 64 | 201 |
 | library/marshal.po | 98.3% | 1.7% | 59 | 1 | 0 |
 | tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
 | builtins/stdtypes.po | 98.3% | 1.3% | 1643 | 22 | 6 |
+| whatsnew/changelog.po | 98.3% | 0.4% | 15726 | 66 | 203 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
 | sphinx.po | 98.3% | 1.0% | 964 | 10 | 7 |
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
@@ -558,5 +558,5 @@
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 61.1% | 38.9% | 22 | 14 | 0 |
-| **مجموع** | **98.6%** | **0.8%** | **90061** | **757** | **535** |
+| **مجموع** | **98.6%** | **0.8%** | **90060** | **760** | **537** |
 <!-- TRANSLATION_STATUS_END -->
