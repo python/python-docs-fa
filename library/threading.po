@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 04:10+0000\n"
+"POT-Creation-Date: 2026-12-10 04:13+0000\n"
 "PO-Revision-Date: 2026-10-06 19:52+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -42,7 +42,9 @@ msgstr "این ماژول روی WebAssembly کار نمی‌کند یا در د
 msgid "Introduction"
 msgstr "مقدمه"
 
-msgid "The :mod:`!threading` module provides a way to run multiple `threads <https://en.wikipedia.org/wiki/Thread_(computing)>`_ (smaller units of a process) concurrently within a single process. It allows for the creation and management of threads, making it possible to execute tasks in parallel, sharing memory space. Threads are particularly useful when tasks are I/O bound, such as file operations or making network requests, where much of the time is spent waiting for external resources."
+#, fuzzy
+#| msgid "The :mod:`!threading` module provides a way to run multiple `threads <https://en.wikipedia.org/wiki/Thread_(computing)>`_ (smaller units of a process) concurrently within a single process. It allows for the creation and management of threads, making it possible to execute tasks in parallel, sharing memory space. Threads are particularly useful when tasks are I/O bound, such as file operations or making network requests, where much of the time is spent waiting for external resources."
+msgid "The :mod:`!threading` module provides a way to run multiple `threads <https://en.wikipedia.org/wiki/Thread_(computing)>`_ (smaller units of a process) concurrently within a single process. It allows for the creation and management of threads, making it possible to execute tasks in parallel, sharing memory space. Threads are particularly useful when tasks are :term:`I/O-bound`, such as file operations or making network requests, where much of the time is spent waiting for external resources."
 msgstr "ماژول :mod:`!threading` راهی برای اجرای همزمان چندین `نخ <https://fa.wikipedia.org/wiki/ریسمان_(رایانش)>`_ (واحدهای کوچک‌تری از یک فرآیند) در یک فرآیند واحد فراهم می‌کند. این ماژول امکان ایجاد و مدیریت نخ‌ها را فراهم می‌کند و اجرای وظایف را به‌صورت موازی، با اشتراک‌گذاری فضای حافظه، ممکن می‌سازد. نخ‌ها به‌ویژه زمانی مفید هستند که وظایف محدود به I/O باشند، مانند عملیات پرونده یا ارسال درخواست‌های شبکه، که بخش زیادی از زمان صرف انتظار برای منابع خارجی می‌شود."
 
 msgid "A typical use case for :mod:`!threading` includes managing a pool of worker threads that can process multiple tasks concurrently.  Here's a basic example of creating and starting threads using :class:`~threading.Thread`::"
@@ -128,7 +130,9 @@ msgstr "در CPython، به دلیل :term:`قفل مفسر سراسری <global
 msgid "GIL and performance considerations"
 msgstr "ملاحظات GIL و کارایی"
 
-msgid "Unlike the :mod:`multiprocessing` module, which uses separate processes to bypass the :term:`global interpreter lock` (GIL), the threading module operates within a single process, meaning that all threads share the same memory space. However, the GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. Despite this, threads remain a useful tool for achieving concurrency in many scenarios."
+#, fuzzy
+#| msgid "Unlike the :mod:`multiprocessing` module, which uses separate processes to bypass the :term:`global interpreter lock` (GIL), the threading module operates within a single process, meaning that all threads share the same memory space. However, the GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. Despite this, threads remain a useful tool for achieving concurrency in many scenarios."
+msgid "Unlike the :mod:`multiprocessing` module, which uses separate processes to bypass the :term:`global interpreter lock` (GIL), the threading module operates within a single process, meaning that all threads share the same memory space. However, the GIL limits the performance gains of threading when it comes to :term:`CPU-bound` tasks, as only one thread can execute Python bytecode at a time. Despite this, threads remain a useful tool for achieving concurrency in many scenarios."
 msgstr "برخلاف ماژول :mod:`multiprocessing`، که از فرآیندهای جداگانه برای دور زدن :term:`global interpreter lock` (GIL) استفاده می‌کند، ماژول threading در یک فرآیند واحد کار می‌کند، به این معنا که همه نخ‌ها فضای حافظه یکسانی را به اشتراک می‌گذارند. با این حال، GIL بهبود عملکرد حاصل از نخ‌بندی را در وظایف محدود به CPU محدود می‌کند، زیرا در هر لحظه تنها یک نخ می‌تواند بایت‌کد پایتون را اجرا کند. با وجود این، نخ‌ها همچنان ابزاری مفید برای دستیابی به هم‌روندی در بسیاری از سناریوها هستند."
 
 msgid "As of Python 3.13, :term:`free-threaded <free threading>` builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see :pep:`703`)."

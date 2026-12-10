@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 12:56+0000\n"
+"POT-Creation-Date: 2026-12-10 04:13+0000\n"
 "PO-Revision-Date: 2026-09-15 13:25+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: none\n"
@@ -104,13 +104,17 @@ msgstr ""
 "      |   File 'taskgroups.py', line 107, in async TaskGroup.__aexit__()\n"
 "      |   File 't2.py', line 7, in async main()"
 
-msgid "Like :func:`print_call_graph`, but returns a string. If *future* is ``None`` and there's no current task, the function returns an empty string."
+#, fuzzy
+#| msgid "Like :func:`print_call_graph`, but returns a string. If *future* is ``None`` and there's no current task, the function returns an empty string."
+msgid "Like :func:`print_call_graph`, but returns a string. If *future* is ``None`` and there's no current task in the running event loop, the function returns an empty string. If *future* is ``None`` and there's no running event loop, the function raises :exc:`RuntimeError`."
 msgstr "مانند :func:`print_call_graph`، اما یک رشته برمی‌گرداند. اگر *future* برابر ``None`` باشد و هیچ وظیفه جاری‌ای وجود نداشته باشد، تابع یک رشته خالی برمی‌گرداند."
 
 msgid "Capture the async call graph for the current task or the provided :class:`Task` or :class:`Future`."
 msgstr "گراف فراخوانی ناهمگام برای وظیفه جاری یا :class:`Task` یا :class:`Future` ارائه‌شده را ضبط کنید."
 
-msgid "The function receives an optional *future* argument. If not passed, the current running task will be used. If there's no current task, the function returns ``None``."
+#, fuzzy
+#| msgid "The function receives an optional *future* argument. If not passed, the current running task will be used. If there's no current task, the function returns ``None``."
+msgid "The function receives an optional *future* argument. If not passed, the current running task will be used. If there's no current task in the running event loop, the function returns ``None``. If *future* is ``None`` and there's no running event loop, the function raises :exc:`RuntimeError`."
 msgstr "این تابع یک آرگومان اختیاری *future* دریافت می‌کند. اگر ارسال نشود، از وظیفه در حال اجرای فعلی استفاده می‌شود. اگر وظیفه فعلی وجود نداشته باشد، تابع ``None`` را برمی‌گرداند."
 
 msgid "Returns a ``FutureCallGraph`` data class object:"

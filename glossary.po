@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 04:11+0000\n"
+"POT-Creation-Date: 2026-12-10 04:13+0000\n"
 "PO-Revision-Date: 2026-08-26 08:03+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -355,6 +355,12 @@ msgstr "تابع هم‌روال"
 
 msgid "A function which returns a :term:`coroutine` object.  A coroutine function may be defined with the :keyword:`async def` statement, and may contain :keyword:`await`, :keyword:`async for`, and :keyword:`async with` keywords.  These were introduced by :pep:`492`."
 msgstr "تابعی که یک شیء :term:`هم‌روال <coroutine>` بازمی‌گرداند. یک تابع هم‌روال می‌تواند با دستور :keyword:`async def` تعریف شود و می‌تواند شامل کلیدواژه‌های :keyword:`await`، :keyword:`async for` و :keyword:`async with` باشد. این موارد توسط :pep:`492` معرفی شدند."
+
+msgid "CPU-bound"
+msgstr ""
+
+msgid "Describes a task that spends most of its time computing, which keeps a CPU core busy. Running multiple such tasks :term:`concurrently <concurrency>` on one core does not finish the work sooner, because they take turns using that core, but running them in :term:`parallel <parallelism>` on several cores can. For example, suppose a Python loop takes one second to sum the squares of the integers in a list. Three such calculations take about three seconds on one core, but can take as little as one second if each loop runs in parallel on its own core. With the :term:`global interpreter lock` enabled, only one thread per interpreter runs Python bytecode at a time, so threads in the same interpreter do not speed up CPU-bound Python code.  See also :term:`I/O-bound`."
+msgstr ""
 
 msgid "CPython"
 msgstr "CPython"
@@ -721,6 +727,12 @@ msgstr "قابل درهم‌سازی بودن باعث می‌شود یک شیء
 
 msgid "Most of Python's immutable built-in objects are hashable; mutable containers (such as lists or dictionaries) are not; immutable containers (such as tuples and frozensets) are only hashable if their elements are hashable.  Objects which are instances of user-defined classes are hashable by default.  They all compare unequal (except with themselves), and their hash value is derived from their :func:`id`."
 msgstr "بیشتر اشیای توکار تغییرناپذیر پایتون قابل درهم‌سازی هستند؛ محفظه‌های تغییرپذیر (مانند فهرست‌ها یا دیکشنری‌ها) قابل درهم‌سازی نیستند؛ محفظه‌های تغییرناپذیر (مانند تاپل‌ها یا frozensetها) فقط در صورتی قابل درهم‌سازی هستند که عناصرشان قابل درهم‌سازی باشند. اشیایی که نمونه‌هایی از کلاس‌های تعریف‌شده توسط کاربر هستند، به‌طور پیش‌فرض قابل درهم‌سازی هستند. همه‌ی آن‌ها نابرابر مقایسه می‌شوند (به‌جز با خودشان) و مقدار هش آن‌ها از :func:`id` آن‌ها مشتق می‌شود."
+
+msgid "I/O-bound"
+msgstr ""
+
+msgid "Describes a task that spends most of its time waiting for input or output, such as a network response or a disk read, and little of it using the CPU.  While one I/O-bound task waits, the program can work on another, so running such tasks :term:`concurrently <concurrency>` lets their waits overlap, even on a single CPU core.  For example, three downloads that each take one second can finish in about one second when run concurrently, instead of three.  See also :term:`CPU-bound`."
+msgstr ""
 
 msgid "IDLE"
 msgstr "IDLE"
