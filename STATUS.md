@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-11)
+(به‌روزرسانی: 2026-12-12)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -287,7 +287,6 @@
 | library/uu.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/uuid.po | 100.0% | 0.0% | 79 | 0 | 0 |
 | library/wave.po | 100.0% | 0.0% | 74 | 0 | 0 |
-| library/weakref.po | 100.0% | 0.0% | 96 | 0 | 0 |
 | library/webbrowser.po | 100.0% | 0.0% | 93 | 0 | 0 |
 | library/windows.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/winreg.po | 100.0% | 0.0% | 183 | 0 | 0 |
@@ -456,11 +455,10 @@
 | tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
 | builtins/stdtypes.po | 98.3% | 1.3% | 1643 | 22 | 6 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
-| whatsnew/changelog.po | 98.3% | 0.4% | 15726 | 70 | 208 |
+| whatsnew/changelog.po | 98.2% | 0.4% | 15726 | 72 | 211 |
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
 | builtins/functions.po | 98.1% | 1.3% | 530 | 7 | 3 |
 | howto/perf_profiling.po | 98.1% | 1.9% | 53 | 1 | 0 |
-| whatsnew/3.15.po | 98.1% | 1.1% | 817 | 9 | 7 |
 | library/tracemalloc.po | 98.1% | 1.9% | 153 | 3 | 0 |
 | sphinx.po | 98.1% | 1.1% | 962 | 11 | 8 |
 | library/array.po | 98.0% | 2.0% | 100 | 2 | 0 |
@@ -468,12 +466,14 @@
 | extending/first-extension-module.po | 97.9% | 2.1% | 143 | 3 | 0 |
 | library/sqlite3.po | 97.9% | 1.5% | 471 | 7 | 3 |
 | library/msvcrt.po | 97.9% | 2.1% | 47 | 1 | 0 |
+| library/weakref.po | 97.9% | 2.1% | 94 | 2 | 0 |
 | using/mac.po | 97.9% | 2.1% | 94 | 2 | 0 |
 | faq/library.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | howto/unicode.po | 97.9% | 2.1% | 140 | 3 | 0 |
 | library/collections.abc.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | howto/a-conceptual-overview-of-asyncio.po | 97.9% | 2.1% | 93 | 2 | 0 |
 | using/cmdline.po | 97.9% | 2.1% | 276 | 6 | 0 |
+| whatsnew/3.15.po | 97.8% | 1.1% | 817 | 9 | 9 |
 | c-api/slots.po | 97.8% | 2.2% | 44 | 1 | 0 |
 | howto/isolating-extensions.po | 97.8% | 2.2% | 131 | 3 | 0 |
 | c-api/init_config.po | 97.8% | 1.5% | 654 | 10 | 5 |
@@ -519,7 +519,7 @@
 | faq/extending.po | 95.1% | 1.6% | 58 | 1 | 2 |
 | library/xmlrpc.client.po | 94.8% | 3.4% | 110 | 4 | 2 |
 | library/netrc.po | 94.7% | 5.3% | 18 | 1 | 0 |
-| using/configure.po | 94.7% | 4.9% | 464 | 24 | 2 |
+| using/configure.po | 94.5% | 4.9% | 464 | 24 | 3 |
 | c-api/gen.po | 94.4% | 5.6% | 17 | 1 | 0 |
 | c-api/reflection.po | 94.4% | 0.0% | 17 | 0 | 1 |
 | library/struct.po | 94.2% | 5.3% | 194 | 11 | 1 |
@@ -558,5 +558,5 @@
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 58.3% | 41.7% | 21 | 15 | 0 |
 | library/concurrency.po | 12.5% | 6.2% | 2 | 1 | 13 |
-| **مجموع** | **98.5%** | **0.9%** | **90000** | **818** | **563** |
+| **مجموع** | **98.5%** | **0.9%** | **89998** | **822** | **569** |
 <!-- TRANSLATION_STATUS_END -->
