@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 04:14+0000\n"
+"POT-Creation-Date: 2026-12-12 04:12+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -34,6 +34,17 @@ msgstr "پایتون بعدی"
 msgid "*Release date: XXXX-XX-XX*"
 msgstr "*تاریخ انتشار: XXXX-XX-XX*"
 
+msgid "Core and Builtins"
+msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`82827`: Fix :c:func:`Py_Initialize` failing with \"no current thread ident\" on NetBSD when libpython is loaded into a program not linked with libpthread."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`150411`: Fix a data race in the free-threaded build when :func:`gc.get_count` reads the young generation allocation count while another thread updates it."
+msgid ":gh:`149816`: Fix a race in free-threaded builds where storing an instance attribute could use a stale borrowed reference to an instance ``__dict__`` after another thread replaced it."
+msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آزاد (free-threaded build) هنگامی که تابع :func:`gc.get_count` شمارش تخصیص نسل جوان را می‌خواند در حالی که نخ دیگری آن را به‌روزرسانی می‌کند، برطرف می‌کند."
+
 msgid "Library"
 msgstr "کتابخانه"
 
@@ -48,6 +59,14 @@ msgstr ""
 msgid ":gh:`162867`: Fixed quadratic parsing time in :mod:`ftplib` when parsing the ``227`` reply to a ``PASV`` command. Parsing is now linear in the length of the reply, while the result for valid replies is unchanged."
 msgstr ""
 
+msgid ":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of :class:`weakref.WeakSet` now raise :exc:`TypeError` instead of creating a broken copy which shares internal state with the original. Use the :meth:`!copy` method instead."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`145142`: Fix a crash in the free-threaded build when the dictionary argument to :meth:`str.maketrans` is concurrently modified."
+msgid ":gh:`151627`: Fix a crash in :class:`collections.OrderedDict` iterators in free-threaded builds when the dictionary is concurrently cleared or updated."
+msgstr ":gh:`145142`: رفع فروپاشی در ساخت نخ‌آزاد (free-threaded build) هنگامی که آرگومان دیکشنری به :meth:`str.maketrans` به شکل هم‌زمان تغییر می‌کند."
+
 msgid ":gh:`150544`: Fix ``pdb._pyrepl_available()`` to check whether the given stdin/stdout streams support pyrepl at call time, instead of relying only on the import-time ``_pyrepl.main.CAN_USE_PYREPL`` flag.  :class:`pdb.Pdb` now passes its streams to ``pdb._pyrepl_available()``.  This prevents :exc:`AttributeError` when ``pyrepl_input`` is ``None`` because ``sys.stdout`` has been replaced by a stream without :meth:`~io.IOBase.fileno` (for example by :mod:`unittest` output buffering), and avoids failures when ``stdin`` is replaced by doctest helpers without ``fileno()``."
 msgstr ""
 
@@ -58,6 +77,12 @@ msgid "Tests"
 msgstr "آزمون‌ها"
 
 msgid ":gh:`162859`: Fix a race condition in ``test_interrupt`` of the :mod:`multiprocessing` tests: the child process could miss the :const:`~signal.SIGINT` sent by the parent if the signal arrived just before :func:`time.sleep` started to wait."
+msgstr ""
+
+msgid "Build"
+msgstr "ساخت"
+
+msgid ":gh:`131372`: Add a :option:`--with-build-details-suffix` configure flag to allow Linux distributions that co-install multiple versions of Python in the same tree to avoid ``build-details.json`` clashes."
 msgstr ""
 
 #, fuzzy
@@ -120,9 +145,6 @@ msgstr ""
 #| msgid ":gh:`143008`: Fix race conditions when re-initializing a :class:`io.TextIOWrapper` object."
 msgid ":gh:`158928`: Fix a buffer overflow when initializing a :class:`bytearray` from an iterator."
 msgstr ":gh:`143008`: اصلاح شرایط رقابت هنگام مقداردهی اولیه‌ی مجدد یک شیء :class:`io.TextIOWrapper`."
-
-msgid "Core and Builtins"
-msgstr "هسته و توکارها (Core and Builtins)"
 
 msgid ":gh:`163121`: Fix a :exc:`SyntaxError` when ``_`` is used as a keyword name in a class pattern right after a positional pattern, as in ``case C(p, _=x):``."
 msgstr ""
@@ -765,9 +787,6 @@ msgstr ""
 
 msgid ":gh:`108828`: Add support of labels in tests. The ``@test.support.mark('label')`` decorator adds a label to a test method or class. ``test.support.mark_module('label')`` adds a label to the whole module. Many :mod:`test.support` decorators like :func:`~test.support.requires_resource`, :func:`~test.support.cpython_only` or :func:`~test.support.bigmemtest` add labels automatically.  A label can have a value (``True`` by default). Tests which have or have not the specified label can be filtered by options ``--label`` and ``--no-label``; ``--label name=value`` matches a specific value, while ``--label name`` matches any value."
 msgstr ""
-
-msgid "Build"
-msgstr "ساخت"
 
 #, fuzzy
 #| msgid ":gh:`156369`: Update Android and iOS build scripts to use OpenSSL 3.5.8."
