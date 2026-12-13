@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 04:11+0000\n"
+"POT-Creation-Date: 2026-12-13 04:13+0000\n"
 "PO-Revision-Date: 2026-10-06 20:25+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -1198,12 +1198,19 @@ msgstr "آیا می‌توانم یک رشته خام را با تعداد فر�
 msgid "A raw string ending with an odd number of backslashes will escape the string's quote::"
 msgstr "رشته خامی که با تعداد فردی از بک‌اسلش‌ها تمام می‌شود، علامت نقل‌قول رشته را خنثی می‌کند::"
 
+#, fuzzy
+#| msgid ""
+#| ">>> r'C:\\this\\will\\not\\work\\'\n"
+#| "  File \"<stdin>\", line 1\n"
+#| "    r'C:\\this\\will\\not\\work\\'\n"
+#| "    ^\n"
+#| "SyntaxError: unterminated string literal (detected at line 1)"
 msgid ""
 ">>> r'C:\\this\\will\\not\\work\\'\n"
 "  File \"<stdin>\", line 1\n"
 "    r'C:\\this\\will\\not\\work\\'\n"
 "    ^\n"
-"SyntaxError: unterminated string literal (detected at line 1)"
+"SyntaxError: unterminated string literal (detected at line 1); perhaps you escaped the end quote?"
 msgstr ""
 ">>> r'C:\\this\\will\\not\\work\\'\n"
 "  File \"<stdin>\", line 1\n"
@@ -2128,11 +2135,13 @@ msgstr "پایتون تمام نمونه‌های یک کلاس (یا یک نو�
 msgid "Why does the result of ``id()`` appear to be not unique?"
 msgstr "چرا به نظر می‌رسد نتیجه ``id()`` یکتا نیست؟"
 
-msgid "The :func:`id` builtin returns an integer that is guaranteed to be unique during the lifetime of the object.  Since in CPython, this is the object's memory address, it happens frequently that after an object is deleted from memory, the next freshly created object is allocated at the same position in memory.  This is illustrated by this example:"
+#, fuzzy
+#| msgid "The :func:`id` builtin returns an integer that is guaranteed to be unique during the lifetime of the object.  Since in CPython, this is the object's memory address, it happens frequently that after an object is deleted from memory, the next freshly created object is allocated at the same position in memory.  This is illustrated by this example:"
+msgid "The :func:`id` builtin returns an integer that is guaranteed to be unique during the lifetime of the object.  In CPython, this is the object's memory address. The first temporary list below can be freed before the second is created, so CPython may reuse its address:"
 msgstr "تابع توکار :func:`id` یک عدد صحیح برمی‌گرداند که یکتا بودن آن در طول عمر شیء تضمین شده است. از آنجا که در CPython، این مقدار نشانی حافظه‌ی شیء است، اغلب اتفاق می‌افتد که پس از حذف یک شیء از حافظه، شیء تازه‌ساخته‌ی بعدی در همان موقعیت حافظه تخصیص داده شود. این موضوع در این مثال نشان داده شده است:"
 
-msgid "The two ids belong to different integer objects that are created before, and deleted immediately after execution of the ``id()`` call.  To be sure that objects whose id you want to examine are still alive, create another reference to the object:"
-msgstr "دو شناسه به اشیای عدد صحیح متفاوتی تعلق دارند که پیش از اجرای فراخوانی ``id()`` ایجاد شده‌اند و بلافاصله پس از اجرای آن حذف می‌شوند. برای اطمینان از زنده بودن اشیایی که می‌خواهید شناسه‌ی آن‌ها را بررسی کنید، یک ارجاع دیگر به شیء ایجاد کنید:"
+msgid "If you keep both lists alive, their IDs must differ:"
+msgstr ""
 
 msgid "When can I rely on identity tests with the *is* operator?"
 msgstr "چه زمانی می‌توانم به آزمون‌های هویت با عملگر *is* اتکا کنم؟"
@@ -2613,6 +2622,9 @@ msgstr "پارامتر"
 
 msgid "difference from argument"
 msgstr "تفاوت با آرگومان"
+
+#~ msgid "The two ids belong to different integer objects that are created before, and deleted immediately after execution of the ``id()`` call.  To be sure that objects whose id you want to examine are still alive, create another reference to the object:"
+#~ msgstr "دو شناسه به اشیای عدد صحیح متفاوتی تعلق دارند که پیش از اجرای فراخوانی ``id()`` ایجاد شده‌اند و بلافاصله پس از اجرای آن حذف می‌شوند. برای اطمینان از زنده بودن اشیایی که می‌خواهید شناسه‌ی آن‌ها را بررسی کنید، یک ارجاع دیگر به شیء ایجاد کنید:"
 
 #~ msgid "This won't touch your original sequence, but build a new copy with reversed order to iterate over."
 #~ msgstr "این کار دنباله اصلی شما را تغییر نمی‌دهد، بلکه یک رونوشت جدید با ترتیب معکوس برای پیمایش می‌سازد."

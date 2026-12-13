@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 04:11+0000\n"
+"POT-Creation-Date: 2026-12-13 04:13+0000\n"
 "PO-Revision-Date: 2026-09-14 12:36+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -68,7 +68,9 @@ msgstr "آرگومان‌های نشان‌داده‌شده در بالا صر�
 msgid "If *capture_output* is true, stdout and stderr will be captured. When used, the internal :class:`Popen` object is automatically created with *stdout* and *stderr* both set to :data:`~subprocess.PIPE`. The *stdout* and *stderr* arguments may not be supplied at the same time as *capture_output*. If you wish to capture and combine both streams into one, set *stdout* to :data:`~subprocess.PIPE` and *stderr* to :data:`~subprocess.STDOUT`, instead of using *capture_output*."
 msgstr "اگر *capture_output* مقدار true داشته باشد، stdout و stderr گرفته می‌شوند. در صورت استفاده، شیء داخلی :class:`Popen` به‌طور خودکار در حالی ایجاد می‌شود که *stdout* و *stderr* هر دو روی :data:`~subprocess.PIPE` تنظیم شده‌اند. آرگومان‌های *stdout* و *stderr* نمی‌توانند همزمان با *capture_output* ارائه شوند. اگر می‌خواهید هر دو جریان را بگیرید و در یک جریان ادغام کنید، به‌جای استفاده از *capture_output*، *stdout* را روی :data:`~subprocess.PIPE` و *stderr* را روی :data:`~subprocess.STDOUT` تنظیم کنید."
 
-msgid "A *timeout* may be specified in seconds, it is internally passed on to :meth:`Popen.communicate`. If the timeout expires, the child process will be killed and waited for. The :exc:`TimeoutExpired` exception will be re-raised after the child process has terminated. The initial process creation itself cannot be interrupted on many platform APIs so you are not guaranteed to see a timeout exception until at least after however long process creation takes."
+#, fuzzy
+#| msgid "A *timeout* may be specified in seconds, it is internally passed on to :meth:`Popen.communicate`. If the timeout expires, the child process will be killed and waited for. The :exc:`TimeoutExpired` exception will be re-raised after the child process has terminated. The initial process creation itself cannot be interrupted on many platform APIs so you are not guaranteed to see a timeout exception until at least after however long process creation takes."
+msgid "A *timeout* may be specified in seconds, it is internally passed on to :meth:`Popen.communicate`. If the timeout expires, the child process will be killed and waited for. The :exc:`TimeoutExpired` exception will be re-raised after the child process has terminated. On many platform APIs, the initial creation of the process cannot be interrupted; therefore, there is no guarantee that a timeout exception will be raised before the process creation is completed, regardless of how long it takes."
 msgstr "ممکن است یک *مهلت* بر حسب ثانیه مشخص شود، این مقدار به‌صورت داخلی به :meth:`Popen.communicate` ارسال می‌شود. اگر مهلت منقضی شود، فرایند فرزند کشته خواهد شد و برای آن انتظار کشیده خواهد شد. استثنای :exc:`TimeoutExpired` پس از خاتمه فرایند فرزند دوباره پرتاب خواهد شد. خودِ ایجاد اولیه‌ی فرایند در بسیاری از APIهای پلتفرم قابل وقفه نیست، بنابراین تضمینی وجود ندارد که استثنای مهلت را حداقل تا پس از پایان ایجاد فرایند، هر چقدر هم که طول بکشد، مشاهده کنید."
 
 msgid "The *input* argument is passed to :meth:`Popen.communicate` and thus to the subprocess's stdin.  If used it must be a byte sequence, or a string if *encoding* or *errors* is specified or *text* is true.  When used, the internal :class:`Popen` object is automatically created with *stdin* set to :data:`~subprocess.PIPE`, and the *stdin* argument may not be used as well."
