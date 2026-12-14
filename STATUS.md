@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-13)
+(به‌روزرسانی: 2026-12-14)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -50,7 +50,6 @@
 | c-api/sentinel.po | 100.0% | 0.0% | 6 | 0 | 0 |
 | c-api/sequence.po | 100.0% | 0.0% | 32 | 0 | 0 |
 | c-api/set.po | 100.0% | 0.0% | 35 | 0 | 0 |
-| c-api/slice.po | 100.0% | 0.0% | 26 | 0 | 0 |
 | c-api/subinterpreters.po | 100.0% | 0.0% | 90 | 0 | 0 |
 | c-api/synchronization.po | 100.0% | 0.0% | 68 | 0 | 0 |
 | c-api/sys.po | 100.0% | 0.0% | 95 | 0 | 0 |
@@ -454,10 +453,10 @@
 | tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
 | builtins/stdtypes.po | 98.3% | 1.3% | 1643 | 22 | 6 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
-| whatsnew/changelog.po | 98.2% | 0.4% | 15726 | 72 | 214 |
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
 | builtins/functions.po | 98.1% | 1.3% | 530 | 7 | 3 |
 | howto/perf_profiling.po | 98.1% | 1.9% | 53 | 1 | 0 |
+| whatsnew/changelog.po | 98.1% | 0.4% | 15726 | 72 | 226 |
 | library/tracemalloc.po | 98.1% | 1.9% | 153 | 3 | 0 |
 | sphinx.po | 98.1% | 1.1% | 962 | 11 | 8 |
 | library/array.po | 98.0% | 2.0% | 100 | 2 | 0 |
@@ -485,11 +484,11 @@
 | library/calendar.po | 97.6% | 2.4% | 120 | 3 | 0 |
 | library/fractions.po | 97.6% | 2.4% | 40 | 1 | 0 |
 | howto/curses.po | 97.5% | 2.5% | 115 | 3 | 0 |
-| glossary.po | 97.4% | 1.2% | 496 | 6 | 7 |
 | library/profile.po | 97.4% | 2.6% | 76 | 2 | 0 |
 | library/fnmatch.po | 97.4% | 2.6% | 37 | 1 | 0 |
 | c-api/exceptions.po | 97.4% | 0.0% | 294 | 0 | 8 |
 | library/getopt.po | 97.3% | 2.7% | 36 | 1 | 0 |
+| glossary.po | 97.2% | 1.4% | 495 | 7 | 7 |
 | c-api/bytes.po | 97.0% | 3.0% | 131 | 4 | 0 |
 | howto/urllib2.po | 97.0% | 2.0% | 96 | 2 | 1 |
 | c-api/call.po | 96.9% | 3.1% | 93 | 3 | 0 |
@@ -502,6 +501,7 @@
 | tutorial/modules.po | 96.6% | 0.9% | 113 | 1 | 3 |
 | library/mmap.po | 96.4% | 3.6% | 81 | 3 | 0 |
 | c-api/code.po | 96.4% | 3.6% | 80 | 3 | 0 |
+| c-api/slice.po | 96.2% | 3.8% | 25 | 1 | 0 |
 | library/cmd.po | 96.1% | 2.0% | 49 | 1 | 1 |
 | c-api/iterator.po | 96.0% | 0.0% | 24 | 0 | 1 |
 | library/sys.po | 96.0% | 2.3% | 500 | 12 | 9 |
@@ -559,5 +559,5 @@
 | library/email.utils.po | 58.3% | 41.7% | 21 | 15 | 0 |
 | library/concurrency.po | 12.5% | 6.2% | 2 | 1 | 13 |
 | howto/asyncio.po | 0.0% | 0.0% | 0 | 0 | 105 |
-| **مجموع** | **98.4%** | **0.9%** | **89988** | **829** | **680** |
+| **مجموع** | **98.3%** | **0.9%** | **89986** | **831** | **692** |
 <!-- TRANSLATION_STATUS_END -->
