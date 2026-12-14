@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 04:13+0000\n"
+"POT-Creation-Date: 2026-12-14 04:15+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -38,6 +38,12 @@ msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
 
 msgid ":gh:`82827`: Fix :c:func:`Py_Initialize` failing with \"no current thread ident\" on NetBSD when libpython is loaded into a program not linked with libpthread."
+msgstr ""
+
+msgid ":gh:`95710`: Instances of a class that inherits from a variable-size built-in type (such as :class:`int` or :class:`tuple`) and from a class supporting weak references now support weak references too."
+msgstr ""
+
+msgid ":gh:`157443`: The argument of :func:`sys.unraisablehook` is now tracked by the garbage collector, so that a reference cycle through it (for example via the traceback) can be collected."
 msgstr ""
 
 #, fuzzy
@@ -71,6 +77,12 @@ msgstr ""
 msgid ":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of :class:`weakref.WeakSet` now raise :exc:`TypeError` instead of creating a broken copy which shares internal state with the original. Use the :meth:`!copy` method instead."
 msgstr ""
 
+msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`pickle.load` and :class:`pickle.Unpickler` when reading a large amount of data from a file object without the ``readinto()`` method, if its ``read()`` method returns an instance of a :class:`bytes` subclass or less data than requested."
+msgstr ""
+
+msgid ":gh:`158406`: Fix :meth:`asyncio.loop.run_until_complete` raising :exc:`RuntimeError` when the previous call was interrupted or stopped just as its future completed. This could make :func:`asyncio.run` raise :exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and skip part of its cleanup."
+msgstr ""
+
 #, fuzzy
 #| msgid ":gh:`145142`: Fix a crash in the free-threaded build when the dictionary argument to :meth:`str.maketrans` is concurrently modified."
 msgid ":gh:`151627`: Fix a crash in :class:`collections.OrderedDict` iterators in free-threaded builds when the dictionary is concurrently cleared or updated."
@@ -88,10 +100,40 @@ msgstr "آزمون‌ها"
 msgid ":gh:`162859`: Fix a race condition in ``test_interrupt`` of the :mod:`multiprocessing` tests: the child process could miss the :const:`~signal.SIGINT` sent by the parent if the signal arrived just before :func:`time.sleep` started to wait."
 msgstr ""
 
+msgid ":gh:`160688`: Add tests for the C API functions :c:func:`PyObject_CopyData` and :c:func:`PyBuffer_FillContiguousStrides`."
+msgstr ""
+
 msgid "Build"
 msgstr "ساخت"
 
 msgid ":gh:`131372`: Add a :option:`--with-build-details-suffix` configure flag to allow Linux distributions that co-install multiple versions of Python in the same tree to avoid ``build-details.json`` clashes."
+msgstr ""
+
+msgid "IDLE"
+msgstr "IDLE"
+
+msgid ":gh:`67804`: Undo in the IDLE Shell no longer deletes the output and the executed statement while the statement is running."
+msgstr ""
+
+msgid ":gh:`69277`: IDLE's Module Browser no longer puts a Python or folder icon on every line; the text of a row already says whether it is a class or a function. The Path Browser keeps icons, which now tell a directory, a package and a module apart, so a package row no longer says \": package\"."
+msgstr ""
+
+msgid ":gh:`69184`: The Locals and Globals panes of IDLE's Debug Control window no longer show values in entries that look editable. Editing them never had any effect, as the objects live in the user process."
+msgstr ""
+
+msgid ":gh:`75733`: IDLE's trees are now ``ttk.Treeview`` widgets instead of trees drawn on a canvas: the Module and Path browsers, Debug => Stack Viewer, the object browsers, and the stack and namespace panes of the Debug Control window. Rows are as high as the configured font needs, so they are no longer clipped on high-resolution monitors, and the trees are navigated with the keyboard. The stack views show the module, the function, the line number and the source of a frame in columns of their own, and the debugger marks the frame that it stopped in with an arrow instead of a \"> \" in front of the text."
+msgstr ""
+
+msgid ":gh:`89723`: Set ``sys.last_exc`` and friends in the user process for a ``SyntaxError`` entered in the Shell, as the standard interpreter does. Previously they were left unset because IDLE catches the error in its GUI process."
+msgstr ""
+
+msgid "C API"
+msgstr "رابط C API"
+
+msgid ":gh:`108595`: :c:func:`PyType_FromMetaclass` and related functions now raise :exc:`TypeError` if the type would inherit a managed :attr:`~object.__dict__` from a base other than the best base, instead of creating a type that leads to invalid memory accesses. Set :c:macro:`Py_TPFLAGS_MANAGED_DICT` explicitly in this case."
+msgstr ""
+
+msgid ":gh:`156518`: :c:func:`Py_UNICODE_TOUPPER`, :c:func:`Py_UNICODE_TOLOWER` and :c:func:`Py_UNICODE_TOTITLE` now return the simple case mapping defined by the Unicode database instead of the first character of the full case mapping.  The simple uppercase of ``'ß'`` (U+00DF) is now ``'ß'`` instead of ``'S'``, and the simple uppercase of ``'ᾀ'`` (U+1F80) is ``'ᾈ'`` (U+1F88) instead of ``'Ἀ'`` (U+1F08)."
 msgstr ""
 
 #, fuzzy
@@ -896,9 +938,6 @@ msgstr ""
 msgid ":gh:`162115`: The iOS build utility script now contains better support for integrating third-party code into a project's site-packages folder. The testbed has been modified to use this script, ensuring that sub-interpreters can find all installed third-party dependencies."
 msgstr ""
 
-msgid "IDLE"
-msgstr "IDLE"
-
 msgid ":gh:`161477`: Fix ``repr()`` of ``idlelib.redirector.WidgetRedirector`` and ``idlelib.redirector.OriginalCommand``, which displayed a spurious one-element tuple."
 msgstr ""
 
@@ -909,9 +948,6 @@ msgstr "Tools/Demos"
 #| msgid ":gh:`141510`: Add built-in :class:`frozendict` type. Patch by Victor Stinner."
 msgid ":gh:`163039`: Add support for :class:`float` numbers to ``python-gdb.py``. Patch by Victor Stinner."
 msgstr ":gh:`141510`: افزودن نوع :class:`frozendict` توکار. اصلاحیه از Victor Stinner."
-
-msgid "C API"
-msgstr "رابط C API"
 
 msgid ":gh:`160840`: When a type's internal :term:`method resolution order` data is cleared as the type  is being torn down during garbage collection, :c:func:`PyType_GetModuleByToken` and :c:func:`PyType_GetModuleByDef` can now still retrieve its module."
 msgstr ""
