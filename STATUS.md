@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-14)
+(به‌روزرسانی: 2026-12-15)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -110,7 +110,6 @@
 | library/asyncio-policy.po | 100.0% | 0.0% | 36 | 0 | 0 |
 | library/asyncio-queue.po | 100.0% | 0.0% | 49 | 0 | 0 |
 | library/asyncio-runner.po | 100.0% | 0.0% | 41 | 0 | 0 |
-| library/asyncio-stream.po | 100.0% | 0.0% | 106 | 0 | 0 |
 | library/asyncio-subprocess.po | 100.0% | 0.0% | 80 | 0 | 0 |
 | library/asyncio-sync.po | 100.0% | 0.0% | 100 | 0 | 0 |
 | library/asyncio-tools.po | 100.0% | 0.0% | 23 | 0 | 0 |
@@ -382,7 +381,6 @@
 | howto/enum.po | 99.4% | 0.3% | 307 | 1 | 1 |
 | howto/remote_debugging.po | 99.4% | 0.6% | 153 | 1 | 0 |
 | whatsnew/3.2.po | 99.3% | 0.7% | 572 | 4 | 0 |
-| howto/argparse.po | 99.3% | 0.7% | 142 | 1 | 0 |
 | library/importlib.po | 99.3% | 0.0% | 282 | 0 | 2 |
 | whatsnew/3.13.po | 99.3% | 0.7% | 984 | 7 | 0 |
 | library/time.po | 99.3% | 0.7% | 279 | 2 | 0 |
@@ -407,7 +405,7 @@
 | library/email.message.po | 99.1% | 0.9% | 110 | 1 | 0 |
 | library/email.policy.po | 99.1% | 0.9% | 109 | 1 | 0 |
 | whatsnew/2.2.po | 99.1% | 0.9% | 213 | 2 | 0 |
-| library/asyncio-eventloop.po | 99.1% | 0.5% | 424 | 2 | 2 |
+| library/asyncio-stream.po | 99.1% | 0.0% | 106 | 0 | 1 |
 | whatsnew/2.4.po | 99.1% | 0.9% | 315 | 3 | 0 |
 | builtins/exceptions.po | 99.0% | 1.0% | 204 | 2 | 0 |
 | library/zlib.po | 99.0% | 1.0% | 102 | 1 | 0 |
@@ -435,6 +433,7 @@
 | howto/descriptor.po | 98.7% | 1.3% | 223 | 3 | 0 |
 | library/bz2.po | 98.7% | 1.3% | 74 | 1 | 0 |
 | library/signal.po | 98.6% | 1.4% | 143 | 2 | 0 |
+| library/asyncio-eventloop.po | 98.6% | 0.7% | 423 | 3 | 3 |
 | library/timeit.po | 98.6% | 1.4% | 70 | 1 | 0 |
 | library/tomllib.po | 98.6% | 1.4% | 68 | 1 | 0 |
 | library/mimetypes.po | 98.5% | 1.5% | 67 | 1 | 0 |
@@ -456,7 +455,7 @@
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
 | builtins/functions.po | 98.1% | 1.3% | 530 | 7 | 3 |
 | howto/perf_profiling.po | 98.1% | 1.9% | 53 | 1 | 0 |
-| whatsnew/changelog.po | 98.1% | 0.4% | 15726 | 72 | 226 |
+| whatsnew/changelog.po | 98.1% | 0.5% | 15726 | 73 | 231 |
 | library/tracemalloc.po | 98.1% | 1.9% | 153 | 3 | 0 |
 | sphinx.po | 98.1% | 1.1% | 962 | 11 | 8 |
 | library/array.po | 98.0% | 2.0% | 100 | 2 | 0 |
@@ -555,9 +554,10 @@
 | library/tokenize.po | 75.8% | 3.2% | 47 | 2 | 13 |
 | library/cgi.po | 75.0% | 25.0% | 3 | 1 | 0 |
 | library/cgitb.po | 75.0% | 25.0% | 3 | 1 | 0 |
+| howto/argparse.po | 72.2% | 27.1% | 104 | 39 | 1 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 58.3% | 41.7% | 21 | 15 | 0 |
 | library/concurrency.po | 12.5% | 6.2% | 2 | 1 | 13 |
 | howto/asyncio.po | 0.0% | 0.0% | 0 | 0 | 105 |
-| **مجموع** | **98.3%** | **0.9%** | **89986** | **831** | **692** |
+| **مجموع** | **98.3%** | **1.0%** | **89947** | **871** | **700** |
 <!-- TRANSLATION_STATUS_END -->
