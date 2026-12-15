@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 04:10+0000\n"
+"POT-Creation-Date: 2026-12-15 04:13+0000\n"
 "PO-Revision-Date: 2026-09-12 16:50+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -1007,11 +1007,16 @@ msgstr "برای :ref:`فرستادن آرگومان‌های کلیدواژه�
 msgid ":meth:`loop.run_in_executor` no longer configures the ``max_workers`` of the thread pool executor it creates, instead leaving it up to the thread pool executor (:class:`~concurrent.futures.ThreadPoolExecutor`) to set the default."
 msgstr ":meth:`loop.run_in_executor` دیگر ``max_workers`` اجراکننده‌ی استخر نخی را که ایجاد می‌کند، پیکربندی نمی‌کند، بلکه تعیین مقدار پیش‌فرض را به خود اجراکننده‌ی استخر نخ (:class:`~concurrent.futures.ThreadPoolExecutor`) واگذار می‌کند."
 
-msgid "Set *executor* as the default executor used by :meth:`run_in_executor`. *executor* must be an instance of :class:`~concurrent.futures.ThreadPoolExecutor`, which includes :class:`~concurrent.futures.InterpreterPoolExecutor`."
+#, fuzzy
+#| msgid "Set *executor* as the default executor used by :meth:`run_in_executor`. *executor* must be an instance of :class:`~concurrent.futures.ThreadPoolExecutor`, which includes :class:`~concurrent.futures.InterpreterPoolExecutor`."
+msgid "Set *executor* as the default executor used by :meth:`run_in_executor`. *executor* must be an instance of :class:`~concurrent.futures.ThreadPoolExecutor` that runs calls in the same interpreter as the event loop.  To use an :class:`~concurrent.futures.InterpreterPoolExecutor`, pass it explicitly to :meth:`loop.run_in_executor`."
 msgstr "*executor* را به‌عنوان اجراکننده پیش‌فرضی که توسط :meth:`run_in_executor` استفاده می‌شود، تنظیم کنید. *executor* باید نمونه‌ای از :class:`~concurrent.futures.ThreadPoolExecutor` باشد، که :class:`~concurrent.futures.InterpreterPoolExecutor` را نیز شامل می‌شود."
 
 msgid "*executor* must be an instance of :class:`~concurrent.futures.ThreadPoolExecutor`."
 msgstr "*executor* باید نمونه‌ای از :class:`~concurrent.futures.ThreadPoolExecutor` باشد."
+
+msgid "Passing an :class:`~concurrent.futures.InterpreterPoolExecutor` now raises :exc:`TypeError`."
+msgstr ""
 
 msgid "Error handling API"
 msgstr "API مدیریت خطا"

@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 04:15+0000\n"
+"POT-Creation-Date: 2026-12-15 04:13+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -37,6 +37,9 @@ msgstr "*تاریخ انتشار: XXXX-XX-XX*"
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
 
+msgid ":gh:`163638`: Fix a crash on deep recursion in a thread on OpenBSD. The real C stack size of the thread is now used."
+msgstr ""
+
 msgid ":gh:`82827`: Fix :c:func:`Py_Initialize` failing with \"no current thread ident\" on NetBSD when libpython is loaded into a program not linked with libpthread."
 msgstr ""
 
@@ -54,6 +57,14 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 msgid "Library"
 msgstr "کتابخانه"
 
+msgid ":gh:`83037`: :meth:`asyncio.StreamWriter.wait_closed` no longer raises :exc:`BrokenPipeError`, :exc:`ConnectionResetError` or :exc:`ConnectionAbortedError` if the connection was closed by the peer."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`136470`: Correct :class:`concurrent.futures.InterpreterPoolExecutor`'s default thread name."
+msgid ":gh:`163431`: Reject :class:`~concurrent.futures.InterpreterPoolExecutor` in :meth:`asyncio.loop.set_default_executor`"
+msgstr ":gh:`136470`: اصلاح نام پیش‌فرض نخ در :class:`concurrent.futures.InterpreterPoolExecutor`."
+
 msgid ":gh:`163474`: :mod:`asyncio` no longer fails to write with :exc:`ValueError` when ``os.sysconf(\"SC_IOV_MAX\")`` returns -1. It falls back to the POSIX minimum of 16."
 msgstr ""
 
@@ -63,6 +74,9 @@ msgid ":gh:`163419`: Bump the version of :pypi:`pip` bundled in :mod:`ensurepip`
 msgstr ":gh:`159894`: ارتقای نسخه‌ی :pypi:`pip` بسته‌بندی‌شده در :mod:`ensurepip` به نسخه‌ی 26.2.2."
 
 msgid ":gh:`163287`: Fix a memory leak in :class:`io.FileIO` :meth:`~io.RawIOBase.readall` on allocation failure."
+msgstr ""
+
+msgid ":gh:`162654`: Fix use-after-free crashes in :mod:`tkinter` when the callback or the file object of a file handler is finalized while running Python code that services the Tcl event loop or deletes other file handlers, and when file handlers for the same file descriptor are created or deleted in different threads. Replacing a file handler with :meth:`!createfilehandler` now releases the previous callback and file object immediately. File handlers which were not deleted are now released at thread exit."
 msgstr ""
 
 msgid ":gh:`156360`: Fix the docstrings of the :mod:`turtle` functions generated from methods. The names of the example turtle and screen are now only removed from the example code, and no longer from the prose."
@@ -75,6 +89,9 @@ msgid ":gh:`162867`: Fixed quadratic parsing time in :mod:`ftplib` when parsing 
 msgstr ""
 
 msgid ":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of :class:`weakref.WeakSet` now raise :exc:`TypeError` instead of creating a broken copy which shares internal state with the original. Use the :meth:`!copy` method instead."
+msgstr ""
+
+msgid ":gh:`161809`: Fix :meth:`xml.etree.ElementTree.Element.itertext` and :func:`xml.etree.ElementTree.tostring` with ``method=\"text\"``, which lost the text of elements whose tag is a :class:`~xml.etree.ElementTree.QName`. Only comments and processing instructions are now skipped."
 msgstr ""
 
 msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`pickle.load` and :class:`pickle.Unpickler` when reading a large amount of data from a file object without the ``readinto()`` method, if its ``read()`` method returns an instance of a :class:`bytes` subclass or less data than requested."
@@ -122,6 +139,9 @@ msgid ":gh:`69184`: The Locals and Globals panes of IDLE's Debug Control window 
 msgstr ""
 
 msgid ":gh:`75733`: IDLE's trees are now ``ttk.Treeview`` widgets instead of trees drawn on a canvas: the Module and Path browsers, Debug => Stack Viewer, the object browsers, and the stack and namespace panes of the Debug Control window. Rows are as high as the configured font needs, so they are no longer clipped on high-resolution monitors, and the trees are navigated with the keyboard. The stack views show the module, the function, the line number and the source of a frame in columns of their own, and the debugger marks the frame that it stopped in with an arrow instead of a \"> \" in front of the text."
+msgstr ""
+
+msgid ":gh:`83637`: Make IDLE tests pass when running with ``-O`` or ``-OO`` or without docstrings."
 msgstr ""
 
 msgid ":gh:`89723`: Set ``sys.last_exc`` and friends in the user process for a ``SyntaxError`` entered in the Shell, as the standard interpreter does. Previously they were left unset because IDLE catches the error in its GUI process."
