@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:13+0000\n"
+"POT-Creation-Date: 2026-12-16 04:09+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -34,10 +34,19 @@ msgstr "پایتون بعدی"
 msgid "*Release date: XXXX-XX-XX*"
 msgstr "*تاریخ انتشار: XXXX-XX-XX*"
 
+msgid "Security"
+msgstr "امنیت"
+
+msgid ":cve:`2026-147483`, :gh:`163335`: :class:`http.client.HTTPResponse` now raises :class:`~http.client.HTTPException` if the server's response contains multiple different ``Content-Length`` values.  This complies with RFC 9112 to help prevent response splitting attacks."
+msgstr ""
+
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
 
 msgid ":gh:`163638`: Fix a crash on deep recursion in a thread on OpenBSD. The real C stack size of the thread is now used."
+msgstr ""
+
+msgid ":gh:`163224`: Set correct location on :exc:`SyntaxError` for :keyword:`break`, :keyword:`continue` or :keyword:`return` in an :keyword:`except* <except_star>`. Previously this was set to line ``-1`` when the statement is inside a :keyword:`with` or :keyword:`async with` block, or inside a :keyword:`try` statement with a :keyword:`finally` clause."
 msgstr ""
 
 msgid ":gh:`82827`: Fix :c:func:`Py_Initialize` failing with \"no current thread ident\" on NetBSD when libpython is loaded into a program not linked with libpthread."
@@ -57,7 +66,13 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 msgid "Library"
 msgstr "کتابخانه"
 
+msgid ":gh:`163636`: Fix :meth:`asyncio.Future.add_done_callback` and :meth:`asyncio.Task.add_done_callback` in the C implementation. An explicit ``context=None`` now behaves like omitting *context*. The current context is copied when the callback is registered, not when the future completes."
+msgstr ""
+
 msgid ":gh:`83037`: :meth:`asyncio.StreamWriter.wait_closed` no longer raises :exc:`BrokenPipeError`, :exc:`ConnectionResetError` or :exc:`ConnectionAbortedError` if the connection was closed by the peer."
+msgstr ""
+
+msgid ":gh:`163645`: Fix :mod:`asyncio` proactor transports leaving the socket open and :meth:`asyncio.Server.wait_closed` hanging when :meth:`socket.socket.shutdown` fails while closing. :data:`errno.ENOTCONN` from ``shutdown()`` is now ignored, like :exc:`ConnectionResetError`."
 msgstr ""
 
 #, fuzzy
@@ -91,6 +106,9 @@ msgstr ""
 msgid ":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of :class:`weakref.WeakSet` now raise :exc:`TypeError` instead of creating a broken copy which shares internal state with the original. Use the :meth:`!copy` method instead."
 msgstr ""
 
+msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
+msgstr ""
+
 msgid ":gh:`161809`: Fix :meth:`xml.etree.ElementTree.Element.itertext` and :func:`xml.etree.ElementTree.tostring` with ``method=\"text\"``, which lost the text of elements whose tag is a :class:`~xml.etree.ElementTree.QName`. Only comments and processing instructions are now skipped."
 msgstr ""
 
@@ -98,6 +116,9 @@ msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`p
 msgstr ""
 
 msgid ":gh:`158406`: Fix :meth:`asyncio.loop.run_until_complete` raising :exc:`RuntimeError` when the previous call was interrupted or stopped just as its future completed. This could make :func:`asyncio.run` raise :exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and skip part of its cleanup."
+msgstr ""
+
+msgid ":gh:`100900`: Fix :func:`email.utils.formataddr` failing to quote a non-ASCII display name that contains special characters when the charset is configured not to RFC 2047-encode it, which broke round-tripping through :func:`~email.utils.getaddresses`.  Patch by Nikolaus Schuetz."
 msgstr ""
 
 #, fuzzy
@@ -165,9 +186,6 @@ msgstr "پایتون ۳.۵.۳ نهایی"
 #| msgid "*Release date: 2021-12-08*"
 msgid "*Release date: 2026-12-08*"
 msgstr "*Release date: 2021-12-08*"
-
-msgid "Security"
-msgstr "امنیت"
 
 msgid ":gh:`162577`: Update ``zstd`` to v1.6.0 in Android, iOS, and Windows builds to address :cve:`2026-124851`."
 msgstr ""
