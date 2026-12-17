@@ -9,14 +9,15 @@
 # Rafael Fontenelle <rffontenelle@gmail.com>, 2025
 # Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026
 # arman mohebali <armanmohebali@outlook.com>, 2026
+# Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 04:10+0000\n"
-"PO-Revision-Date: 2026-10-23 17:18+0330\n"
-"Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
+"PO-Revision-Date: 2026-12-17 06:36+0000\n"
+"Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
@@ -38,7 +39,7 @@ msgid "Security"
 msgstr "امنیت"
 
 msgid ":cve:`2026-147483`, :gh:`163335`: :class:`http.client.HTTPResponse` now raises :class:`~http.client.HTTPException` if the server's response contains multiple different ``Content-Length`` values.  This complies with RFC 9112 to help prevent response splitting attacks."
-msgstr ""
+msgstr ":cve:`2026-147483`، :gh:`163335`: :class:`http.client.HTTPResponse` اکنون اگر پاسخ سرور چندین مقدار متفاوت ``Content-Length`` داشته باشد، :class:`~http.client.HTTPException` را پرتاب می‌کند. این رفتار با RFC 9112 سازگار است تا به پیشگیری از حملات شکافتن پاسخ کمک کند."
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
@@ -52,7 +53,7 @@ msgid ":gh:`163638`: Fix a crash on deep recursion in a thread on OpenBSD. The r
 msgstr ""
 
 msgid ":gh:`163224`: Set correct location on :exc:`SyntaxError` for :keyword:`break`, :keyword:`continue` or :keyword:`return` in an :keyword:`except* <except_star>`. Previously this was set to line ``-1`` when the statement is inside a :keyword:`with` or :keyword:`async with` block, or inside a :keyword:`try` statement with a :keyword:`finally` clause."
-msgstr ""
+msgstr ":gh:`163224`: تنظیم مکان صحیح روی :exc:`SyntaxError` برای :keyword:`break`، :keyword:`continue` یا :keyword:`return` در یک :keyword:`except* <except_star>`. پیش‌تر هنگامی که دستور درون یک بلوک :keyword:`with` یا :keyword:`async with`، یا درون یک دستور :keyword:`try` با بند :keyword:`finally` قرار داشت، این مکان روی خط ``-1`` تنظیم می‌شد."
 
 msgid ":gh:`82827`: Fix :c:func:`Py_Initialize` failing with \"no current thread ident\" on NetBSD when libpython is loaded into a program not linked with libpthread."
 msgstr ""
@@ -77,13 +78,13 @@ msgid "Library"
 msgstr "کتابخانه"
 
 msgid ":gh:`163636`: Fix :meth:`asyncio.Future.add_done_callback` and :meth:`asyncio.Task.add_done_callback` in the C implementation. An explicit ``context=None`` now behaves like omitting *context*. The current context is copied when the callback is registered, not when the future completes."
-msgstr ""
+msgstr ":gh:`163636`: رفع اشکال :meth:`asyncio.Future.add_done_callback` و :meth:`asyncio.Task.add_done_callback` در پیاده‌سازی C. یک ``context=None`` صریح اکنون مانند حذف *context* رفتار می‌کند. زمینه‌ی جاری هنگام ثبت کال‌بک کپی می‌شود، نه هنگام کامل شدن future."
 
 msgid ":gh:`83037`: :meth:`asyncio.StreamWriter.wait_closed` no longer raises :exc:`BrokenPipeError`, :exc:`ConnectionResetError` or :exc:`ConnectionAbortedError` if the connection was closed by the peer."
 msgstr ""
 
 msgid ":gh:`163645`: Fix :mod:`asyncio` proactor transports leaving the socket open and :meth:`asyncio.Server.wait_closed` hanging when :meth:`socket.socket.shutdown` fails while closing. :data:`errno.ENOTCONN` from ``shutdown()`` is now ignored, like :exc:`ConnectionResetError`."
-msgstr ""
+msgstr ":gh:`163645`: رفع اشکال ترابری‌های proactor در :mod:`asyncio` در باز گذاشتن سوکت و رفع معلق ماندن :meth:`asyncio.Server.wait_closed` هنگامی که :meth:`socket.socket.shutdown` در حین بستن شکست می‌خورد. اکنون :data:`errno.ENOTCONN` ناشی از ``shutdown()`` نادیده گرفته می‌شود، مانند :exc:`ConnectionResetError`."
 
 #, fuzzy
 #| msgid ":gh:`136470`: Correct :class:`concurrent.futures.InterpreterPoolExecutor`'s default thread name."
@@ -117,7 +118,7 @@ msgid ":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of :class:`weak
 msgstr ""
 
 msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
-msgstr ""
+msgstr ":gh:`162378`: رفع اشکال نادیده گرفتن داده‌های پرونده توسط :func:`os.sendfile` در macOS هنگام فراخوانی با سرآیندها و *count* صفر. وصله توسط Maurycy Pawłowski-Wieroński."
 
 msgid ":gh:`161912`: Fix :func:`annotationlib.call_annotate_function` will now call annotate functions with ``Format.VALUE`` before trying to call the function in the fake globals context. This is faster in the case where ``VALUE`` annotations would succeed, especially in cases with large numbers of elements in globals."
 msgstr ""
@@ -138,7 +139,7 @@ msgid ":gh:`156287`: Fix a memory leak and a leak of buffer exports in :func:`os
 msgstr ""
 
 msgid ":gh:`100900`: Fix :func:`email.utils.formataddr` failing to quote a non-ASCII display name that contains special characters when the charset is configured not to RFC 2047-encode it, which broke round-tripping through :func:`~email.utils.getaddresses`.  Patch by Nikolaus Schuetz."
-msgstr ""
+msgstr ":gh:`100900`: رفع اشکال :func:`email.utils.formataddr` که در نقل‌قول‌گذاری یک نام نمایشی غیر ASCII حاوی نویسه‌های خاص ناموفق بود، هنگامی که مجموعه نویسه‌ها طوری پیکربندی شده است که آن را با RFC 2047 کدگذاری نکند؛ این اشکال رفت‌وبرگشت از طریق :func:`~email.utils.getaddresses` را خراب می‌کرد. وصله توسط Nikolaus Schuetz."
 
 msgid ":gh:`144424`: Fixed the cleanup of weakref objects created by :meth:`sqlite3.Connection.blobopen`."
 msgstr ""
