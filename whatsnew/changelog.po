@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 04:09+0000\n"
+"POT-Creation-Date: 2026-12-17 04:10+0000\n"
 "PO-Revision-Date: 2026-10-23 17:18+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -43,6 +43,11 @@ msgstr ""
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
 
+#, fuzzy
+#| msgid ":gh:`145335`: Fix a crash in :func:`os.pathconf` when called with ``-1`` as the path argument."
+msgid ":gh:`163747`: Fix a crash in :func:`compile` when the AST contains ``None`` in ``type_params``."
+msgstr ":gh:`145335`: رفع خرابی در :func:`os.pathconf` هنگامی که با آرگومان مسیر ``-1`` فراخوانی می‌شود."
+
 msgid ":gh:`163638`: Fix a crash on deep recursion in a thread on OpenBSD. The real C stack size of the thread is now used."
 msgstr ""
 
@@ -57,6 +62,11 @@ msgstr ""
 
 msgid ":gh:`157443`: The argument of :func:`sys.unraisablehook` is now tracked by the garbage collector, so that a reference cycle through it (for example via the traceback) can be collected."
 msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`121860`: Fix crash when rematerializing a managed dictionary after it was deleted."
+msgid ":gh:`152083`: Fix a crash when an object's managed dictionary is cleared under low memory while an exception is set."
+msgstr ":gh:`121860`: رفع فروپاشی هنگام بازسازی یک دیکشنری مدیریت‌شده پس از حذف آن."
 
 #, fuzzy
 #| msgid ":gh:`150411`: Fix a data race in the free-threaded build when :func:`gc.get_count` reads the young generation allocation count while another thread updates it."
@@ -109,7 +119,13 @@ msgstr ""
 msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
 msgstr ""
 
+msgid ":gh:`161912`: Fix :func:`annotationlib.call_annotate_function` will now call annotate functions with ``Format.VALUE`` before trying to call the function in the fake globals context. This is faster in the case where ``VALUE`` annotations would succeed, especially in cases with large numbers of elements in globals."
+msgstr ""
+
 msgid ":gh:`161809`: Fix :meth:`xml.etree.ElementTree.Element.itertext` and :func:`xml.etree.ElementTree.tostring` with ``method=\"text\"``, which lost the text of elements whose tag is a :class:`~xml.etree.ElementTree.QName`. Only comments and processing instructions are now skipped."
+msgstr ""
+
+msgid ":gh:`158006`: Fix :meth:`subprocess.Popen.communicate` on Windows returning ``None`` for a stream if reading it failed, for example with :exc:`UnicodeDecodeError`. This happened when *timeout* was used or more than one stream was a pipe. The error is now raised in the caller. On all platforms, the pipe is now closed if reading from it fails."
 msgstr ""
 
 msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`pickle.load` and :class:`pickle.Unpickler` when reading a large amount of data from a file object without the ``readinto()`` method, if its ``read()`` method returns an instance of a :class:`bytes` subclass or less data than requested."
@@ -118,7 +134,13 @@ msgstr ""
 msgid ":gh:`158406`: Fix :meth:`asyncio.loop.run_until_complete` raising :exc:`RuntimeError` when the previous call was interrupted or stopped just as its future completed. This could make :func:`asyncio.run` raise :exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and skip part of its cleanup."
 msgstr ""
 
+msgid ":gh:`156287`: Fix a memory leak and a leak of buffer exports in :func:`os.sendfile` on macOS, FreeBSD and DragonFly when arguments are invalid."
+msgstr ""
+
 msgid ":gh:`100900`: Fix :func:`email.utils.formataddr` failing to quote a non-ASCII display name that contains special characters when the charset is configured not to RFC 2047-encode it, which broke round-tripping through :func:`~email.utils.getaddresses`.  Patch by Nikolaus Schuetz."
+msgstr ""
+
+msgid ":gh:`144424`: Fixed the cleanup of weakref objects created by :meth:`sqlite3.Connection.blobopen`."
 msgstr ""
 
 #, fuzzy
@@ -147,6 +169,12 @@ msgstr "ساخت"
 msgid ":gh:`131372`: Add a :option:`--with-build-details-suffix` configure flag to allow Linux distributions that co-install multiple versions of Python in the same tree to avoid ``build-details.json`` clashes."
 msgstr ""
 
+msgid "Windows"
+msgstr "Windows"
+
+msgid ":gh:`163803`: Fix :func:`locale.setlocale` on Windows for locale names that contain non-ASCII characters, such as ``Turkish_Türkiye.1254``, the default locale on Turkish Windows.  Such names were rejected even when returned by :func:`!locale.setlocale` itself, and silently ignored when restoring a saved ``LC_ALL`` value."
+msgstr ""
+
 msgid "IDLE"
 msgstr "IDLE"
 
@@ -170,6 +198,9 @@ msgstr ""
 
 msgid "C API"
 msgstr "رابط C API"
+
+msgid ":gh:`163684`: :c:macro:`Py_ARRAY_LENGTH` is now a constant expression according to the C standard, so it can be used to initialize static objects."
+msgstr ""
 
 msgid ":gh:`108595`: :c:func:`PyType_FromMetaclass` and related functions now raise :exc:`TypeError` if the type would inherit a managed :attr:`~object.__dict__` from a base other than the best base, instead of creating a type that leads to invalid memory accesses. Set :c:macro:`Py_TPFLAGS_MANAGED_DICT` explicitly in this case."
 msgstr ""
@@ -920,9 +951,6 @@ msgstr ""
 
 msgid ":gh:`153285`: Fix incorrect executable linking on macOS with ``--with-lto`` caused by premature expansion of Make's ``$@`` target variable."
 msgstr ""
-
-msgid "Windows"
-msgstr "Windows"
 
 #, fuzzy
 #| msgid ":gh:`124111`: Updated Windows builds to use Tcl/Tk 9.0.4."
