@@ -922,6 +922,12 @@ msgid ""
 "...     yield 456\n"
 "...     print(\"generator ending\")"
 msgstr ""
+">>> def generator_function():\n"
+"...     print(\"generator starting\")\n"
+"...     yield 123\n"
+"...     print(\"generator at line 4\")\n"
+"...     yield 456\n"
+"...     print(\"generator ending\")"
 
 msgid "Generator functions behave as regular :ref:`user-defined functions <user-defined-funcs>` (for example, they have the same attributes), except that calling a generator function returns a :term:`generator iterator`::"
 msgstr "توابع تولیدگر مانند :ref:`توابع تعریف‌شده توسط کاربر <user-defined-funcs>` معمولی رفتار می‌کنند (برای مثال، ویژگی‌های یکسانی دارند)، با این تفاوت که فراخوانی یک تابع تولیدگر، یک :term:`پیمایش‌گر تولیدگر <generator iterator>` برمی‌گرداند::"
@@ -931,9 +937,12 @@ msgid ""
 ">>> generator_iterator\n"
 "<generator object generator_function at ...>"
 msgstr ""
+">>> generator_iterator = generator_function()\n"
+">>> generator_iterator\n"
+"<generator object generator_function at ...>"
 
 msgid "The iterator then allows control over the execution of the underlying function. Initially, the function is *suspended*. Execution starts when a :dfn:`consumer` asks the iterator to produce the next value, for example using the :func:`next` function (which calls the generator's :meth:`~generator.__next__` method). The execution starts at the beginning of the function body and proceeds to the first :keyword:`!yield` expression. The expression after the :keyword:`!yield` keyword is evaluated and returned to the consumer (here, the caller of ``next``)::"
-msgstr ""
+msgstr "این پیمایش‌گر امکان کنترل اجرای تابع زیربنایی را فراهم می‌کند. در ابتدا، تابع در حالت *معلق* (*suspended*) قرار دارد. اجرا زمانی آغاز می‌شود که یک :dfn:`مصرف‌کننده` از پیمایش‌گر بخواهد مقدار بعدی را تولید کند؛ برای مثال، با استفاده از تابع :func:`next` (که متد :meth:`~generator.__next__` تولیدگر را فراخوانی می‌کند). اجرا از ابتدای بدنهٔ تابع آغاز می‌شود و تا نخستین عبارت :keyword:`!yield` پیش می‌رود. عبارت پس از کلیدواژهٔ :keyword:`!yield` ارزیابی می‌شود و نتیجه به مصرف‌کننده (در اینجا، فراخوانندهٔ ``next``) بازگردانده می‌شود::"
 
 msgid ""
 ">>> first_value = next(generator_iterator)\n"
@@ -941,12 +950,16 @@ msgid ""
 ">>> print(first_value)\n"
 "123"
 msgstr ""
+">>> first_value = next(generator_iterator)\n"
+"generator starting\n"
+">>> print(first_value)\n"
+"123"
 
 msgid "At this point, execution of the generator function is *suspended* again. By *suspended*, we mean that all local execution state is retained, including the current bindings of local variables, the \"instruction pointer\" (index of the :keyword:`!yield` expression at which execution is suspended), the internal evaluation stack, and the state of any exception handling."
-msgstr ""
+msgstr "در این مرحله، اجرای تابع تولیدگر دوباره *معلق* (*suspended*) می‌شود. منظور از *معلق* این است که تمام وضعیت اجرای محلی حفظ می‌شود؛ از جمله پیوندهای فعلی متغیرهای محلی، «اشاره‌گر دستور» (شاخص عبارت :keyword:`!yield`ای که اجرا در آن معلق شده است)، پشتهٔ ارزیابی داخلی و وضعیت هرگونه مدیریت استثنا."
 
 msgid "When the iterator is asked to produce another value, execution is *resumed*: the function proceeds from the :keyword:`!yield` expression where it was suspended and continues until the next :keyword:`!yield` expression is encountered::"
-msgstr ""
+msgstr "هنگامی که از پیمایش‌گر خواسته می‌شود مقدار دیگری تولید کند، اجرا *از سر گرفته می‌شود*: اجرای تابع از نقطه‌ای که در عبارت :keyword:`!yield` در آن متوقف شده بود، ادامه می‌یابد و تا رسیدن به عبارت :keyword:`!yield` بعدی پیش می‌رود::"
 
 msgid ""
 ">>> second_value = next(generator_iterator)\n"
@@ -954,9 +967,13 @@ msgid ""
 ">>> print(second_value)\n"
 "456"
 msgstr ""
+">>> second_value = next(generator_iterator)\n"
+"generator at line 4\n"
+">>> print(second_value)\n"
+"456"
 
 msgid "If the generator function returns before a :keyword:`!yield` expression is encountered (either with a :keyword:`return` statement, or implicitly at the end of the function), the generator iterator becomes :term:`exhausted`. All further attempts to get the next value from it will raise a :exc:`StopIteration` exception::"
-msgstr ""
+msgstr "اگر تابع تولیدگر پیش از رسیدن به یک عبارت :keyword:`!yield` بازگردد (چه با یک دستور :keyword:`return` و چه به‌طور ضمنی در پایان تابع)، پیمایش‌گر تولیدگر به حالت :term:`پایان‌یافته <exhausted>` درمی‌آید. هر تلاش بعدی برای گرفتن مقدار بعدی از آن، استثنای :exc:`StopIteration` را بالا می‌آورد::"
 
 msgid ""
 ">>> third_value = next(generator_iterator)\n"
@@ -968,9 +985,17 @@ msgid ""
 "  ...\n"
 "StopIteration"
 msgstr ""
+">>> third_value = next(generator_iterator)\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"StopIteration\n"
+">>> third_value = next(generator_iterator)\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"StopIteration"
 
 msgid "Commonly, an iterator is consumed via a :keyword:`for` loop, which implicitly calls :func:`next` repeatedly, and handles :exc:`StopIteration`::"
-msgstr ""
+msgstr "معمولاً، یک پیمایش‌گر از طریق حلقهٔ :keyword:`for` مصرف می‌شود؛ این حلقه به‌طور ضمنی تابع :func:`next` را بارها فراخوانی می‌کند و استثنای :exc:`StopIteration` را مدیریت می‌کند::"
 
 msgid ""
 ">>> for value in generator_function():\n"
@@ -981,9 +1006,16 @@ msgid ""
 "value from generator: 456\n"
 "generator ending"
 msgstr ""
+">>> for value in generator_function():\n"
+"...     print(\"value from generator:\", value)\n"
+"generator starting\n"
+"value from generator: 123\n"
+"generator at line 4\n"
+"value from generator: 456\n"
+"generator ending"
 
 msgid "In this example, the ``generator_function()`` call creates a new iterator with its own local execution state. The exhausted ``generator_iterator`` from earlier examples is not reused."
-msgstr ""
+msgstr "در این مثال، فراخوانی ``generator_function()`` پیمایش‌گر جدیدی با وضعیت اجرای محلیِ مخصوص به خودش ایجاد می‌کند. از پیمایش‌گرِ پایان‌یافتهٔ ``generator_iterator`` در مثال‌های پیشین دوباره استفاده نمی‌شود."
 
 msgid "One common use for generator functions is implementing the :meth:`~object.__iter__` method of custom iterable objects. For example::"
 msgstr "یکی از کاربردهای رایج توابع تولیدگر، پیاده‌سازی متد :meth:`~object.__iter__` از شیء‌های پیمایش‌پذیر سفارشی است. برای مثال::"
@@ -1005,27 +1037,23 @@ msgstr ""
 ">>> list(CardDeck())\n"
 "['three of clubs', 'ace of hearts']"
 
-#, fuzzy
-#| msgid ":pep:`484` - Type Hints"
 msgid ":pep:`255` - Simple Generators"
-msgstr ":pep:`484` - راهنماهای نوع"
+msgstr ":pep:`255` - تولیدگرهای ساده"
 
 msgid "The proposal for adding generators and the :keyword:`yield` statement to Python."
-msgstr ""
+msgstr "پیشنهاد افزودن تولیدگرها و دستور :keyword:`yield` به پایتون."
 
-#, fuzzy
-#| msgid "Generator iterators"
 msgid "Generator finalization"
-msgstr "پیمایش‌گرهای تولیدگر"
+msgstr "نهایی‌سازی تولیدگرها"
 
 msgid "If a generator iterator is not resumed before it is destroyed (:term:`garbage collected <garbage collection>`), its :meth:`~generator.close` method will be called, raising a :exc:`GeneratorExit` at the :keyword:`!yield` expression where the function is suspended. If that :keyword:`!yield` expression is in a :keyword:`try` construct, pending :keyword:`finally` clauses execute."
-msgstr ""
+msgstr "اگر یک پیمایش‌گر تولیدگر پیش از آنکه اجرای آن دوباره از سر گرفته شود، با :term:`جمع‌آوری زباله <garbage collection>` نابود شود، متد :meth:`~generator.close` آن فراخوانی می‌شود و در عبارت :keyword:`!yield`ای که تابع در آن معلق است، استثنای :exc:`GeneratorExit` بالا می‌آورد. اگر آن عبارت :keyword:`!yield` داخل یک ساختار :keyword:`try` باشد، بندهای در انتظارِ :keyword:`finally` اجرا می‌شوند."
 
 msgid "CPython implementation detail"
-msgstr ""
+msgstr "جزئیات پیاده‌سازی CPython"
 
 msgid "In the following example, ``iterator`` is garbage collected immediately after the ``del iterator`` statement, triggering the ``finally`` block::"
-msgstr ""
+msgstr "در مثال زیر، بلافاصله پس از اجرای دستور ``del iterator``، شیء ``iterator`` جمع‌آوری زباله می‌شود و در نتیجه، بلوک ``finally`` اجرا می‌شود::"
 
 msgid ""
 ">>> def gen():\n"
@@ -1040,12 +1068,23 @@ msgid ""
 ">>> del iterator\n"
 "shutting down"
 msgstr ""
+">>> def gen():\n"
+"...     try:\n"
+"...         yield 123\n"
+"...     finally:\n"
+"...         print('shutting down')\n"
+"...\n"
+">>> iterator = gen()\n"
+">>> next(iterator)\n"
+"123\n"
+">>> del iterator\n"
+"shutting down"
 
 msgid "On non-CPython implementations, or future versions of CPython, garbage collection (and thus printing the message) may happen at any later point, or even not at all."
-msgstr ""
+msgstr "در پیاده‌سازی‌هایی غیر از CPython یا در نسخه‌های آیندهٔ CPython، ممکن است جمع‌آوری زباله (و در نتیجه چاپ پیام) در هر زمان دیرتری رخ دهد یا اصلاً رخ ندهد."
 
 msgid "After :meth:`~generator.close` raises :exc:`!GeneratorExit`, the underlying function must not yield. If it does, :exc:`RuntimeError` is raised instead of suspending the function::"
-msgstr ""
+msgstr "پس از آنکه :meth:`~generator.close` استثنای :exc:`!GeneratorExit` را بالا می‌آورد، تابع زیربنایی نباید مقدار دیگری با yield تولید کند. اگر چنین کند، به‌جای معلق ماندن تابع، استثنای :exc:`RuntimeError` بالا آورده می‌شود::"
 
 msgid ""
 ">>> def gen():\n"
@@ -1065,27 +1104,37 @@ msgid ""
 "   ~~~~~~~~^^\n"
 "RuntimeError: generator ignored GeneratorExit"
 msgstr ""
+">>> def gen():\n"
+"...     try:\n"
+"...         yield 123\n"
+"...     except GeneratorExit:\n"
+"...         pass  # ignore the exception\n"
+"...     yield 456\n"
+"...\n"
+">>> iterator = gen()\n"
+">>> next(iterator)\n"
+"123\n"
+">>> iterator.close()\n"
+"Traceback (most recent call last):\n"
+"File \"<python-input-4>\", line 1, in <module>\n"
+"   iterator.close()\n"
+"   ~~~~~~~~^^\n"
+"RuntimeError: generator ignored GeneratorExit"
 
-#, fuzzy
-#| msgid "Generator iterators"
 msgid "Generator iterator methods"
-msgstr "پیمایش‌گرهای تولیدگر"
+msgstr "متدهای پیمایش‌گر تولیدگر"
 
 msgid "Generator iterators implement the :ref:`iterator protocol <stdtypes-iterators>`. Iterating them drives execution of the underlying generator function."
 msgstr "پیمایش‌گرهای تولیدگر :ref:`پروتکل پیمایش‌گر <stdtypes-iterators>` را پیاده‌سازی می‌کنند. پیمایش آن‌ها باعث اجرای تابع تولیدگر زیربنایی می‌شود."
 
-#, fuzzy
-#| msgid "Starts the execution of a generator function or resumes it at the :ref:`yield expression <yieldexpr>` where the function is currently suspended. When a generator function is resumed with a :meth:`~generator.__next__` method, the current yield expression always evaluates to :const:`None`. The execution then continues to the next yield expression, where the generator is suspended again, and the value of the expression after the :keyword:`yield` keyword is returned to :meth:`~generator.__next__`'s caller. If the generator exits without yielding another value, :meth:`~generator.__next__` raises a :exc:`StopIteration` exception, signalling that iteration has completed."
 msgid "Starts the execution of a generator function or resumes it at the :ref:`yield expression <yieldexpr>` where the function is currently suspended. The :keyword:`!yield` expression (if any) evaluates to :const:`!None`. The execution then continues to the next :keyword:`!yield` expression, where the generator is suspended again, and the value of the expression after the :keyword:`!yield` keyword is returned to :meth:`!__next__`'s caller. If the generator exits without yielding another value, :meth:`!__next__` raises a :exc:`StopIteration` exception, signalling that iteration has completed."
-msgstr "اجرای یک تابع تولیدگر را آغاز می‌کند یا آن را در :ref:`عبارت yield <yieldexpr>` که تابع در آن متوقف شده است، از سر می‌گیرد. هنگامی که یک تابع تولیدگر با متد :meth:`~generator.__next__` از سر گرفته می‌شود، عبارت yield فعلی همیشه به :const:`None` ارزیابی می‌شود. سپس اجرا به عبارت yield بعدی ادامه می‌یابد، جایی که تولیدگر دوباره متوقف می‌شود و مقدار عبارت پس از کلیدواژه :keyword:`yield` به فراخواننده متد :meth:`~generator.__next__` برگردانده می‌شود. اگر تولیدگر بدون تولید مقدار دیگری خارج شود، متد :meth:`~generator.__next__` یک استثنای :exc:`StopIteration` را بالا می‌آورد که نشان‌دهنده‌ی اتمام پیمایش است."
+msgstr "اجرای یک تابع تولیدگر را آغاز می‌کند یا آن را از عبارت :ref:`yield <yieldexpr>` که تابع در آن متوقف شده است، از سر می‌گیرد. عبارت :keyword:`!yield` (در صورت وجود) به :const:`!None` ارزیابی می‌شود. سپس اجرا تا عبارت :keyword:`!yield` بعدی ادامه می‌یابد؛ در آنجا تولیدگر دوباره معلق می‌شود و مقدار عبارت پس از کلیدواژهٔ :keyword:`!yield` به فراخوانندهٔ متد :meth:`!__next__` بازگردانده می‌شود. اگر تولیدگر بدون تولید مقدار دیگری پایان یابد، متد :meth:`!__next__` استثنای :exc:`StopIteration` را بالا می‌آورد و به این ترتیب، پایان پیمایش را اعلام می‌کند."
 
 msgid "This method is normally called implicitly, for example by a :keyword:`for` loop, or by the built-in :func:`next` function."
 msgstr "این متد معمولاً به‌صورت ضمنی فراخوانی می‌شود، برای مثال توسط یک حلقه‌ی :keyword:`for` یا توسط تابع توکار :func:`next`."
 
-#, fuzzy
-#| msgid "Generator iterators have a few more methods than generic iterators, which can be used to control the execution of the underlying generator function:"
 msgid "Generator iterators have a few more methods than generic iterators. These can be used to control the execution of the underlying generator function:"
-msgstr "پیمایش‌گرهای تولیدگر نسبت به پیمایش‌گرهای عام، چند متد بیشتر دارند که می‌توان از آن‌ها برای کنترل اجرای تابع تولیدگر زیربنایی استفاده کرد:"
+msgstr "پیمایش‌گرهای تولیدگر در مقایسه با پیمایش‌گرهای عمومی چند متد بیشتر دارند. از این متدها می‌توان برای کنترل اجرای تابع تولیدگر زیربنایی استفاده کرد:"
 
 msgid "\"Sends\" a value into the generator function: the *value* argument becomes the result of the current yield expression."
 msgstr "یک مقدار را به درون تابع تولیدگر «ارسال» می‌کند: آرگومان *value* به نتیجه‌ی عبارت yield فعلی تبدیل می‌شود."
@@ -1093,10 +1142,8 @@ msgstr "یک مقدار را به درون تابع تولیدگر «ارسال�
 msgid "Otherwise, this method behaves like :meth:`~generator.__next__`: it resumes the underlying function and either returns the next yielded value or raises :exc:`StopIteration`."
 msgstr "در غیر این صورت، این متد مانند :meth:`~generator.__next__` عمل می‌کند: تابع زیربنایی را از سر می‌گیرد و یا مقدار تولیدشده‌ی بعدی را برمی‌گرداند یا استثنای :exc:`StopIteration` را بالا می‌آورد."
 
-#, fuzzy
-#| msgid "When :meth:`send` is called to start the generator, it must be called with :const:`None` as the argument, because there is no current yield expression that could receive the value."
 msgid "When :meth:`!send` is called to start the generator, it must be called with :const:`!None` as the argument, because there is no current yield expression that could receive the value."
-msgstr "هنگامی که متد :meth:`send` برای شروع تولیدگر فراخوانی می‌شود، باید با آرگومان :const:`None` فراخوانی شود، زیرا هیچ عبارت yield فعلی وجود ندارد که بتواند مقدار را دریافت کند."
+msgstr "هنگامی که برای آغاز تولیدگر، :meth:`!send` فراخوانی می‌شود، باید آرگومان :const:`!None` به آن داده شود؛ زیرا در این مرحله هیچ عبارت yield فعالی وجود ندارد که بتواند این مقدار را دریافت کند."
 
 msgid "Raises an exception at the point where the generator is currently suspended."
 msgstr "یک استثنا در نقطه‌ای که تولیدگر در حال حاضر معلق است، ایجاد می‌کند."
@@ -1104,10 +1151,8 @@ msgstr "یک استثنا در نقطه‌ای که تولیدگر در حال �
 msgid "Otherwise, this method behaves like :meth:`~generator.__next__`: it resumes the underlying function and either returns the next yielded value or raises :exc:`StopIteration`. If the generator function does not catch the passed-in exception, or raises a different exception, then that exception propagates to the caller."
 msgstr "در غیر این صورت، این متد درست مانند :meth:`~generator.__next__` عمل می‌کند: تابع زیرین را از سر می‌گیرد و یا مقدار تولیدشده‌ی بعدی را برمی‌گرداند یا استثنای :exc:`StopIteration` را ایجاد می‌کند. اگر تابع تولیدگر استثنای ارسال‌شده را جذب نکند، یا استثنای متفاوتی را ایجاد کند، آن استثنا به فراخواننده منتقل می‌شود."
 
-#, fuzzy
-#| msgid "When :meth:`throw` is called to start the generator, the generator immediately exits (that is, subsequent calls to :meth:`~generator.__next__` will raise :exc:`StopIteration`) and the thrown exception is propagated to :meth:`throw`'s caller."
 msgid "When :meth:`throw` is called to start the generator, the generator is immediately :term:`exhausted`, the underlying function is not executed, and the thrown exception is propagated to :meth:`throw`'s caller."
-msgstr "هنگامی که متد :meth:`throw` برای شروع تولیدگر فراخوانی می‌شود، تولیدگر بلافاصله خارج می‌شود (یعنی فراخوانی‌های بعدی به :meth:`~generator.__next__` استثنای :exc:`StopIteration` را ایجاد خواهند کرد) و استثنای پرتاب‌شده به فراخواننده‌ی متد :meth:`throw` منتقل می‌شود."
+msgstr "هنگامی که برای آغاز تولیدگر، :meth:`throw` فراخوانی می‌شود، تولیدگر بلافاصله :term:`پایان‌یافته <exhausted>` می‌شود، تابع زیربنایی اجرا نمی‌شود و استثنای پرتاب‌شده به فراخوانندهٔ :meth:`throw` منتقل می‌شود."
 
 msgid "In typical use, this is called with a single argument, an exception instance, similar to the way the :keyword:`raise` keyword is used."
 msgstr "در استفاده‌ی معمول، این متد با یک آرگومان، یعنی یک نمونه‌ی استثنا، فراخوانی می‌شود که مشابه نحوه‌ی استفاده از کلیدواژهی :keyword:`raise` است."
@@ -1121,10 +1166,8 @@ msgstr "امضای دوم \\(type\\[, value\\[, traceback\\]\\]\\) منسوخ ش
 msgid "Raises a :exc:`GeneratorExit` exception at the point where the generator function is currently suspended (equivalent to calling ``throw(GeneratorExit)``)."
 msgstr "یک استثنای :exc:`GeneratorExit` را در نقطه‌ای که تابع تولیدگر در حال حاضر معلق است ایجاد می‌کند (معادل فراخوانی ``throw(GeneratorExit)``)."
 
-#, fuzzy
-#| msgid "If the generator function has already exited (due to an exception or normal return), or raises :exc:`GeneratorExit` (by not catching the exception), :meth:`close` returns :const:`None`. If the generator yields a value, a :exc:`RuntimeError` is raised. If the generator raises any other exception, it is propagated to the caller. If a generator returns a value upon being closed, that value is returned by :meth:`close`."
 msgid "Then, if the generator function has already exited (due to an exception or normal return), or raises :exc:`GeneratorExit` (including by not catching the exception), :meth:`close` returns :const:`None`. If the generator yields a value, a :exc:`RuntimeError` is raised. If the generator raises any other exception, it is propagated to the caller. If a generator returns a value upon being closed, that value is returned by :meth:`close`."
-msgstr "اگر تابع تولیدگر پیش‌تر خارج شده باشد (به‌دلیل یک استثنا یا بازگشت عادی)، یا با گرفتن نکردن استثنا، :exc:`GeneratorExit` را بالا بیاورد، متد :meth:`close` مقدار :const:`None` را برمی‌گرداند. اگر تولیدگر مقداری را تولید کند، یک :exc:`RuntimeError` بالا برده می‌شود. اگر تولیدگر هر استثنای دیگری را بالا بیاورد، به فراخواننده منتشر می‌شود. اگر یک تولیدگر هنگام بسته شدن مقداری را برگرداند، آن مقدار توسط :meth:`close` برگردانده می‌شود."
+msgstr "سپس، اگر تابع تولیدگر پیش‌تر پایان یافته باشد (به‌دلیل یک استثنا یا بازگشت عادی)، یا :exc:`GeneratorExit` را بالا بیاورد (از جمله با نگرفتن این استثنا)، :meth:`close` مقدار :const:`None` را برمی‌گرداند. اگر تولیدگر مقداری تولید کند، استثنای :exc:`RuntimeError` بالا آورده می‌شود. اگر تولیدگر استثنای دیگری بالا بیاورد، آن استثنا به فراخواننده منتقل می‌شود. اگر تولیدگر هنگام بسته‌شدن مقداری برگرداند، آن مقدار را :meth:`close` برمی‌گرداند."
 
 msgid "When a generator iterator is garbage collected before it has exited, :meth:`~generator.close` is called automatically."
 msgstr "هنگامی که یک پیمایش‌گر تولیدگر پیش از خروج زباله‌روبی شود، :meth:`~generator.close` به‌طور خودکار فراخوانی می‌شود."
@@ -1136,10 +1179,10 @@ msgid "Calling any of the generator methods (:meth:`~generator.__next__`, :meth:
 msgstr "فراخوانی هر یک از متدهای تولیدگر (:meth:`~generator.__next__`، :meth:`~generator.send`، :meth:`~generator.throw`، :meth:`~generator.close`) در حالی که یکی از این متدها در حال اجرا است، یک استثنای :exc:`ValueError` ایجاد می‌کند."
 
 msgid ":pep:`342` - Coroutines via Enhanced Generators"
-msgstr ""
+msgstr ":pep:`342` - هم‌روال‌ها با استفاده از تولیدگرهای ارتقایافته"
 
 msgid "The proposal to add :meth:`!send`, :meth:`!throw` and :meth:`!close`, making generators usable as simple coroutines."
-msgstr ""
+msgstr "پیشنهاد افزودن متدهای :meth:`!send`، :meth:`!throw` و :meth:`!close` برای قابل‌استفاده کردن تولیدگرها به‌عنوان هم‌روال‌های ساده."
 
 msgid "Asynchronous generator iterators"
 msgstr "پیمایش‌گرهای تولیدگر ناهمگام"
@@ -6890,15 +6933,11 @@ msgstr "پیمایش روی"
 msgid "generator"
 msgstr "تولیدگر"
 
-#, fuzzy
-#| msgid "Generator iterators"
 msgid "generator iterator"
-msgstr "پیمایش‌گرهای تولیدگر"
+msgstr "پیمایش‌گر تولیدگر"
 
-#, fuzzy
-#| msgid "generator"
 msgid "generator function"
-msgstr "تولیدگر"
+msgstr "تابع تولیدگر"
 
 msgid "exception"
 msgstr "استثنا"
