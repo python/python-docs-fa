@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 04:10+0000\n"
+"POT-Creation-Date: 2026-12-18 04:10+0000\n"
 "PO-Revision-Date: 2026-09-14 12:36+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -331,7 +331,9 @@ msgstr "در POSIX، پارامتر *executable* یک :term:`path-like object` �
 msgid "*executable* parameter accepts a bytes and :term:`path-like object` on Windows."
 msgstr "در ویندوز، پارامتر *executable* یک bytes و یک :term:`path-like object` را می‌پذیرد."
 
-msgid "*stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are ``None``, :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), and an existing :term:`file object` with a valid file descriptor.  With the default settings of ``None``, no redirection will occur.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the applications should be captured into the same file handle as for *stdout*."
+#, fuzzy
+#| msgid "*stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are ``None``, :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), and an existing :term:`file object` with a valid file descriptor.  With the default settings of ``None``, no redirection will occur.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the applications should be captured into the same file handle as for *stdout*."
+msgid "*stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are ``None``, :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), and an existing :term:`file object` with a valid file descriptor. The child process uses only the file descriptor, bypassing the buffering, encoding or compression of the file object. With the default settings of ``None``, no redirection will occur.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the applications should be captured into the same file handle as for *stdout*."
 msgstr "*stdin*، *stdout* و *stderr* به‌ترتیب دسته‌های پرونده ورودی استاندارد، خروجی استاندارد و خطای استاندارد برنامه‌ی اجراشده را تعیین می‌کنند. مقادیر معتبر عبارت‌اند از ``None``، :data:`PIPE`، :data:`DEVNULL`، یک توصیف‌گر پرونده موجود (یک عدد صحیح مثبت)، و یک :term:`file object` موجود با یک توصیف‌گر پرونده معتبر. با تنظیمات پیش‌فرض ``None``، هیچ تغییر مسیری رخ نخواهد داد. :data:`PIPE` نشان می‌دهد که باید یک پایپ جدید به فرزند ایجاد شود. :data:`DEVNULL` نشان می‌دهد که از پرونده ویژه‌ی :data:`os.devnull` استفاده خواهد شد. علاوه بر این، *stderr* می‌تواند :data:`STDOUT` باشد، که نشان می‌دهد داده‌های stderr برنامه‌ها باید در همان دسته پرونده مربوط به *stdout* دریافت شوند."
 
 msgid "If *preexec_fn* is set to a callable object, this object will be called in the child process just before the child is executed. (POSIX only)"
@@ -562,6 +564,9 @@ msgstr "اگر هیچ‌کدام از این مکانیزم‌ها در دستر
 
 msgid "Use the :mod:`asyncio` module for an asynchronous wait: see :class:`asyncio.create_subprocess_exec`."
 msgstr "برای انتظار ناهمگام از ماژول :mod:`asyncio` استفاده کنید: :class:`asyncio.create_subprocess_exec` را ببیند."
+
+msgid "On POSIX, if the exit status of the child process has already been collected by other code (for example, by :func:`os.wait` or :func:`os.waitpid`, or because :data:`~signal.SIGCHLD` is ignored), it is lost and :attr:`~Popen.returncode` is set to ``0``."
+msgstr ""
 
 msgid "*timeout* was added."
 msgstr "*timeout* افزوده شد."

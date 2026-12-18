@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 04:10+0000\n"
+"POT-Creation-Date: 2026-12-18 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -41,6 +41,12 @@ msgstr "امنیت"
 msgid ":cve:`2026-147483`, :gh:`163335`: :class:`http.client.HTTPResponse` now raises :class:`~http.client.HTTPException` if the server's response contains multiple different ``Content-Length`` values.  This complies with RFC 9112 to help prevent response splitting attacks."
 msgstr ":cve:`2026-147483`، :gh:`163335`: :class:`http.client.HTTPResponse` اکنون اگر پاسخ سرور چندین مقدار متفاوت ``Content-Length`` داشته باشد، :class:`~http.client.HTTPException` را پرتاب می‌کند. این رفتار با RFC 9112 سازگار است تا به پیشگیری از حملات شکافتن پاسخ کمک کند."
 
+msgid ":cve:`2026-19552`, :gh:`161503`: :func:`ssl.get_server_certificate` now verifies that the server hostname matches its certificate when the caller specifies *ca_certs*."
+msgstr ""
+
+msgid ":gh:`160279`: Prevent :mod:`venv` from importing modules from the root of an existing virtual environment when installing or upgrading pip."
+msgstr ""
+
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
 
@@ -61,8 +67,18 @@ msgstr ""
 msgid ":gh:`95710`: Instances of a class that inherits from a variable-size built-in type (such as :class:`int` or :class:`tuple`) and from a class supporting weak references now support weak references too."
 msgstr ""
 
+#, fuzzy
+#| msgid ":gh:`158803`: Fix a crash in :meth:`bytes.join` and :meth:`bytearray.join` in the :term:`free-threaded build` when another thread concurrently mutates the list being joined. Patch by Christian Aurich Zanettini Martins."
+msgid ":gh:`159399`: Fix a crash in :func:`codecs.encode` and :func:`codecs.decode` in the :term:`free-threaded build` when another thread concurrently unregisters a codec search function. Patch by Christian Aurich Zanettini Martins."
+msgstr ":gh:`158803`: رفع یک فروپاشی در :meth:`bytes.join` و :meth:`bytearray.join` در :term:`ساخت نخ‌آزاد <free-threaded build>` زمانی که یک نخ دیگر هم‌زمان فهرست در حال پیوند را تغییر می‌دهد. وصله توسط Christian Aurich Zanettini Martins."
+
 msgid ":gh:`157443`: The argument of :func:`sys.unraisablehook` is now tracked by the garbage collector, so that a reference cycle through it (for example via the traceback) can be collected."
 msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`144777`: Fix data races in :class:`io.IncrementalNewlineDecoder` in the :term:`free-threaded build`."
+msgid ":gh:`154044`: Fix a data race on a descriptor's ``__qualname__`` cache in the :term:`free-threaded build`."
+msgstr ":gh:`144777`: رفع رقابت‌های داده‌ای در :class:`io.IncrementalNewlineDecoder` در :term:`ساخت نخ‌آزاد <free-threaded build>`."
 
 #, fuzzy
 #| msgid ":gh:`121860`: Fix crash when rematerializing a managed dictionary after it was deleted."
@@ -76,6 +92,14 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 
 msgid "Library"
 msgstr "کتابخانه"
+
+#, fuzzy
+#| msgid ":gh:`116738`: Fix thread safety of :func:`contextvars.Context.run`."
+msgid ":gh:`163860`: Fix :meth:`asyncio.Runner.close` to release its embedded :class:`contextvars.Context`."
+msgstr ":gh:`116738`: رفع امنیت نخ در :func:`contextvars.Context.run`."
+
+msgid ":gh:`108931`: Fix :meth:`http.cookiejar.CookieJar.extract_cookies` not clearing expired cookies stored without a leading dot in their domain."
+msgstr ""
 
 msgid ":gh:`163636`: Fix :meth:`asyncio.Future.add_done_callback` and :meth:`asyncio.Task.add_done_callback` in the C implementation. An explicit ``context=None`` now behaves like omitting *context*. The current context is copied when the callback is registered, not when the future completes."
 msgstr ":gh:`163636`: رفع اشکال :meth:`asyncio.Future.add_done_callback` و :meth:`asyncio.Task.add_done_callback` در پیاده‌سازی C. یک ``context=None`` صریح اکنون مانند حذف *context* رفتار می‌کند. زمینه‌ی جاری هنگام ثبت کال‌بک کپی می‌شود، نه هنگام کامل شدن future."
@@ -117,10 +141,19 @@ msgstr ""
 msgid ":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of :class:`weakref.WeakSet` now raise :exc:`TypeError` instead of creating a broken copy which shares internal state with the original. Use the :meth:`!copy` method instead."
 msgstr ""
 
+msgid ":gh:`127050`: Fix :meth:`subprocess.Popen.poll` returning ``None`` for an exited child when another thread is blocked in :meth:`~subprocess.Popen.wait` on POSIX platforms with :func:`os.waitid`."
+msgstr ""
+
+msgid ":gh:`162438`: Fix :meth:`subprocess.Popen.wait` raising :exc:`subprocess.TimeoutExpired` early, and losing the child's exit status, when the pidfd or kqueue fast path reports an exit but the first non-blocking ``waitpid()`` cannot reap the child yet."
+msgstr ""
+
 msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
 msgstr ":gh:`162378`: رفع اشکال نادیده گرفتن داده‌های پرونده توسط :func:`os.sendfile` در macOS هنگام فراخوانی با سرآیندها و *count* صفر. وصله توسط Maurycy Pawłowski-Wieroński."
 
 msgid ":gh:`161912`: Fix :func:`annotationlib.call_annotate_function` will now call annotate functions with ``Format.VALUE`` before trying to call the function in the fake globals context. This is faster in the case where ``VALUE`` annotations would succeed, especially in cases with large numbers of elements in globals."
+msgstr ""
+
+msgid ":gh:`162010`: Fix an issue in :mod:`imaplib` where a rejected :meth:`~imaplib.IMAP4.append` command left its message literal pending, causing it to be sent with the subsequent command."
 msgstr ""
 
 msgid ":gh:`161809`: Fix :meth:`xml.etree.ElementTree.Element.itertext` and :func:`xml.etree.ElementTree.tostring` with ``method=\"text\"``, which lost the text of elements whose tag is a :class:`~xml.etree.ElementTree.QName`. Only comments and processing instructions are now skipped."
@@ -133,6 +166,9 @@ msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`p
 msgstr ""
 
 msgid ":gh:`158406`: Fix :meth:`asyncio.loop.run_until_complete` raising :exc:`RuntimeError` when the previous call was interrupted or stopped just as its future completed. This could make :func:`asyncio.run` raise :exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and skip part of its cleanup."
+msgstr ""
+
+msgid ":gh:`156365`: Fix a socket leak in :mod:`asyncio` when ``protocol_factory()`` or transport creation fails for a connection accepted by a proactor-based server (the default event loop on Windows). The accepted socket is now closed and the error no longer stops the server from accepting new connections."
 msgstr ""
 
 msgid ":gh:`156287`: Fix a memory leak and a leak of buffer exports in :func:`os.sendfile` on macOS, FreeBSD and DragonFly when arguments are invalid."
@@ -152,7 +188,13 @@ msgstr ":gh:`145142`: رفع فروپاشی در ساخت نخ‌آزاد (free-
 msgid ":gh:`150544`: Fix ``pdb._pyrepl_available()`` to check whether the given stdin/stdout streams support pyrepl at call time, instead of relying only on the import-time ``_pyrepl.main.CAN_USE_PYREPL`` flag.  :class:`pdb.Pdb` now passes its streams to ``pdb._pyrepl_available()``.  This prevents :exc:`AttributeError` when ``pyrepl_input`` is ``None`` because ``sys.stdout`` has been replaced by a stream without :meth:`~io.IOBase.fileno` (for example by :mod:`unittest` output buffering), and avoids failures when ``stdin`` is replaced by doctest helpers without ``fileno()``."
 msgstr ""
 
+msgid ":gh:`149578`: Fix :func:`tarfile.open` failing with :exc:`~tarfile.ReadError` when opening a PAX format tar archive that contains only global headers and no regular members."
+msgstr ""
+
 msgid ":gh:`67407`: Improve IDLE Find, Replace and Find in Files dialogs."
+msgstr ""
+
+msgid ":gh:`61448`: Fix :func:`inspect.formatargvalues` raising :exc:`KeyError` for deleted arguments, including ``*args`` and ``**kwargs``, by displaying ``<deleted>``. Patch by Ezio Melotti and Furkan Onder."
 msgstr ""
 
 msgid "Tests"
@@ -174,6 +216,9 @@ msgid "Windows"
 msgstr "Windows"
 
 msgid ":gh:`163803`: Fix :func:`locale.setlocale` on Windows for locale names that contain non-ASCII characters, such as ``Turkish_Türkiye.1254``, the default locale on Turkish Windows.  Such names were rejected even when returned by :func:`!locale.setlocale` itself, and silently ignored when restoring a saved ``LC_ALL`` value."
+msgstr ""
+
+msgid ":gh:`128424`: Fix the child process of :class:`subprocess.Popen` on Windows failing to write to a standard stream that was not redirected while another one was, when the parent has no standard streams (for example, under :program:`pythonw.exe`)."
 msgstr ""
 
 msgid "IDLE"

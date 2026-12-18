@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 04:11+0000\n"
+"POT-Creation-Date: 2026-12-18 04:10+0000\n"
 "PO-Revision-Date: 2026-10-06 20:24+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -34,14 +34,19 @@ msgstr "یک دستور ساده در یک خط منطقی جای می‌گیر�
 msgid "Expression statements"
 msgstr "دستورهای عبارت"
 
-msgid "Expression statements are used (mostly interactively) to compute and write a value, or (usually) to call a procedure (a function that returns no meaningful result; in Python, procedures return the value ``None``).  Other uses of expression statements are allowed and occasionally useful.  The syntax for an expression statement is:"
+#, fuzzy
+#| msgid "Expression statements are used (mostly interactively) to compute and write a value, or (usually) to call a procedure (a function that returns no meaningful result; in Python, procedures return the value ``None``).  Other uses of expression statements are allowed and occasionally useful.  The syntax for an expression statement is:"
+msgid "Expression statements are used (mostly interactively) to compute and write a value, or (usually) to call a procedure (a function that returns no meaningful result; in Python, procedures return the value ``None``).  Other uses of expression statements are allowed and occasionally useful. An expression statement evaluates the expression list (which may be a single expression)."
 msgstr "دستورهای عبارت (بیشتر به‌صورت تعاملی) برای محاسبه و نوشتن یک مقدار، یا (معمولاً) برای فراخوانی یک رویه (تابعی که هیچ نتیجه‌ی معناداری برنمی‌گرداند؛ در پایتون، رویه‌ها مقدار ``None`` را برمی‌گردانند) استفاده می‌شوند. سایر کاربردهای دستورهای عبارت مجاز هستند و گاهی مفیدند. سینتکس یک دستور عبارت به این صورت است:"
-
-msgid "An expression statement evaluates the expression list (which may be a single expression)."
-msgstr "یک دستور عبارتی، فهرست عبارت‌ها را ارزیابی می‌کند (که ممکن است یک عبارت واحد باشد)."
 
 msgid "In interactive mode, if the value is not ``None``, it is converted to a string using the built-in :func:`repr` function and the resulting string is written to standard output on a line by itself (except if the result is ``None``, so that procedure calls do not cause any output.)"
 msgstr "در حالت تعاملی، اگر مقدار ``None`` نباشد، با استفاده از تابع توکار :func:`repr` به یک رشته تبدیل می‌شود و رشته حاصل در یک خط جداگانه در خروجی استاندارد نوشته می‌شود (مگر اینکه نتیجه ``None`` باشد، تا فراخوانی‌های رویه هیچ خروجی ایجاد نکنند.)"
+
+msgid "The formal grammar for an expression statement is:"
+msgstr ""
+
+msgid "The formal grammar for expression statements includes a special case for a single :keyword:`!yield` expression, without parentheses around it. This is sometimes called a :dfn:`yield statement`. For complete documentation of :keyword:`!yield` semantics, see the :ref:`yieldexpr` section."
+msgstr ""
 
 msgid "Assignment statements"
 msgstr "دستورهای انتساب"
@@ -291,35 +296,6 @@ msgstr "در یک تابع تولیدگر، دستور :keyword:`return` نشا�
 
 msgid "In an asynchronous generator function, an empty :keyword:`return` statement indicates that the asynchronous generator is done and will cause :exc:`StopAsyncIteration` to be raised.  A non-empty :keyword:`!return` statement is a syntax error in an asynchronous generator function."
 msgstr "در یک تابع تولیدگر ناهمگام، یک دستور :keyword:`return` خالی نشان می‌دهد که تولیدگر ناهمگام به پایان رسیده است و باعث پرتاب :exc:`StopAsyncIteration` می‌شود. یک دستور :keyword:`!return` غیرخالی در یک تابع تولیدگر ناهمگام خطای سینتکس است."
-
-msgid "The :keyword:`!yield` statement"
-msgstr "دستور :keyword:`!yield`"
-
-msgid "A :keyword:`yield` statement is semantically equivalent to a :ref:`yield expression <yieldexpr>`. The ``yield`` statement can be used to omit the parentheses that would otherwise be required in the equivalent yield expression statement. For example, the yield statements ::"
-msgstr "یک دستور :keyword:`yield` از نظر معنایی معادل یک :ref:`عبارت yield <yieldexpr>` است. می‌توان از دستور ``yield`` برای حذف پرانتزهایی استفاده کرد که در غیر این صورت در دستور معادل با عبارت yield لازم بودند. برای مثال، دستورات yield ::"
-
-msgid ""
-"yield <expr>\n"
-"yield from <expr>"
-msgstr ""
-"yield <expr>\n"
-"yield from <expr>"
-
-msgid "are equivalent to the yield expression statements ::"
-msgstr "معادل دستورهای عبارت yield هستند ::"
-
-msgid ""
-"(yield <expr>)\n"
-"(yield from <expr>)"
-msgstr ""
-"(yield <expr>)\n"
-"(yield from <expr>)"
-
-msgid "Yield expressions and statements are only used when defining a :term:`generator` function, and are only used in the body of the generator function.  Using :keyword:`yield` in a function definition is sufficient to cause that definition to create a generator function instead of a normal function."
-msgstr "عبارات و دستورات yield فقط هنگام تعریف یک تابع :term:`تولیدگر <generator>` به کار می‌روند و فقط در بدنه تابع تولیدگر استفاده می‌شوند. استفاده از :keyword:`yield` در تعریف تابع، کافی است تا آن تعریف به‌جای یک تابع معمولی، یک تابع تولیدگر بسازد."
-
-msgid "For full details of :keyword:`yield` semantics, refer to the :ref:`yieldexpr` section."
-msgstr "برای جزئیات کامل معناشناسی کلیدواژه‌ی :keyword:`yield`، به بخش :ref:`yieldexpr` مراجعه کنید."
 
 msgid "The :keyword:`!raise` statement"
 msgstr "دستور :keyword:`!raise`"
@@ -878,6 +854,9 @@ msgstr "رویه"
 msgid "call"
 msgstr "فراخوانی"
 
+msgid "yield"
+msgstr "yield"
+
 msgid "= (equals)"
 msgstr "= (برابر)"
 
@@ -1058,18 +1037,6 @@ msgstr "کلیدواژه"
 msgid "finally"
 msgstr "finally"
 
-msgid "yield"
-msgstr "yield"
-
-msgid "generator"
-msgstr "تولیدگر"
-
-msgid "iterator"
-msgstr "پیمایش‌گر"
-
-msgid "StopIteration"
-msgstr "StopIteration"
-
 msgid "raise"
 msgstr "پرتاب"
 
@@ -1174,6 +1141,47 @@ msgstr "nonlocal"
 
 msgid "type"
 msgstr "type"
+
+#~ msgid "An expression statement evaluates the expression list (which may be a single expression)."
+#~ msgstr "یک دستور عبارتی، فهرست عبارت‌ها را ارزیابی می‌کند (که ممکن است یک عبارت واحد باشد)."
+
+#~ msgid "The :keyword:`!yield` statement"
+#~ msgstr "دستور :keyword:`!yield`"
+
+#~ msgid "A :keyword:`yield` statement is semantically equivalent to a :ref:`yield expression <yieldexpr>`. The ``yield`` statement can be used to omit the parentheses that would otherwise be required in the equivalent yield expression statement. For example, the yield statements ::"
+#~ msgstr "یک دستور :keyword:`yield` از نظر معنایی معادل یک :ref:`عبارت yield <yieldexpr>` است. می‌توان از دستور ``yield`` برای حذف پرانتزهایی استفاده کرد که در غیر این صورت در دستور معادل با عبارت yield لازم بودند. برای مثال، دستورات yield ::"
+
+#~ msgid ""
+#~ "yield <expr>\n"
+#~ "yield from <expr>"
+#~ msgstr ""
+#~ "yield <expr>\n"
+#~ "yield from <expr>"
+
+#~ msgid "are equivalent to the yield expression statements ::"
+#~ msgstr "معادل دستورهای عبارت yield هستند ::"
+
+#~ msgid ""
+#~ "(yield <expr>)\n"
+#~ "(yield from <expr>)"
+#~ msgstr ""
+#~ "(yield <expr>)\n"
+#~ "(yield from <expr>)"
+
+#~ msgid "Yield expressions and statements are only used when defining a :term:`generator` function, and are only used in the body of the generator function.  Using :keyword:`yield` in a function definition is sufficient to cause that definition to create a generator function instead of a normal function."
+#~ msgstr "عبارات و دستورات yield فقط هنگام تعریف یک تابع :term:`تولیدگر <generator>` به کار می‌روند و فقط در بدنه تابع تولیدگر استفاده می‌شوند. استفاده از :keyword:`yield` در تعریف تابع، کافی است تا آن تعریف به‌جای یک تابع معمولی، یک تابع تولیدگر بسازد."
+
+#~ msgid "For full details of :keyword:`yield` semantics, refer to the :ref:`yieldexpr` section."
+#~ msgstr "برای جزئیات کامل معناشناسی کلیدواژه‌ی :keyword:`yield`، به بخش :ref:`yieldexpr` مراجعه کنید."
+
+#~ msgid "generator"
+#~ msgstr "تولیدگر"
+
+#~ msgid "iterator"
+#~ msgstr "پیمایش‌گر"
+
+#~ msgid "StopIteration"
+#~ msgstr "StopIteration"
 
 #~ msgid "When using ``lazy from ... import``, each imported name is bound to a lazy proxy object. The first access to any of these names triggers loading of the entire module and resolves only that specific name to its actual value. Other names remain as lazy proxies until they are accessed."
 #~ msgstr "هنگام استفاده از ``lazy from ... import``، هر نام ایمپورت‌شده به یک شیء پراکسی تنبل متصل (bound) می‌شود. اولین دسترسی به هر یک از این نام‌ها، بارگذاری کل ماژول را فعال می‌کند و تنها همان نام مشخص را به مقدار واقعی‌اش حل می‌کند. سایر نام‌ها تا زمانی که به آن‌ها دسترسی پیدا شود به عنوان پراکسی‌های تنبل باقی می‌مانند."

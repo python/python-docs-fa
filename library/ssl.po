@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 04:11+0000\n"
+"POT-Creation-Date: 2026-12-18 04:10+0000\n"
 "PO-Revision-Date: 2026-09-13 15:23+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -340,7 +340,9 @@ msgstr "برای تاریخ‌های «notBefore» یا «notAfter» باید ا
 msgid "Interpret the input time as a time in UTC as specified by 'GMT' timezone in the input string. Local timezone was used previously. Return an integer (no fractions of a second in the input format)"
 msgstr "زمان ورودی به‌عنوان زمانی در UTC تفسیر می‌شود، همان‌طور که با منطقه زمانی 'GMT' در رشته ورودی مشخص شده است. پیش‌تر از منطقه زمانی محلی استفاده می‌شد. یک عدد صحیح برگردانده می‌شود (در قالب ورودی کسری از ثانیه وجود ندارد)."
 
-msgid "Given the address ``addr`` of an SSL-protected server, as a (*hostname*, *port-number*) pair, fetches the server's certificate, and returns it as a PEM-encoded string.  If ``ssl_version`` is specified, uses that version of the SSL protocol to attempt to connect to the server.  If *ca_certs* is specified, it should be a file containing a list of root certificates, the same format as used for the *cafile* parameter in :meth:`SSLContext.load_verify_locations`.  The call will attempt to validate the server certificate against that set of root certificates, and will fail if the validation attempt fails.  A timeout can be specified with the ``timeout`` parameter."
+#, fuzzy
+#| msgid "Given the address ``addr`` of an SSL-protected server, as a (*hostname*, *port-number*) pair, fetches the server's certificate, and returns it as a PEM-encoded string.  If ``ssl_version`` is specified, uses that version of the SSL protocol to attempt to connect to the server.  If *ca_certs* is specified, it should be a file containing a list of root certificates, the same format as used for the *cafile* parameter in :meth:`SSLContext.load_verify_locations`.  The call will attempt to validate the server certificate against that set of root certificates, and will fail if the validation attempt fails.  A timeout can be specified with the ``timeout`` parameter."
+msgid "Given the address ``addr`` of an SSL-protected server, as a (*hostname*, *port-number*) pair, fetches the server's certificate, and returns it as a PEM-encoded string.  If ``ssl_version`` is specified, uses that version of the SSL protocol to attempt to connect to the server.  If *ca_certs* is specified, it should be a file containing a list of root certificates, the same format as used for the *cafile* parameter in :meth:`SSLContext.load_verify_locations`.  The call will attempt to validate the server certificate against that set of root certificates, and will fail if the validation attempt fails or the certificate hostname does not match the server hostname.  A timeout can be specified with the ``timeout`` parameter."
 msgstr "با ارائه‌ی آدرس ``addr`` یک سرور محافظت‌شده با SSL، به‌صورت یک جفت (*نام میزبان*، *شماره پورت*)، گواهی سرور را دریافت می‌کند و آن را به‌صورت یک رشته‌ی کدگذاری‌شده با PEM برمی‌گرداند. اگر ``ssl_version`` مشخص شده باشد، از آن نسخه از پروتکل SSL برای تلاش جهت اتصال به سرور استفاده می‌کند. اگر *ca_certs* مشخص شده باشد، باید یک پرونده حاوی فهرستی از گواهی‌های ریشه باشد، با همان قالبی که برای پارامتر *cafile* در :meth:`SSLContext.load_verify_locations` استفاده می‌شود. این فراخوانی تلاش می‌کند گواهی سرور را در برابر آن مجموعه از گواهی‌های ریشه اعتبارسنجی کند، و اگر اعتبارسنجی ناموفق باشد، شکست می‌خورد. می‌توان یک مهلت زمانی را با پارامتر ``timeout`` مشخص کرد."
 
 msgid "This function is now IPv6-compatible."
@@ -351,6 +353,9 @@ msgstr "مقدار پیش‌فرض *ssl_version* برای بیشترین ساز�
 
 msgid "The *timeout* parameter was added."
 msgstr "پارامتر *timeout* افزوده شد."
+
+msgid "The function now raises :exc:`SSLCertVerificationError` if *ca_certs* is specified but the certificate hostname does not match the server hostname."
+msgstr ""
 
 msgid "Given a certificate as a DER-encoded blob of bytes, returns a PEM-encoded string version of the same certificate."
 msgstr "با دریافت یک گواهی به‌صورت هیپ‌ای (blob) از بایت‌های کدگذاری‌شده با DER، نسخه‌ی رشته‌ای کدگذاری‌شده با PEM از همان گواهی را برمی‌گرداند."

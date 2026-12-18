@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 04:10+0000\n"
+"POT-Creation-Date: 2026-12-18 04:10+0000\n"
 "PO-Revision-Date: 2026-10-06 19:51+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -936,7 +936,9 @@ msgstr ""
 ">>> list(iterator)\n"
 "[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]"
 
-msgid "Thus, the example above is roughly equivalent to defining and calling the following generator function::"
+#, fuzzy
+#| msgid "Thus, the example above is roughly equivalent to defining and calling the following generator function::"
+msgid "Thus, the example above is roughly equivalent to defining and calling the following :term:`generator function`::"
 msgstr "بنابراین، مثال بالا تقریباً معادل تعریف و فراخوانی تابع تولیدگر زیر است::"
 
 msgid ""
@@ -1040,7 +1042,9 @@ msgstr ""
 msgid "To avoid interfering with the expected operation of the generator expression itself, ``yield`` and ``yield from`` expressions are prohibited inside the implicitly nested scope."
 msgstr "برای جلوگیری از اخلال در عملکرد مورد انتظار خود عبارت تولیدگر، عبارت‌های ``yield`` و ``yield from`` در محدوده تودرتوی ضمنی ممنوع هستند."
 
-msgid "If a generator expression contains either :keyword:`!async for` clauses or :keyword:`await` expressions it is called an :dfn:`asynchronous generator expression`. An asynchronous generator expression returns a new asynchronous generator object, which is an asynchronous iterator (see :ref:`async-iterators`)."
+#, fuzzy
+#| msgid "If a generator expression contains either :keyword:`!async for` clauses or :keyword:`await` expressions it is called an :dfn:`asynchronous generator expression`. An asynchronous generator expression returns a new asynchronous generator object, which is an asynchronous iterator (see :ref:`async-iterators`)."
+msgid "If a generator expression contains either :keyword:`!async for` clauses or :keyword:`await` expressions it is called an :dfn:`asynchronous generator expression`. An asynchronous generator expression returns a new :term:`asynchronous generator iterator`, which is an :ref:`asynchronous iterator <async-iterators>`."
 msgstr "اگر یک عبارت تولیدگر شامل بندهای :keyword:`!async for` یا عبارات :keyword:`await` باشد، به آن :dfn:`عبارت تولیدگر ناهمگام (asynchronous generator expression)` گفته می‌شود. یک عبارت تولیدگر ناهمگام یک شیء تولیدگر ناهمگام جدید برمی‌گرداند که یک پیمایش‌گر ناهمگام است (به :ref:`async-iterators` مراجعه کنید)."
 
 msgid "The formal grammar for generator expressions is:"
@@ -1052,85 +1056,304 @@ msgstr "عبارات تولیدگر ناهمگام معرفی شدند."
 msgid "Prior to Python 3.7, asynchronous generator expressions could only appear in :keyword:`async def` coroutines.  Starting with 3.7, any function can use asynchronous generator expressions."
 msgstr "پیش از پایتون 3.7، عبارات تولیدگر ناهمگام فقط می‌توانستند در هم‌روال‌های :keyword:`async def` ظاهر شوند. از 3.7 به بعد، هر تابعی می‌تواند از عبارات تولیدگر ناهمگام استفاده کند."
 
-msgid "Yield expressions"
+#, fuzzy
+#| msgid "Yield expressions"
+msgid ":keyword:`!yield` expressions"
 msgstr "عبارت‌های yield"
 
-msgid "The yield expression is used when defining a :term:`generator` function or an :term:`asynchronous generator` function and thus can only be used in the body of a function definition.  Using a yield expression in a function's body causes that function to be a generator function, and using it in an :keyword:`async def` function's body causes that coroutine function to be an asynchronous generator function. For example::"
-msgstr "عبارت yield هنگام تعریف یک تابع :term:`تولیدگر <generator>` یا یک تابع :term:`تولیدگر ناهمگام <asynchronous generator>` استفاده می‌شود و بنابراین فقط می‌تواند در بدنه‌ی تعریف یک تابع استفاده شود. استفاده از عبارت yield در بدنه‌ی یک تابع، آن تابع را به یک تابع تولیدگر تبدیل می‌کند، و استفاده از آن در بدنه‌ی یک تابع :keyword:`async def`، آن تابع هم‌روال را به یک تابع تولیدگر ناهمگام تبدیل می‌کند. برای مثال::"
+msgid "The :keyword:`!yield` keyword introduces a :dfn:`yield expression`. :keyword:`!yield` expressions may only occur inside function definitions; see :ref:`yield-expression-placement` for details."
+msgstr ""
+
+msgid "A function that contains one or more yield expressions is a :term:`generator function`. At runtime, calling such a function does not run its code immediately, but instead returns a :term:`generator iterator` which controls execution of the underlying function."
+msgstr ""
+
+msgid "The :keyword:`!yield` keyword is usually followed by an :ref:`expression <expressions>`. At runtime, each time the generator iterator is asked to produce the next value, execution proceeds to the next :keyword:`!yield` keyword, its expression is evaluated, and the result is used as the iterator's next value."
+msgstr ""
 
 msgid ""
-"def gen():  # defines a generator function\n"
-"    yield 123\n"
+">>> def count_to_three():\n"
+"...     \"\"\"A generator that produces the numbers 0 to 3\"\"\"\n"
+"...     yield 0\n"
+"...     yield 1\n"
+"...     yield 2\n"
+"...     yield 1 + 2\n"
 "\n"
-"async def agen(): # defines an asynchronous generator function\n"
-"    yield 123"
+">>> for number in count_to_three():\n"
+"...     print(\"got:\", number)\n"
+"got: 0\n"
+"got: 1\n"
+"got: 2\n"
+"got: 3"
 msgstr ""
-"def gen():  # defines a generator function\n"
-"    yield 123\n"
-"\n"
-"async def agen(): # defines an asynchronous generator function\n"
-"    yield 123"
 
-msgid "Due to their side effects on the containing scope, ``yield`` expressions are not permitted as part of the implicitly defined scopes used to implement comprehensions and generator expressions."
-msgstr "به دلیل عوارض جانبی عبارات ``yield`` بر محدوده‌ی دربرگیرنده، این عبارات مجاز نیستند بخشی از محدوده‌هایی باشند که به‌طور ضمنی برای پیاده‌سازی درک‌ها و عبارات تولیدگر تعریف شده‌اند."
+msgid "See :ref:`generator-types` for details on runtime behavior and ways to control the execution of the underlying function."
+msgstr ""
 
-msgid "Yield expressions prohibited in the implicitly nested scopes used to implement comprehensions and generator expressions."
-msgstr "عبارات yield در محدوده‌های تودرتوی ضمنی که برای پیاده‌سازی درک‌ها و عبارات تولیدگر به کار می‌روند، ممنوع است."
+#, fuzzy
+#| msgid "The presence of a yield expression in a function or method defined using :keyword:`async def` further defines the function as an :term:`asynchronous generator` function."
+msgid "If the underlying function is defined using ``async def``, it becomes an :term:`asynchronous generator function` instead. For example::"
+msgstr "وجود عبارت yield در تابع یا متدی که با :keyword:`async def` تعریف شده است، آن تابع را به‌عنوان یک تابع :term:`تولیدگر ناهمگام <asynchronous generator>` نیز تعریف می‌کند."
 
-msgid "Generator functions are described below, while asynchronous generator functions are described separately in section :ref:`asynchronous-generator-functions`."
+msgid ""
+"async def agen():\n"
+"   \"\"\"An asynchronous generator that produces a single value\"\"\"\n"
+"   yield 123"
+msgstr ""
+
+#, fuzzy
+#| msgid "Generator functions are described below, while asynchronous generator functions are described separately in section :ref:`asynchronous-generator-functions`."
+msgid "Asynchronous generator functions are described separately :ref:`below <asynchronous-generator-functions>`."
 msgstr "توابع تولیدگر در ادامه توضیح داده شده‌اند، در حالی که توابع تولیدگر ناهمگام به‌طور جداگانه در بخش :ref:`asynchronous-generator-functions` توضیح داده شده‌اند."
 
-msgid "When a generator function is called, it returns an iterator known as a generator.  That generator then controls the execution of the generator function.  The execution starts when one of the generator's methods is called. At that time, the execution proceeds to the first yield expression, where it is suspended again, returning the value of :token:`~python-grammar:yield_list` to the generator's caller, or ``None`` if :token:`~python-grammar:yield_list` is omitted. By suspended, we mean that all local state is retained, including the current bindings of local variables, the instruction pointer, the internal evaluation stack, and the state of any exception handling. When the execution is resumed by calling one of the generator's methods, the function can proceed exactly as if the yield expression were just another external call.  The value of the yield expression after resuming depends on the method which resumed the execution.  If :meth:`~generator.__next__` is used (typically via either a :keyword:`for` or the :func:`next` builtin) then the result is :const:`None`.  Otherwise, if :meth:`~generator.send` is used, then the result will be the value passed in to that method."
-msgstr "هنگامی که یک تابع تولیدگر فراخوانی می‌شود، یک پیمایش‌گر برمی‌گرداند که به‌عنوان تولیدگر شناخته می‌شود. سپس آن تولیدگر اجرای تابع تولیدگر را کنترل می‌کند. اجرا زمانی آغاز می‌شود که یکی از متدهای تولیدگر فراخوانی شود. در آن هنگام، اجرا به نخستین عبارت yield می‌رسد، جایی که دوباره معلق می‌شود و مقدار :token:`~python-grammar:yield_list` را به فراخواننده‌ی تولیدگر برمی‌گرداند، یا اگر :token:`~python-grammar:yield_list` حذف شده باشد، ``None`` را برمی‌گرداند. منظور از معلق بودن این است که تمام وضعیت محلی حفظ می‌شود، از جمله انتساب‌های کنونی متغیرهای محلی، اشاره‌گر دستور، پشته‌ی ارزیابی داخلی، و وضعیت هرگونه مدیریت استثنا. هنگامی که اجرا با فراخوانی یکی از متدهای تولیدگر از سر گرفته می‌شود، تابع می‌تواند دقیقاً به‌گونه‌ای پیش برود که گویی عبارت yield تنها یک فراخوانی خارجی دیگر باشد. مقدار عبارت yield پس از آنکه اجرا از سر گرفته شد، به متدی بستگی دارد که اجرا را از سر گرفته است. اگر از :meth:`~generator.__next__` استفاده شود (معمولاً از طریق :keyword:`for` یا تابع توکار :func:`next`)، نتیجه :const:`None` است. در غیر این صورت، اگر از :meth:`~generator.send` استفاده شود، نتیجه مقداری خواهد بود که به آن متد ارسال شده است."
+msgid ":keyword:`yield` without a value"
+msgstr ""
 
-msgid "All of this makes generator functions quite similar to coroutines; they yield multiple times, they have more than one entry point and their execution can be suspended.  The only difference is that a generator function cannot control where the execution should continue after it yields; the control is always transferred to the generator's caller."
-msgstr "همه‌ی این موارد باعث می‌شود توابع تولیدگر بسیار شبیه به هم‌روال‌ها باشند؛ آن‌ها چندین بار yield می‌کنند، بیش از یک نقطه‌ی ورود دارند و اجرای آن‌ها می‌تواند معلق شود. تنها تفاوت این است که تابع تولیدگر نمی‌تواند کنترل کند که پس از yield، اجرا باید از کجا ادامه یابد؛ کنترل همیشه به فراخواننده‌ی تولیدگر منتقل می‌شود."
+msgid "If the expression after a :keyword:`yield` keyword is omitted, the generator iterator produces ``None``::"
+msgstr ""
 
-msgid "Yield expressions are allowed anywhere in a :keyword:`try` construct.  If the generator is not resumed before it is finalized (by reaching a zero reference count or by being garbage collected), the generator-iterator's :meth:`~generator.close` method will be called, allowing any pending :keyword:`finally` clauses to execute."
-msgstr "عبارت‌های yield در هر جای یک ساختار :keyword:`try` مجاز هستند. اگر تولیدگر پیش از نهایی شدن (با رسیدن تعداد ارجاع‌ها به صفر یا زباله‌روبی شدن) از سر گرفته نشود، متد :meth:`~generator.close` پیمایش‌گر تولیدگر فراخوانی می‌شود تا امکان اجرای هر بند :keyword:`finally` در انتظار فراهم شود."
+msgid ""
+">>> def generator():\n"
+"...     yield 123\n"
+"...     yield\n"
+"\n"
+">>> for value in generator():\n"
+"...     print(\"got:\", value)\n"
+"got: 123\n"
+"got: None"
+msgstr ""
 
-msgid "When ``yield from <expr>`` is used, the supplied expression must be an iterable. The values produced by iterating that iterable are passed directly to the caller of the current generator's methods. Any values passed in with :meth:`~generator.send` and any exceptions passed in with :meth:`~generator.throw` are passed to the underlying iterator if it has the appropriate methods.  If this is not the case, then :meth:`~generator.send` will raise :exc:`AttributeError` or :exc:`TypeError`, while :meth:`~generator.throw` will just raise the passed in exception immediately."
+msgid "Using :keyword:`!yield` as an expression"
+msgstr ""
+
+msgid "Usually, :keyword:`!yield` expressions are used alone on a line, as in the examples above. However, like other expressions, they can also be used in other contexts, such as assignments and as parts of more complex expressions."
+msgstr ""
+
+msgid "This feature was originally added in :pep:`342` as a way to implement coroutines. While it still works, :term:`coroutine functions <coroutine function>` (using :keyword:`async` and :keyword:`await`) offer a better way to do this."
+msgstr ""
+
+msgid "Like other expressions, :keyword:`!yield` expressions can be used in assignments::"
+msgstr ""
+
+msgid ""
+">>> def generator_function():\n"
+"...     value = yield 123\n"
+"...     print(\"value of yield is:\", value)"
+msgstr ""
+
+msgid "At runtime, when using the basic iteration protocol (:keyword:`for` or :func:`next`), the value of a :keyword:`!yield` expression is ``None``::"
+msgstr ""
+
+msgid ""
+">>> for value in generator_function():\n"
+"...     pass\n"
+"value of yield is: None"
+msgstr ""
+
+msgid "A different value can be given by using the generator iterator's :meth:`~generator.send` method instead of :keyword:`!for` or :func:`!next`::"
+msgstr ""
+
+msgid ""
+">>> generator_iterator = generator_function()\n"
+">>> next(generator_iterator)\n"
+"123\n"
+">>> # The generator is now suspended at the \"yield 123\" expression.\n"
+">>> # Provide a value for it:\n"
+">>> generator_iterator.send(\"different\")\n"
+"value of yield is: different\n"
+"\n"
+"Traceback (most recent call last):\n"
+"StopIteration"
+msgstr ""
+
+#, fuzzy
+#| msgid "A :dfn:`tuple display` is a series of expressions enclosed in parentheses. For example::"
+msgid "A :keyword:`!yield` expression can also appear as part of a larger expression. In this case, it must be enclosed in parentheses. For example::"
+msgstr "یک :dfn:`نمایش تاپل` (tuple display) دنباله‌ای از عبارت‌ها است که در داخل پرانتزها قرار دارد. برای نمونه::"
+
+msgid ""
+">>> def adding_generator():\n"
+"...    sum_of_yields = (yield \"first number\") + (yield \"second number\")\n"
+"...    print(\"The sum is:\", sum_of_yields)\n"
+"\n"
+">>> iterator = adding_generator()\n"
+">>> next(iterator)\n"
+"'first number'\n"
+">>> iterator.send(1)\n"
+"'second number'\n"
+">>> iterator.send(2)\n"
+"The sum is: 3\n"
+"\n"
+"Traceback (most recent call last):\n"
+"StopIteration"
+msgstr ""
+
+msgid "Parentheses around :keyword:`yield` expressions are also required in other contexts, such as :keyword:`if` statement conditions. They can be only omitted when the :keyword:`yield` expression is:"
+msgstr ""
+
+msgid "an :ref:`expression statement <exprstmts>`'s only expression,"
+msgstr ""
+
+#, fuzzy
+#| msgid "The parentheses may be omitted when the yield expression is the sole expression on the right hand side of an assignment statement."
+msgid "the only expression on the right-hand side of an :ref:`assignment statement <assignment>`, or"
+msgstr "هنگامی که عبارت yield تنها عبارت در سمت راست یک دستور انتساب باشد، می‌توان پرانتزها را حذف کرد."
+
+msgid "the replacement field expression of a :ref:`f-string <f-strings>`."
+msgstr ""
+
+#, fuzzy
+#| msgid "yield from expression"
+msgid ":keyword:`!yield from` expressions"
+msgstr "عبارت yield from"
+
+msgid "An expression of the form :samp:`yield from {subiterable}` is a :keyword:`!yield from` expression."
+msgstr ""
+
+msgid "Like a :keyword:`yield` expression, a :keyword:`!yield from` expression is only allowed in functions and turns the enclosing function into a generator. It must be parenthesized in some contexts; :ref:`the rules <yield-expression-parentheses>` for parentheses are the same as for :keyword:`!yield` expressions."
+msgstr ""
+
+msgid "At runtime, *subiterable* -- the expression after the :keyword:`!yield from` keywords -- must evaluate to an iterable."
+msgstr ""
+
+msgid "For simple iterables, :samp:`yield from {subiterable}` is essentially a shortened form of :samp:`for item in {subiterable}: yield item`. Values produced by *subiterable* are passed directly to the consumer of the current generator. For example::"
+msgstr ""
+
+msgid ""
+">>> hand_movements = ['put hands up', 'put hands down']\n"
+"\n"
+">>> def dance():\n"
+"...     yield from hand_movements\n"
+"...     yield 'turn around'\n"
+"...     yield from hand_movements\n"
+"\n"
+">>> for move in dance():\n"
+"...     print(move)\n"
+"put hands up\n"
+"put hands down\n"
+"turn around\n"
+"put hands up\n"
+"put hands down"
+msgstr ""
+
+#, fuzzy
+#| msgid "When ``yield from <expr>`` is used, the supplied expression must be an iterable. The values produced by iterating that iterable are passed directly to the caller of the current generator's methods. Any values passed in with :meth:`~generator.send` and any exceptions passed in with :meth:`~generator.throw` are passed to the underlying iterator if it has the appropriate methods.  If this is not the case, then :meth:`~generator.send` will raise :exc:`AttributeError` or :exc:`TypeError`, while :meth:`~generator.throw` will just raise the passed in exception immediately."
+msgid "However, unlike an ordinary loop, :keyword:`!yield from` delegates the entire generator protocol. Any values passed in with :meth:`~generator.send` and any exceptions passed in with :meth:`~generator.throw` and :func:`~generator.close` are passed to the subiterator if it has the appropriate methods. If this is not the case, then :meth:`~generator.send` will raise :exc:`AttributeError` or :exc:`TypeError`, while :meth:`~generator.throw` and :func:`~generator.close` will raise the passed in exception immediately."
 msgstr "هنگامی که از ``yield from <expr>`` استفاده می‌شود، عبارت ارائه‌شده باید پیمایش‌پذیر باشد. مقادیری که با پیمایش آن پیمایش‌پذیر تولید می‌شوند، مستقیماً به فراخواننده‌ی متدهای تولیدگر فعلی ارسال می‌شوند. هر مقداری که با :meth:`~generator.send` ارسال شود و هر استثنایی که با :meth:`~generator.throw` ارسال شود، در صورتی که پیمایش‌گر زیرین متدهای مناسب را داشته باشد، به آن ارسال می‌شود. در غیر این صورت، :meth:`~generator.send` استثناهای :exc:`AttributeError` یا :exc:`TypeError` را پرتاب می‌کند، در حالی که :meth:`~generator.throw` فقط استثنای ارسال‌شده را بلافاصله پرتاب می‌کند."
 
-msgid "When the underlying iterator is complete, the :attr:`~StopIteration.value` attribute of the raised :exc:`StopIteration` instance becomes the value of the yield expression. It can be either set explicitly when raising :exc:`StopIteration`, or automatically when the subiterator is a generator (by returning a value from the subgenerator)."
+#, fuzzy
+#| msgid "When the underlying iterator is complete, the :attr:`~StopIteration.value` attribute of the raised :exc:`StopIteration` instance becomes the value of the yield expression. It can be either set explicitly when raising :exc:`StopIteration`, or automatically when the subiterator is a generator (by returning a value from the subgenerator)."
+msgid "When a :keyword:`!yield from` expression's *subiterable* is complete, the :attr:`~StopIteration.value` attribute of the raised :exc:`StopIteration` instance becomes the value of the :keyword:`!yield from` expression. The value can be either set explicitly when raising :exc:`StopIteration`, or, when the subiterator is a generator, by returning a value from the subgenerator's underlying function:"
 msgstr "هنگامی که پیمایش‌گر زیربنایی به پایان می‌رسد، ویژگی :attr:`~StopIteration.value` از نمونه‌ی پرتاب‌شده‌ی :exc:`StopIteration` به مقدار عبارت yield تبدیل می‌شود. این ویژگی می‌تواند یا هنگام پرتاب :exc:`StopIteration` به‌صراحت تنظیم شود، یا وقتی زیرپیمایش‌گر یک تولیدگر باشد به‌طور خودکار (با برگرداندن یک مقدار از زیرتولیدگر) تنظیم شود."
+
+msgid ""
+">>> def subgen():\n"
+"...     yield 1\n"
+"...     yield 2\n"
+"...     return 3\n"
+"\n"
+">>> def maingen():\n"
+"...     result = yield from subgen()\n"
+"...     yield ('result:', result)\n"
+"\n"
+">>> list(maingen())\n"
+"[1, 2, ('result:', 3)]"
+msgstr ""
 
 msgid "Added ``yield from <expr>`` to delegate control flow to a subiterator."
 msgstr "``yield from <expr>`` افزوده شد تا جریان کنترل به یک زیرپیمایش‌گر (subiterator) واگذار شود."
 
-msgid "The parentheses may be omitted when the yield expression is the sole expression on the right hand side of an assignment statement."
-msgstr "هنگامی که عبارت yield تنها عبارت در سمت راست یک دستور انتساب باشد، می‌توان پرانتزها را حذف کرد."
-
-msgid ":pep:`255` - Simple Generators"
-msgstr ":pep:`255` - تولیدگرهای ساده"
-
-msgid "The proposal for adding generators and the :keyword:`yield` statement to Python."
-msgstr "پیشنهاد برای افزودن تولیدگرها و دستور :keyword:`yield` به پایتون."
-
-msgid ":pep:`342` - Coroutines via Enhanced Generators"
-msgstr ":pep:`342` - هم‌روال‌ها از طریق تولیدگرهای بهبودیافته"
-
-msgid "The proposal to enhance the API and syntax of generators, making them usable as simple coroutines."
-msgstr "پیشنهادی برای بهبود API و سینتکس تولیدگرها، تا بتوان از آن‌ها به‌عنوان هم‌روال‌های ساده استفاده کرد."
-
 msgid ":pep:`380` - Syntax for Delegating to a Subgenerator"
 msgstr ":pep:`380` - سینتکس واگذاری به یک زیرتولیدگر"
 
-msgid "The proposal to introduce the :token:`~python-grammar:yield_from` syntax, making delegation to subgenerators easy."
+#, fuzzy
+#| msgid "The proposal to introduce the :token:`~python-grammar:yield_from` syntax, making delegation to subgenerators easy."
+msgid "The proposal to introduce the :keyword:`!yield from` syntax, making delegation to subgenerators easy."
 msgstr "پیشنهاد برای معرفی سینتکس :token:`~python-grammar:yield_from`، که واگذاری به زیرتولیدگرها را آسان می‌کند."
 
-msgid ":pep:`525` - Asynchronous Generators"
-msgstr ":pep:`525` - تولیدگرهای ناهمگام"
+msgid "Where :keyword:`yield` expressions are allowed"
+msgstr ""
 
-msgid "The proposal that expanded on :pep:`492` by adding generator capabilities to coroutine functions."
-msgstr "پیشنهادی که :pep:`492` را با افزودن قابلیت‌های تولیدگر به توابع هم‌روال گسترش داد."
+msgid "A :keyword:`yield` expression can only be used in the body of a function definition. More precisely, it can only be used when the closest enclosing *block* is a function definition, not a module-level or class block. (See :ref:`prog_structure` for an explanation of blocks.) For example::"
+msgstr ""
 
-msgid "Examples"
-msgstr "مثال‌ها"
+msgid ""
+"class C:\n"
+"    # yield is not allowed here\n"
+"\n"
+"    def foo(self):\n"
+"        yield 1  # this makes `foo` a generator function\n"
+"\n"
+"        class NestedClass:\n"
+"            # yield is not allowed here\n"
+"            pass\n"
+"\n"
+"        def nested_function():\n"
+"            # this function is *not* a generator\n"
+"\n"
+"            def double_nested():\n"
+"                # this `yield` makes `double_nested` (but\n"
+"                # not `nested_function`) a generator function\n"
+"                yield 2"
+msgstr ""
+
+#, fuzzy
+#| msgid "Due to their side effects on the containing scope, ``yield`` expressions are not permitted as part of the implicitly defined scopes used to implement comprehensions and generator expressions."
+msgid "Due to their side effects on the containing scope, ``yield`` expressions are not permitted as part of the implicitly defined scopes used to implement :ref:`comprehensions <comprehensions>` and :ref:`generator expressions <genexpr>`."
+msgstr "به دلیل عوارض جانبی عبارات ``yield`` بر محدوده‌ی دربرگیرنده، این عبارات مجاز نیستند بخشی از محدوده‌هایی باشند که به‌طور ضمنی برای پیاده‌سازی درک‌ها و عبارات تولیدگر تعریف شده‌اند."
+
+msgid ":keyword:`!yield` expressions are also not permitted in :ref:`annotation scopes <annotation-scopes>`."
+msgstr ""
+
+msgid "For :keyword:`!yield from` expressions, the same restrictions apply."
+msgstr ""
+
+msgid "Yield expressions prohibited in the implicitly nested scopes used to implement comprehensions and generator expressions."
+msgstr "عبارات yield در محدوده‌های تودرتوی ضمنی که برای پیاده‌سازی درک‌ها و عبارات تولیدگر به کار می‌روند، ممنوع است."
+
+#, fuzzy
+#| msgid "Formal grammar for comprehensions"
+msgid "Formal grammar of :keyword:`!yield` expressions"
+msgstr "گرامر رسمی برای درک‌ها"
+
+#, fuzzy
+#| msgid "The formal grammar for generator expressions is:"
+msgid "The formal grammar of :keyword:`!yield` and :keyword:`!yield from` expressions is:"
+msgstr "دستور زبان صوری عبارت‌های تولیدگر:"
+
+msgid "Note that ``yield_expression``, the unparenthesized rule, also appears in :token:`~python-grammar:expression_stmt`, :token:`~python-grammar:assignment_stmt`, :token:`~python-grammar:augmented_assignment_stmt`, :token:`~python-grammar:annotated_assignment_stmt`, and :token:`~python-grammar:f_expression`."
+msgstr ""
+
+msgid "Examples of :keyword:`!yield` expressions"
+msgstr ""
 
 msgid "Here is a simple example that demonstrates the behavior of generators and generator functions::"
 msgstr "در اینجا یک مثال ساده آمده است که رفتار تولیدگرها و توابع تولیدگر را نشان می‌دهد::"
 
+#, fuzzy
+#| msgid ""
+#| ">>> def echo(value=None):\n"
+#| "...     print(\"Execution starts when 'next()' is called for the first time.\")\n"
+#| "...     try:\n"
+#| "...         while True:\n"
+#| "...             try:\n"
+#| "...                 value = (yield value)\n"
+#| "...             except Exception as e:\n"
+#| "...                 value = e\n"
+#| "...     finally:\n"
+#| "...         print(\"Don't forget to clean up when 'close()' is called.\")\n"
+#| "...\n"
+#| ">>> generator = echo(1)\n"
+#| ">>> print(next(generator))\n"
+#| "Execution starts when 'next()' is called for the first time.\n"
+#| "1\n"
+#| ">>> print(next(generator))\n"
+#| "None\n"
+#| ">>> print(generator.send(2))\n"
+#| "2\n"
+#| ">>> generator.throw(TypeError, \"spam\")\n"
+#| "TypeError('spam',)\n"
+#| ">>> generator.close()\n"
+#| "Don't forget to clean up when 'close()' is called."
 msgid ""
 ">>> def echo(value=None):\n"
 "...     print(\"Execution starts when 'next()' is called for the first time.\")\n"
@@ -1151,8 +1374,8 @@ msgid ""
 "None\n"
 ">>> print(generator.send(2))\n"
 "2\n"
-">>> generator.throw(TypeError, \"spam\")\n"
-"TypeError('spam',)\n"
+">>> generator.throw(TypeError(\"spam\"))\n"
+"TypeError('spam')\n"
 ">>> generator.close()\n"
 "Don't forget to clean up when 'close()' is called."
 msgstr ""
@@ -1180,8 +1403,39 @@ msgstr ""
 ">>> generator.close()\n"
 "Don't forget to clean up when 'close()' is called."
 
-msgid "For examples using ``yield from``, see :ref:`pep-380` in \"What's New in Python.\""
-msgstr "برای مثال‌هایی که از ``yield from`` استفاده می‌کنند، به :ref:`pep-380` در «تازه‌های پایتون» مراجعه کنید."
+#, fuzzy
+#| msgid "Here is a simple example that demonstrates the behavior of generators and generator functions::"
+msgid "Here is a more complex example that demonstrates ``yield from``, including delegation of sent values and receiving the value returned by a subgenerator function::"
+msgstr "در اینجا یک مثال ساده آمده است که رفتار تولیدگرها و توابع تولیدگر را نشان می‌دهد::"
+
+msgid ""
+">>> def accumulate():\n"
+"...     tally = 0\n"
+"...     while True:\n"
+"...         next = yield\n"
+"...         if next is None:\n"
+"...             return tally\n"
+"...         tally += next\n"
+"...\n"
+">>> def gather_tallies(tallies):\n"
+"...     while True:\n"
+"...         tally = yield from accumulate()\n"
+"...         tallies.append(tally)\n"
+"...\n"
+">>> tallies = []\n"
+">>> acc = gather_tallies(tallies)\n"
+">>> next(acc)  # Ensure the accumulator is ready to accept values\n"
+">>> for i in range(4):\n"
+"...     acc.send(i)\n"
+"...\n"
+">>> acc.send(None)  # Finish the first tally\n"
+">>> for i in range(5):\n"
+"...     acc.send(i)\n"
+"...\n"
+">>> acc.send(None)  # Finish the second tally\n"
+">>> tallies\n"
+"[6, 10]"
+msgstr ""
 
 msgid "Asynchronous generator functions"
 msgstr "توابع تولیدگر ناهمگام"
@@ -1192,7 +1446,9 @@ msgstr "وجود عبارت yield در تابع یا متدی که با :keyword
 msgid "When an asynchronous generator function is called, it returns an asynchronous iterator known as an asynchronous generator object. That object then controls the execution of the generator function. An asynchronous generator object is typically used in an :keyword:`async for` statement in a coroutine function analogously to how a generator object would be used in a :keyword:`for` statement."
 msgstr "هنگامی که یک تابع تولیدگر ناهمگام فراخوانی می‌شود، یک پیمایش‌گر ناهمگام را بازمی‌گرداند که به‌عنوان یک شیء تولیدگر ناهمگام شناخته می‌شود. سپس آن شیء اجرای تابع تولیدگر را کنترل می‌کند. یک شیء تولیدگر ناهمگام به‌طور معمول در یک دستور :keyword:`async for` در یک تابع هم‌روال استفاده می‌شود، همان‌گونه که یک شیء تولیدگر در یک دستور :keyword:`for` استفاده می‌شود."
 
-msgid "Calling one of the asynchronous generator's methods returns an :term:`awaitable` object, and the execution starts when this object is awaited on. At that time, the execution proceeds to the first yield expression, where it is suspended again, returning the value of :token:`~python-grammar:yield_list` to the awaiting coroutine. As with a generator, suspension means that all local state is retained, including the current bindings of local variables, the instruction pointer, the internal evaluation stack, and the state of any exception handling. When the execution is resumed by awaiting on the next object returned by the asynchronous generator's methods, the function can proceed exactly as if the yield expression were just another external call. The value of the yield expression after resuming depends on the method which resumed the execution.  If :meth:`~agen.__anext__` is used then the result is :const:`None`. Otherwise, if :meth:`~agen.asend` is used, then the result will be the value passed in to that method."
+#, fuzzy
+#| msgid "Calling one of the asynchronous generator's methods returns an :term:`awaitable` object, and the execution starts when this object is awaited on. At that time, the execution proceeds to the first yield expression, where it is suspended again, returning the value of :token:`~python-grammar:yield_list` to the awaiting coroutine. As with a generator, suspension means that all local state is retained, including the current bindings of local variables, the instruction pointer, the internal evaluation stack, and the state of any exception handling. When the execution is resumed by awaiting on the next object returned by the asynchronous generator's methods, the function can proceed exactly as if the yield expression were just another external call. The value of the yield expression after resuming depends on the method which resumed the execution.  If :meth:`~agen.__anext__` is used then the result is :const:`None`. Otherwise, if :meth:`~agen.asend` is used, then the result will be the value passed in to that method."
+msgid "Calling one of the asynchronous generator's methods returns an :term:`awaitable` object, and the execution starts when this object is awaited on. At that time, the execution proceeds to the first yield expression, where it is suspended again, returning the value of the expression after :keyword:`!yield` to the awaiting coroutine. As with a generator, suspension means that all local state is retained, including the current bindings of local variables, the instruction pointer, the internal evaluation stack, and the state of any exception handling. When the execution is resumed by awaiting on the next object returned by the asynchronous generator's methods, the function can proceed exactly as if the yield expression were just another external call. The value of the yield expression after resuming depends on the method which resumed the execution.  If :meth:`~agen.__anext__` is used then the result is :const:`None`. Otherwise, if :meth:`~agen.asend` is used, then the result will be the value passed in to that method."
 msgstr "فراخوانی یکی از متدهای تولیدگر ناهمگام یک شیء :term:`awaitable` بازمی‌گرداند و اجرا هنگامی آغاز می‌شود که این شیء await شود. در آن هنگام، اجرا به نخستین عبارت yield می‌رسد، جایی که دوباره معلق می‌شود و مقدار :token:`~python-grammar:yield_list` را به هم‌روال در انتظار بازمی‌گرداند. مانند یک تولیدگر، تعلیق به این معناست که تمام وضعیت محلی حفظ می‌شود، از جمله پیوندهای فعلی متغیرهای محلی، اشاره‌گر دستور، پشته ارزیابی داخلی و وضعیت هرگونه مدیریت استثنا. هنگامی که اجرا با await کردن شیء بعدی که توسط متدهای تولیدگر ناهمگام بازمی‌گردد، از سر گرفته شود، تابع می‌تواند دقیقاً همان‌طور پیش برود که گویی عبارت yield صرفاً یک فراخوانی خارجی دیگر باشد. مقدار عبارت yield پس از ازسرگیری، به متدی بستگی دارد که اجرا را از سر گرفته است. اگر از :meth:`~agen.__anext__` استفاده شود، نتیجه :const:`None` است. در غیر این صورت، اگر از :meth:`~agen.asend` استفاده شود، نتیجه مقداری خواهد بود که به آن متد ارسال شده است."
 
 #, fuzzy
@@ -1212,6 +1468,12 @@ msgstr "برای رسیدگی به نهایی‌سازی هنگام پایان �
 
 msgid "The expression ``yield from <expr>`` is a syntax error when used in an asynchronous generator function."
 msgstr "عبارت ``yield from <expr>`` هنگام استفاده در یک تابع تولیدگر ناهمگام، خطای نحوی است."
+
+msgid ":pep:`525` - Asynchronous Generators"
+msgstr ":pep:`525` - تولیدگرهای ناهمگام"
+
+msgid "The proposal that expanded on :pep:`492` by adding generator capabilities to coroutine functions."
+msgstr "پیشنهادی که :pep:`492` را با افزودن قابلیت‌های تولیدگر به توابع هم‌روال گسترش داد."
 
 msgid "Primaries"
 msgstr "اولیه‌ها"
@@ -2318,8 +2580,13 @@ msgstr "from"
 msgid "function"
 msgstr "تابع"
 
-msgid "coroutine"
-msgstr "هم‌روال"
+#, fuzzy
+#| msgid "Operator"
+msgid "iterator"
+msgstr "عملگر"
+
+msgid "StopIteration"
+msgstr "StopIteration"
 
 msgid "yield from expression"
 msgstr "عبارت yield from"
@@ -2651,6 +2918,52 @@ msgstr "ترتیب"
 msgid "precedence"
 msgstr "اولویت"
 
+#~ msgid "The yield expression is used when defining a :term:`generator` function or an :term:`asynchronous generator` function and thus can only be used in the body of a function definition.  Using a yield expression in a function's body causes that function to be a generator function, and using it in an :keyword:`async def` function's body causes that coroutine function to be an asynchronous generator function. For example::"
+#~ msgstr "عبارت yield هنگام تعریف یک تابع :term:`تولیدگر <generator>` یا یک تابع :term:`تولیدگر ناهمگام <asynchronous generator>` استفاده می‌شود و بنابراین فقط می‌تواند در بدنه‌ی تعریف یک تابع استفاده شود. استفاده از عبارت yield در بدنه‌ی یک تابع، آن تابع را به یک تابع تولیدگر تبدیل می‌کند، و استفاده از آن در بدنه‌ی یک تابع :keyword:`async def`، آن تابع هم‌روال را به یک تابع تولیدگر ناهمگام تبدیل می‌کند. برای مثال::"
+
+#~ msgid ""
+#~ "def gen():  # defines a generator function\n"
+#~ "    yield 123\n"
+#~ "\n"
+#~ "async def agen(): # defines an asynchronous generator function\n"
+#~ "    yield 123"
+#~ msgstr ""
+#~ "def gen():  # defines a generator function\n"
+#~ "    yield 123\n"
+#~ "\n"
+#~ "async def agen(): # defines an asynchronous generator function\n"
+#~ "    yield 123"
+
+#~ msgid "When a generator function is called, it returns an iterator known as a generator.  That generator then controls the execution of the generator function.  The execution starts when one of the generator's methods is called. At that time, the execution proceeds to the first yield expression, where it is suspended again, returning the value of :token:`~python-grammar:yield_list` to the generator's caller, or ``None`` if :token:`~python-grammar:yield_list` is omitted. By suspended, we mean that all local state is retained, including the current bindings of local variables, the instruction pointer, the internal evaluation stack, and the state of any exception handling. When the execution is resumed by calling one of the generator's methods, the function can proceed exactly as if the yield expression were just another external call.  The value of the yield expression after resuming depends on the method which resumed the execution.  If :meth:`~generator.__next__` is used (typically via either a :keyword:`for` or the :func:`next` builtin) then the result is :const:`None`.  Otherwise, if :meth:`~generator.send` is used, then the result will be the value passed in to that method."
+#~ msgstr "هنگامی که یک تابع تولیدگر فراخوانی می‌شود، یک پیمایش‌گر برمی‌گرداند که به‌عنوان تولیدگر شناخته می‌شود. سپس آن تولیدگر اجرای تابع تولیدگر را کنترل می‌کند. اجرا زمانی آغاز می‌شود که یکی از متدهای تولیدگر فراخوانی شود. در آن هنگام، اجرا به نخستین عبارت yield می‌رسد، جایی که دوباره معلق می‌شود و مقدار :token:`~python-grammar:yield_list` را به فراخواننده‌ی تولیدگر برمی‌گرداند، یا اگر :token:`~python-grammar:yield_list` حذف شده باشد، ``None`` را برمی‌گرداند. منظور از معلق بودن این است که تمام وضعیت محلی حفظ می‌شود، از جمله انتساب‌های کنونی متغیرهای محلی، اشاره‌گر دستور، پشته‌ی ارزیابی داخلی، و وضعیت هرگونه مدیریت استثنا. هنگامی که اجرا با فراخوانی یکی از متدهای تولیدگر از سر گرفته می‌شود، تابع می‌تواند دقیقاً به‌گونه‌ای پیش برود که گویی عبارت yield تنها یک فراخوانی خارجی دیگر باشد. مقدار عبارت yield پس از آنکه اجرا از سر گرفته شد، به متدی بستگی دارد که اجرا را از سر گرفته است. اگر از :meth:`~generator.__next__` استفاده شود (معمولاً از طریق :keyword:`for` یا تابع توکار :func:`next`)، نتیجه :const:`None` است. در غیر این صورت، اگر از :meth:`~generator.send` استفاده شود، نتیجه مقداری خواهد بود که به آن متد ارسال شده است."
+
+#~ msgid "All of this makes generator functions quite similar to coroutines; they yield multiple times, they have more than one entry point and their execution can be suspended.  The only difference is that a generator function cannot control where the execution should continue after it yields; the control is always transferred to the generator's caller."
+#~ msgstr "همه‌ی این موارد باعث می‌شود توابع تولیدگر بسیار شبیه به هم‌روال‌ها باشند؛ آن‌ها چندین بار yield می‌کنند، بیش از یک نقطه‌ی ورود دارند و اجرای آن‌ها می‌تواند معلق شود. تنها تفاوت این است که تابع تولیدگر نمی‌تواند کنترل کند که پس از yield، اجرا باید از کجا ادامه یابد؛ کنترل همیشه به فراخواننده‌ی تولیدگر منتقل می‌شود."
+
+#~ msgid "Yield expressions are allowed anywhere in a :keyword:`try` construct.  If the generator is not resumed before it is finalized (by reaching a zero reference count or by being garbage collected), the generator-iterator's :meth:`~generator.close` method will be called, allowing any pending :keyword:`finally` clauses to execute."
+#~ msgstr "عبارت‌های yield در هر جای یک ساختار :keyword:`try` مجاز هستند. اگر تولیدگر پیش از نهایی شدن (با رسیدن تعداد ارجاع‌ها به صفر یا زباله‌روبی شدن) از سر گرفته نشود، متد :meth:`~generator.close` پیمایش‌گر تولیدگر فراخوانی می‌شود تا امکان اجرای هر بند :keyword:`finally` در انتظار فراهم شود."
+
+#~ msgid ":pep:`255` - Simple Generators"
+#~ msgstr ":pep:`255` - تولیدگرهای ساده"
+
+#~ msgid "The proposal for adding generators and the :keyword:`yield` statement to Python."
+#~ msgstr "پیشنهاد برای افزودن تولیدگرها و دستور :keyword:`yield` به پایتون."
+
+#~ msgid ":pep:`342` - Coroutines via Enhanced Generators"
+#~ msgstr ":pep:`342` - هم‌روال‌ها از طریق تولیدگرهای بهبودیافته"
+
+#~ msgid "The proposal to enhance the API and syntax of generators, making them usable as simple coroutines."
+#~ msgstr "پیشنهادی برای بهبود API و سینتکس تولیدگرها، تا بتوان از آن‌ها به‌عنوان هم‌روال‌های ساده استفاده کرد."
+
+#~ msgid "Examples"
+#~ msgstr "مثال‌ها"
+
+#~ msgid "For examples using ``yield from``, see :ref:`pep-380` in \"What's New in Python.\""
+#~ msgstr "برای مثال‌هایی که از ``yield from`` استفاده می‌کنند، به :ref:`pep-380` در «تازه‌های پایتون» مراجعه کنید."
+
+#~ msgid "coroutine"
+#~ msgstr "هم‌روال"
+
 #~ msgid "Generator-iterator methods"
 #~ msgstr "متدهای تولیدگر-پیمایش‌گر"
 
@@ -2707,9 +3020,6 @@ msgstr "اولویت"
 
 #~ msgid "Returns an awaitable that when run will throw a :exc:`GeneratorExit` into the asynchronous generator function at the point where it was paused. If the asynchronous generator function then exits gracefully, is already closed, or raises :exc:`GeneratorExit` (by not catching the exception), then the returned awaitable will raise a :exc:`StopIteration` exception. Any further awaitables returned by subsequent calls to the asynchronous generator will raise a :exc:`StopAsyncIteration` exception.  If the asynchronous generator yields a value, a :exc:`RuntimeError` is raised by the awaitable.  If the asynchronous generator raises any other exception, it is propagated to the caller of the awaitable.  If the asynchronous generator has already exited due to an exception or normal exit, then further calls to :meth:`aclose` will return an awaitable that does nothing."
 #~ msgstr "یک شیء awaitable بازمی‌گرداند که هنگام اجرا، یک استثنای :exc:`GeneratorExit` را به درون تابع تولیدگر ناهمگام در نقطه‌ای که متوقف شده بود پرتاب می‌کند. اگر تابع تولیدگر ناهمگام سپس به‌صورت مناسب خارج شود، از قبل بسته شده باشد، یا استثنای :exc:`GeneratorExit` را پرتاب کند (با نگرفتن استثنا)، آنگاه شیء awaitable بازگشت‌داده‌شده یک استثنای :exc:`StopIteration` پرتاب خواهد کرد. هر شیء awaitable بعدی که توسط فراخوانی‌های بعدی تولیدگر ناهمگام بازگشت داده شود، یک استثنای :exc:`StopAsyncIteration` پرتاب خواهد کرد. اگر تولیدگر ناهمگام مقداری را yield کند، شیء awaitable یک استثنای :exc:`RuntimeError` پرتاب می‌کند. اگر تولیدگر ناهمگام استثنای دیگری پرتاب کند، آن استثنا به فراخواننده‌ی شیء awaitable منتقل می‌شود. اگر تولیدگر ناهمگام از قبل به دلیل یک استثنا یا خروج عادی خارج شده باشد، آنگاه فراخوانی‌های بعدی :meth:`aclose` یک شیء awaitable بازمی‌گردانند که هیچ کاری انجام نمی‌دهد."
-
-#~ msgid "StopIteration"
-#~ msgstr "StopIteration"
 
 #~ msgid "GeneratorExit"
 #~ msgstr "GeneratorExit"
