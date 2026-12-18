@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-17)
+(به‌روزرسانی: 2026-12-18)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -132,6 +132,7 @@
 | library/compileall.po | 100.0% | 0.0% | 63 | 0 | 0 |
 | library/compression.po | 100.0% | 0.0% | 7 | 0 | 0 |
 | library/compression.zstd.po | 100.0% | 0.0% | 175 | 0 | 0 |
+| library/concurrency.po | 100.0% | 0.0% | 16 | 0 | 0 |
 | library/concurrent.interpreters.po | 100.0% | 0.0% | 97 | 0 | 0 |
 | library/concurrent.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/contextlib.po | 100.0% | 0.0% | 181 | 0 | 0 |
@@ -147,6 +148,7 @@
 | library/custominterp.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/dataclasses.po | 100.0% | 0.0% | 165 | 0 | 0 |
 | library/datatypes.po | 100.0% | 0.0% | 4 | 0 | 0 |
+| library/dbm.po | 100.0% | 0.0% | 132 | 0 | 0 |
 | library/debug.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/development.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/devmode.po | 100.0% | 0.0% | 58 | 0 | 0 |
@@ -193,7 +195,6 @@
 | library/importlib.resources.abc.po | 100.0% | 0.0% | 37 | 0 | 0 |
 | library/importlib.resources.po | 100.0% | 0.0% | 54 | 0 | 0 |
 | library/index.po | 100.0% | 0.0% | 6 | 0 | 0 |
-| library/inspect.po | 100.0% | 0.0% | 436 | 0 | 0 |
 | library/internet.po | 100.0% | 0.0% | 7 | 0 | 0 |
 | library/intro.po | 100.0% | 0.0% | 28 | 0 | 0 |
 | library/ipaddress.po | 100.0% | 0.0% | 168 | 0 | 0 |
@@ -332,10 +333,10 @@
 | library/codecs.po | 99.8% | 0.2% | 568 | 1 | 0 |
 | whatsnew/3.6.po | 99.8% | 0.2% | 543 | 1 | 0 |
 | reference/datamodel.po | 99.8% | 0.1% | 914 | 1 | 1 |
+| library/inspect.po | 99.8% | 0.0% | 436 | 0 | 1 |
 | library/socket.po | 99.7% | 0.0% | 391 | 0 | 1 |
 | library/doctest.po | 99.7% | 0.3% | 380 | 1 | 0 |
 | whatsnew/3.9.po | 99.7% | 0.3% | 379 | 1 | 0 |
-| library/xml.dom.po | 99.7% | 0.3% | 301 | 1 | 0 |
 | library/io.po | 99.7% | 0.3% | 286 | 1 | 0 |
 | library/logging.handlers.po | 99.6% | 0.0% | 276 | 0 | 1 |
 | library/enum.po | 99.6% | 0.0% | 257 | 0 | 1 |
@@ -377,6 +378,7 @@
 | library/mailbox.po | 99.4% | 0.6% | 308 | 2 | 0 |
 | howto/enum.po | 99.4% | 0.3% | 307 | 1 | 1 |
 | howto/remote_debugging.po | 99.4% | 0.6% | 153 | 1 | 0 |
+| library/xml.dom.po | 99.3% | 0.7% | 300 | 2 | 0 |
 | whatsnew/3.2.po | 99.3% | 0.7% | 572 | 4 | 0 |
 | library/importlib.po | 99.3% | 0.0% | 282 | 0 | 2 |
 | whatsnew/3.13.po | 99.3% | 0.7% | 984 | 7 | 0 |
@@ -403,7 +405,6 @@
 | library/email.policy.po | 99.1% | 0.9% | 109 | 1 | 0 |
 | whatsnew/2.2.po | 99.1% | 0.9% | 213 | 2 | 0 |
 | library/asyncio-stream.po | 99.1% | 0.0% | 106 | 0 | 1 |
-| library/subprocess.po | 99.1% | 0.9% | 317 | 3 | 0 |
 | whatsnew/2.4.po | 99.1% | 0.9% | 315 | 3 | 0 |
 | builtins/exceptions.po | 99.0% | 1.0% | 204 | 2 | 0 |
 | library/zlib.po | 99.0% | 1.0% | 102 | 1 | 0 |
@@ -423,11 +424,11 @@
 | library/asyncio-dev.po | 98.8% | 1.2% | 83 | 1 | 0 |
 | faq/programming.po | 98.8% | 0.8% | 497 | 4 | 2 |
 | howto/functional.po | 98.8% | 1.2% | 244 | 3 | 0 |
-| reference/expressions.po | 98.8% | 0.9% | 645 | 6 | 2 |
 | c-api/extension-modules.po | 98.8% | 1.2% | 79 | 1 | 0 |
 | library/shlex.po | 98.7% | 1.3% | 76 | 1 | 0 |
 | library/threading.po | 98.7% | 1.3% | 304 | 4 | 0 |
 | library/zipapp.po | 98.7% | 1.3% | 76 | 1 | 0 |
+| whatsnew/3.15.po | 98.7% | 1.1% | 824 | 9 | 2 |
 | howto/descriptor.po | 98.7% | 1.3% | 223 | 3 | 0 |
 | library/bz2.po | 98.7% | 1.3% | 74 | 1 | 0 |
 | library/signal.po | 98.6% | 1.4% | 143 | 2 | 0 |
@@ -442,6 +443,7 @@
 | tutorial/stdlib2.po | 98.5% | 1.5% | 64 | 1 | 0 |
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
+| library/subprocess.po | 98.4% | 1.2% | 316 | 4 | 1 |
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
 | howto/logging.po | 98.4% | 1.6% | 243 | 4 | 0 |
 | library/tarfile.po | 98.4% | 1.1% | 364 | 4 | 2 |
@@ -449,7 +451,6 @@
 | howto/mro.po | 98.3% | 1.7% | 118 | 2 | 0 |
 | library/marshal.po | 98.3% | 1.7% | 59 | 1 | 0 |
 | tutorial/introduction.po | 98.3% | 1.7% | 118 | 2 | 0 |
-| builtins/stdtypes.po | 98.3% | 1.3% | 1643 | 22 | 6 |
 | library/textwrap.po | 98.3% | 1.7% | 57 | 1 | 0 |
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
 | builtins/functions.po | 98.1% | 1.3% | 530 | 7 | 3 |
@@ -457,7 +458,7 @@
 | library/tracemalloc.po | 98.1% | 1.9% | 153 | 3 | 0 |
 | sphinx.po | 98.1% | 1.1% | 962 | 11 | 8 |
 | library/array.po | 98.0% | 2.0% | 100 | 2 | 0 |
-| whatsnew/changelog.po | 98.0% | 0.5% | 15726 | 75 | 243 |
+| whatsnew/changelog.po | 98.0% | 0.5% | 15732 | 78 | 247 |
 | library/ftplib.po | 98.0% | 2.0% | 96 | 2 | 0 |
 | extending/first-extension-module.po | 97.9% | 2.1% | 143 | 3 | 0 |
 | faq/general.po | 97.9% | 2.1% | 95 | 2 | 0 |
@@ -470,7 +471,6 @@
 | library/collections.abc.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | howto/a-conceptual-overview-of-asyncio.po | 97.9% | 2.1% | 93 | 2 | 0 |
 | using/cmdline.po | 97.9% | 2.1% | 276 | 6 | 0 |
-| whatsnew/3.15.po | 97.8% | 1.1% | 817 | 9 | 9 |
 | c-api/slots.po | 97.8% | 2.2% | 44 | 1 | 0 |
 | howto/isolating-extensions.po | 97.8% | 2.2% | 131 | 3 | 0 |
 | c-api/init_config.po | 97.8% | 1.5% | 654 | 10 | 5 |
@@ -486,19 +486,20 @@
 | library/fnmatch.po | 97.4% | 2.6% | 37 | 1 | 0 |
 | c-api/exceptions.po | 97.4% | 0.0% | 294 | 0 | 8 |
 | library/getopt.po | 97.3% | 2.7% | 36 | 1 | 0 |
-| glossary.po | 97.2% | 1.4% | 495 | 7 | 7 |
 | c-api/bytes.po | 97.0% | 3.0% | 131 | 4 | 0 |
 | howto/urllib2.po | 97.0% | 2.0% | 96 | 2 | 1 |
 | c-api/call.po | 96.9% | 3.1% | 93 | 3 | 0 |
 | howto/instrumentation.po | 96.9% | 3.1% | 93 | 3 | 0 |
-| library/ssl.po | 96.9% | 1.9% | 558 | 11 | 7 |
 | reference/lexical_analysis.po | 96.9% | 2.9% | 463 | 14 | 1 |
+| glossary.po | 96.9% | 1.8% | 493 | 9 | 7 |
 | tutorial/classes.po | 96.8% | 3.2% | 149 | 5 | 0 |
 | howto/sockets.po | 96.7% | 3.3% | 59 | 2 | 0 |
 | c-api/codec.po | 96.7% | 3.3% | 29 | 1 | 0 |
 | library/traceback.po | 96.6% | 3.4% | 113 | 4 | 0 |
 | tutorial/modules.po | 96.6% | 0.9% | 113 | 1 | 3 |
+| library/ssl.po | 96.5% | 2.1% | 557 | 12 | 8 |
 | library/mmap.po | 96.4% | 3.6% | 81 | 3 | 0 |
+| builtins/stdtypes.po | 96.4% | 1.9% | 1632 | 33 | 28 |
 | c-api/code.po | 96.4% | 3.6% | 80 | 3 | 0 |
 | c-api/slice.po | 96.2% | 3.8% | 25 | 1 | 0 |
 | library/cmd.po | 96.1% | 2.0% | 49 | 1 | 1 |
@@ -509,7 +510,6 @@
 | library/urllib.request.po | 95.4% | 2.6% | 289 | 8 | 6 |
 | c-api/gcsupport.po | 95.4% | 3.7% | 103 | 4 | 1 |
 | c-api/import.po | 95.3% | 2.3% | 82 | 2 | 2 |
-| reference/simple_stmts.po | 95.3% | 0.6% | 307 | 2 | 13 |
 | library/dis.po | 95.3% | 1.4% | 405 | 6 | 14 |
 | using/ios.po | 95.3% | 2.4% | 81 | 2 | 2 |
 | library/asyncio-threading.po | 95.2% | 4.8% | 20 | 1 | 0 |
@@ -519,6 +519,7 @@
 | using/configure.po | 94.5% | 4.9% | 464 | 24 | 3 |
 | c-api/gen.po | 94.4% | 5.6% | 17 | 1 | 0 |
 | c-api/reflection.po | 94.4% | 0.0% | 17 | 0 | 1 |
+| reference/simple_stmts.po | 94.2% | 1.0% | 295 | 3 | 15 |
 | library/struct.po | 94.2% | 5.3% | 194 | 11 | 1 |
 | library/linecache.po | 94.1% | 5.9% | 16 | 1 | 0 |
 | library/sys.po | 94.0% | 4.2% | 490 | 22 | 9 |
@@ -535,6 +536,7 @@
 | library/getpass.po | 92.0% | 8.0% | 23 | 2 | 0 |
 | library/asyncio.po | 91.7% | 2.8% | 33 | 1 | 2 |
 | library/tkinter.font.po | 91.4% | 8.6% | 32 | 3 | 0 |
+| reference/expressions.po | 90.9% | 3.5% | 623 | 24 | 38 |
 | deprecations/c-api-pending-removal-in-3.18.po | 90.9% | 9.1% | 20 | 2 | 0 |
 | howto/pyporting.po | 90.9% | 9.1% | 10 | 1 | 0 |
 | library/argparse.po | 90.7% | 8.1% | 392 | 35 | 5 |
@@ -543,7 +545,6 @@
 | using/windows.po | 87.8% | 6.4% | 545 | 40 | 36 |
 | library/numbers.po | 85.7% | 11.4% | 30 | 4 | 1 |
 | reference/grammar.po | 85.7% | 0.0% | 6 | 0 | 1 |
-| library/dbm.po | 85.6% | 1.5% | 113 | 2 | 17 |
 | library/test.po | 84.9% | 4.9% | 327 | 19 | 39 |
 | library/turtle.po | 83.6% | 13.2% | 469 | 74 | 18 |
 | library/termios.po | 83.3% | 0.0% | 25 | 0 | 5 |
@@ -557,7 +558,6 @@
 | howto/argparse.po | 72.2% | 27.1% | 104 | 39 | 1 |
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 58.3% | 41.7% | 21 | 15 | 0 |
-| library/concurrency.po | 12.5% | 6.2% | 2 | 1 | 13 |
 | howto/asyncio.po | 0.0% | 0.0% | 0 | 0 | 105 |
-| **مجموع** | **98.2%** | **1.0%** | **89921** | **899** | **712** |
+| **مجموع** | **98.2%** | **1.0%** | **89917** | **934** | **742** |
 <!-- TRANSLATION_STATUS_END -->
