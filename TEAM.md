@@ -19,3 +19,4 @@
 | arman mohebali | translator | 14945 |
 | mahdyaralipor | translator | 21 |
 | Farid Farahani | translator | 3 |
+| ZSA-dev | translator | 5 |
