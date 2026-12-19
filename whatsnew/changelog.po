@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 04:10+0000\n"
+"POT-Creation-Date: 2026-12-19 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -49,6 +49,23 @@ msgstr ""
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`155151`: Enforce the recursion limit exactly when a Python property getter recurses through the specialized ``LOAD_ATTR_PROPERTY`` instruction. Previously the limit could be exceeded by over a hundred frames."
+msgstr ""
+
+msgid ":gh:`155151`: Enforce the recursion limit exactly when a Python ``__getattribute__`` method recurses through the specialized ``LOAD_ATTR_GETATTRIBUTE_OVERRIDDEN`` instruction. Previously the limit could be exceeded by over a hundred frames."
+msgstr ""
+
+msgid ":gh:`155151`: Enforce the recursion limit exactly when a Python ``__getitem__`` method recurses through the specialized ``BINARY_OP_SUBSCR_GETITEM`` instruction. Previously the limit could be exceeded by over a hundred frames."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`154937`: Fix a data race on thread handle identifiers when ``_thread._shutdown()`` runs concurrently with the startup of non-daemon threads in the :term:`free-threaded build`."
+msgid ":gh:`163836`: Fix memory leak when destroying a subinterpreter in the :term:`free-threaded build`."
+msgstr ":gh:`154937`: رفع رقابت داده روی شناسه‌های دسته‌ی نخ‌ها هنگامی که ``_thread._shutdown()`` به‌طور همزمان با راه‌اندازی نخ‌های غیردیمن در :term:`ساخت نخ‌آزاد <free-threaded build>` اجرا می‌شود."
+
+msgid ":gh:`155151`: Fix runaway recursion, which could crash the interpreter, when calling a Python function with ``*args`` or ``**kwargs`` unpacking, or a bound method with keyword arguments."
+msgstr ""
 
 #, fuzzy
 #| msgid ":gh:`145335`: Fix a crash in :func:`os.pathconf` when called with ``-1`` as the path argument."
@@ -92,6 +109,11 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 
 msgid "Library"
 msgstr "کتابخانه"
+
+#, fuzzy
+#| msgid ":gh:`126417`: Register the :class:`!multiprocessing.managers.DictProxy` and :class:`!multiprocessing.managers.ListProxy` types in :mod:`multiprocessing.managers` to :class:`collections.abc.MutableMapping` and :class:`collections.abc.MutableSequence`, respectively."
+msgid ":gh:`163982`: The proxy returned by :meth:`multiprocessing.managers.SyncManager.set` is now registered as a :class:`collections.abc.MutableSet`, not as a :class:`collections.abc.MutableMapping`."
+msgstr ":gh:`126417`: انواع داده‌ی :class:`!multiprocessing.managers.DictProxy` و :class:`!multiprocessing.managers.ListProxy` را در :mod:`multiprocessing.managers` به ترتیب به :class:`collections.abc.MutableMapping` و :class:`collections.abc.MutableSequence` ثبت کنید."
 
 #, fuzzy
 #| msgid ":gh:`116738`: Fix thread safety of :func:`contextvars.Context.run`."
@@ -162,6 +184,9 @@ msgstr ""
 msgid ":gh:`158006`: Fix :meth:`subprocess.Popen.communicate` on Windows returning ``None`` for a stream if reading it failed, for example with :exc:`UnicodeDecodeError`. This happened when *timeout* was used or more than one stream was a pipe. The error is now raised in the caller. On all platforms, the pipe is now closed if reading from it fails."
 msgstr ""
 
+msgid ":gh:`160683`: Fix remote debugging with :mod:`pdb` on Windows: interrupting the debugged process with :kbd:`Ctrl-C` no longer stops working after the session was idle for two minutes."
+msgstr ""
+
 msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`pickle.load` and :class:`pickle.Unpickler` when reading a large amount of data from a file object without the ``readinto()`` method, if its ``read()`` method returns an instance of a :class:`bytes` subclass or less data than requested."
 msgstr ""
 
@@ -200,10 +225,16 @@ msgstr ""
 msgid "Tests"
 msgstr "آزمون‌ها"
 
+msgid ":gh:`163817`: Add ``--peak-memory-usage`` command line option to regrtest for logging the peak memory usage. The option is enabled by ``--slow-ci`` and ``--fast-ci``. Patch by Victor Stinner."
+msgstr ""
+
 msgid ":gh:`162859`: Fix a race condition in ``test_interrupt`` of the :mod:`multiprocessing` tests: the child process could miss the :const:`~signal.SIGINT` sent by the parent if the signal arrived just before :func:`time.sleep` started to wait."
 msgstr ""
 
 msgid ":gh:`160688`: Add tests for the C API functions :c:func:`PyObject_CopyData` and :c:func:`PyBuffer_FillContiguousStrides`."
+msgstr ""
+
+msgid ":gh:`150114`: On Linux, regrtest now logs the total memory usage of all Python processes. Read the private memory in ``/proc/pid/smaps``. Patch by Victor Stinner."
 msgstr ""
 
 msgid "Build"
@@ -214,6 +245,12 @@ msgstr ""
 
 msgid "Windows"
 msgstr "Windows"
+
+msgid ":gh:`85785`: A Python executable in a virtual environment started with :data:`subprocess.DETACHED_PROCESS` no longer opens a console window."
+msgstr ""
+
+msgid ":gh:`101718`: :class:`subprocess.Popen` now quotes the path of the shell (``%ComSpec%``) in its command line if *shell* is true."
+msgstr ""
 
 msgid ":gh:`163803`: Fix :func:`locale.setlocale` on Windows for locale names that contain non-ASCII characters, such as ``Turkish_Türkiye.1254``, the default locale on Turkish Windows.  Such names were rejected even when returned by :func:`!locale.setlocale` itself, and silently ignored when restoring a saved ``LC_ALL`` value."
 msgstr ""
