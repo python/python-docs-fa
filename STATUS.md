@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-19)
+(به‌روزرسانی: 2026-12-20)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -440,7 +440,6 @@
 | c-api/type.po | 98.5% | 1.5% | 200 | 3 | 0 |
 | c-api/datetime.po | 98.5% | 1.5% | 66 | 1 | 0 |
 | library/smtplib.po | 98.5% | 1.5% | 129 | 2 | 0 |
-| tutorial/stdlib2.po | 98.5% | 1.5% | 64 | 1 | 0 |
 | library/asyncio-protocol.po | 98.5% | 1.5% | 191 | 3 | 0 |
 | library/gettext.po | 98.4% | 1.6% | 127 | 2 | 0 |
 | using/unix.po | 98.4% | 1.6% | 62 | 1 | 0 |
@@ -454,7 +453,6 @@
 | library/xml.etree.elementtree.po | 98.2% | 1.8% | 271 | 5 | 0 |
 | builtins/functions.po | 98.1% | 1.3% | 530 | 7 | 3 |
 | howto/perf_profiling.po | 98.1% | 1.9% | 53 | 1 | 0 |
-| library/subprocess.po | 98.1% | 1.6% | 315 | 5 | 1 |
 | library/tracemalloc.po | 98.1% | 1.9% | 153 | 3 | 0 |
 | sphinx.po | 98.1% | 1.1% | 962 | 11 | 8 |
 | library/array.po | 98.0% | 2.0% | 100 | 2 | 0 |
@@ -465,11 +463,11 @@
 | library/msvcrt.po | 97.9% | 2.1% | 47 | 1 | 0 |
 | library/weakref.po | 97.9% | 2.1% | 94 | 2 | 0 |
 | using/mac.po | 97.9% | 2.1% | 94 | 2 | 0 |
-| whatsnew/changelog.po | 97.9% | 0.5% | 15732 | 80 | 256 |
 | faq/library.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | howto/unicode.po | 97.9% | 2.1% | 140 | 3 | 0 |
 | library/collections.abc.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | howto/a-conceptual-overview-of-asyncio.po | 97.9% | 2.1% | 93 | 2 | 0 |
+| whatsnew/changelog.po | 97.9% | 0.5% | 15732 | 81 | 259 |
 | using/cmdline.po | 97.9% | 2.1% | 276 | 6 | 0 |
 | c-api/slots.po | 97.8% | 2.2% | 44 | 1 | 0 |
 | howto/isolating-extensions.po | 97.8% | 2.2% | 131 | 3 | 0 |
@@ -480,6 +478,7 @@
 | library/ctypes.po | 97.6% | 2.0% | 763 | 16 | 3 |
 | library/calendar.po | 97.6% | 2.4% | 120 | 3 | 0 |
 | library/fractions.po | 97.6% | 2.4% | 40 | 1 | 0 |
+| library/subprocess.po | 97.5% | 2.2% | 312 | 7 | 1 |
 | c-api/init_config.po | 97.5% | 1.8% | 652 | 12 | 5 |
 | howto/curses.po | 97.5% | 2.5% | 115 | 3 | 0 |
 | library/profile.po | 97.4% | 2.6% | 76 | 2 | 0 |
@@ -507,6 +506,7 @@
 | library/concurrent.futures.po | 96.0% | 1.6% | 119 | 2 | 3 |
 | library/email.parser.po | 95.8% | 4.2% | 46 | 2 | 0 |
 | library/glob.po | 95.7% | 4.3% | 44 | 2 | 0 |
+| tutorial/stdlib2.po | 95.4% | 4.6% | 62 | 3 | 0 |
 | library/urllib.request.po | 95.4% | 2.6% | 289 | 8 | 6 |
 | c-api/gcsupport.po | 95.4% | 3.7% | 103 | 4 | 1 |
 | c-api/import.po | 95.3% | 2.3% | 82 | 2 | 2 |
@@ -559,5 +559,5 @@
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 58.3% | 41.7% | 21 | 15 | 0 |
 | howto/asyncio.po | 0.0% | 0.0% | 0 | 0 | 105 |
-| **مجموع** | **98.2%** | **1.0%** | **89913** | **938** | **752** |
+| **مجموع** | **98.1%** | **1.0%** | **89908** | **943** | **755** |
 <!-- TRANSLATION_STATUS_END -->
