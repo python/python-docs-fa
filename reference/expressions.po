@@ -1041,10 +1041,10 @@ msgid "The :keyword:`!yield` keyword introduces a :dfn:`yield expression`. :keyw
 msgstr "کلیدواژهٔ :keyword:`!yield` یک :dfn:`عبارت yield` را معرفی می‌کند. عبارت‌های :keyword:`!yield` فقط درون تعریف تابع مجازند؛ برای جزئیات به :ref:`yield-expression-placement` مراجعه کنید."
 
 msgid "A function that contains one or more yield expressions is a :term:`generator function`. At runtime, calling such a function does not run its code immediately, but instead returns a :term:`generator iterator` which controls execution of the underlying function."
-msgstr "تابعی که یک یا چند عبارت yield دربر دارد، یک :term:`تابع تولیدگر <generator function>` است. هنگام اجرا، فراخوانی چنین تابعی کد آن را بلافاصله اجرا نمی‌کند؛ در عوض، یک :term:`پیمایش‌گر تولیدگر <generator iterator>` برمی‌گرداند که اجرای تابع زیربنایی را کنترل می‌کند."
+msgstr "تابعی که یک یا چند عبارت yield دربر دارد، یک :term:`تابع تولیدگر <generator function>` است. ران‌تایم، فراخوانی چنین تابعی کد آن را بلافاصله اجرا نمی‌کند؛ در عوض، یک :term:`پیمایش‌گر تولیدگر <generator iterator>` برمی‌گرداند که اجرای تابع زیربنایی را کنترل می‌کند."
 
 msgid "The :keyword:`!yield` keyword is usually followed by an :ref:`expression <expressions>`. At runtime, each time the generator iterator is asked to produce the next value, execution proceeds to the next :keyword:`!yield` keyword, its expression is evaluated, and the result is used as the iterator's next value."
-msgstr "کلیدواژهٔ :keyword:`!yield` معمولاً پس از یک :ref:`عبارت <expressions>` می‌آید. در زمان اجرا، هر بار که از پیمایش‌گر تولیدگر خواسته می‌شود مقدار بعدی را تولید کند، اجرا تا کلیدواژهٔ :keyword:`!yield` بعدی پیش می‌رود، عبارت پس از آن ارزیابی می‌شود و نتیجه به‌عنوان مقدار بعدی پیمایش‌گر به کار می‌رود."
+msgstr "کلیدواژهٔ :keyword:`!yield` معمولاً پس از یک :ref:`عبارت <expressions>` می‌آید. در ران‌تایم، هر بار که از پیمایش‌گر تولیدگر خواسته می‌شود مقدار بعدی را تولید کند، اجرا تا کلیدواژهٔ :keyword:`!yield` بعدی پیش می‌رود، عبارت پس از آن ارزیابی می‌شود و نتیجه به‌عنوان مقدار بعدی پیمایش‌گر به کار می‌رود."
 
 msgid ""
 ">>> def count_to_three():\n"
@@ -1076,7 +1076,7 @@ msgstr ""
 "got: 3"
 
 msgid "See :ref:`generator-types` for details on runtime behavior and ways to control the execution of the underlying function."
-msgstr "برای جزئیات رفتار در زمان اجرا و روش‌های کنترل اجرای تابع زیربنایی، :ref:`generator-types` را ببینید."
+msgstr "برای جزئیات رفتار در ران‌تایم و روش‌های کنترل اجرای تابع زیربنایی، :ref:`generator-types` را ببینید."
 
 msgid "If the underlying function is defined using ``async def``, it becomes an :term:`asynchronous generator function` instead. For example::"
 msgstr "اگر تابع زیربنایی با استفاده از ``async def`` تعریف شده باشد، در عوض به یک :term:`تابع تولیدگر ناهمگام <asynchronous generator function>` تبدیل می‌شود. برای مثال::"
@@ -1140,7 +1140,7 @@ msgstr ""
 "...     print(\"value of yield is:\", value)"
 
 msgid "At runtime, when using the basic iteration protocol (:keyword:`for` or :func:`next`), the value of a :keyword:`!yield` expression is ``None``::"
-msgstr "در زمان اجرا، هنگام استفاده از پروتکل پایهٔ پیمایش (:keyword:`for` یا تابع :func:`next`)، مقدار یک عبارت :keyword:`!yield` برابر با ``None`` است::"
+msgstr "در ران‌تایم، هنگام استفاده از پروتکل پایهٔ پیمایش (:keyword:`for` یا تابع :func:`next`)، مقدار یک عبارت :keyword:`!yield` برابر با ``None`` است::"
 
 msgid ""
 ">>> for value in generator_function():\n"
@@ -1221,7 +1221,7 @@ msgid "the only expression on the right-hand side of an :ref:`assignment stateme
 msgstr "تنها عبارت در سمت راست یک :ref:`دستور انتساب <assignment>`، یا"
 
 msgid "the replacement field expression of a :ref:`f-string <f-strings>`."
-msgstr "عبارتِ فیلد جایگزینیِ یک :ref:`f-string <f-strings>`."
+msgstr "عبارتِ فیلد جایگزینیِ یک :ref:`اف‌استرینگ <f-strings>`."
 
 msgid ":keyword:`!yield from` expressions"
 msgstr "عبارت‌های :keyword:`!yield from`"
@@ -1233,7 +1233,7 @@ msgid "Like a :keyword:`yield` expression, a :keyword:`!yield from` expression i
 msgstr "مانند عبارت :keyword:`yield`، عبارت :keyword:`!yield from` نیز فقط در توابع مجاز است و تابع دربرگیرنده را به تابعی تولیدگر تبدیل می‌کند. در برخی زمینه‌ها باید آن را داخل پرانتز قرار داد؛ :ref:`قواعد پرانتزگذاری <yield-expression-parentheses>` آن مانند قواعد عبارت‌های :keyword:`!yield` است."
 
 msgid "At runtime, *subiterable* -- the expression after the :keyword:`!yield from` keywords -- must evaluate to an iterable."
-msgstr "در زمان اجرا، *subiterable* ــ یعنی عبارتی که پس از کلیدواژهٔ :keyword:`!yield from` می‌آید ــ باید به یک شیء پیمایش‌پذیر ارزیابی شود."
+msgstr "در ران‌تایم، *subiterable* ــ یعنی عبارتی که پس از کلیدواژهٔ :keyword:`!yield from` می‌آید ــ باید به یک شیء پیمایش‌پذیر ارزیابی شود."
 
 msgid "For simple iterables, :samp:`yield from {subiterable}` is essentially a shortened form of :samp:`for item in {subiterable}: yield item`. Values produced by *subiterable* are passed directly to the consumer of the current generator. For example::"
 msgstr "برای پیمایش‌پذیرهای ساده، :samp:`yield from {subiterable}` در اصل شکل کوتاه‌شدهٔ :samp:`for item in {subiterable}: yield item` است. مقادیری که *subiterable* تولید می‌کند، مستقیماً به مصرف‌کنندهٔ تولیدگر فعلی فرستاده می‌شوند. برای مثال::"
