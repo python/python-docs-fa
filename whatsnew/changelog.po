@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 04:10+0000\n"
+"POT-Creation-Date: 2026-12-20 04:09+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -49,6 +49,9 @@ msgstr ""
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`155151`: Enforce the recursion limit when resuming a generator through the specialized ``SEND_GEN`` and ``FOR_ITER_GEN`` instructions. A long chain of generators delegating with ``yield from`` or a ``for`` loop could ignore the limit and crash the interpreter."
+msgstr ""
 
 msgid ":gh:`155151`: Enforce the recursion limit exactly when a Python property getter recurses through the specialized ``LOAD_ATTR_PROPERTY`` instruction. Previously the limit could be exceeded by over a hundred frames."
 msgstr ""
@@ -116,6 +119,14 @@ msgid ":gh:`163982`: The proxy returned by :meth:`multiprocessing.managers.SyncM
 msgstr ":gh:`126417`: انواع داده‌ی :class:`!multiprocessing.managers.DictProxy` و :class:`!multiprocessing.managers.ListProxy` را در :mod:`multiprocessing.managers` به ترتیب به :class:`collections.abc.MutableMapping` و :class:`collections.abc.MutableSequence` ثبت کنید."
 
 #, fuzzy
+#| msgid ":gh:`126883`: Add check that timezone fields are in range for :meth:`datetime.datetime.fromisoformat` and :meth:`datetime.time.fromisoformat`. Patch by Semyon Moroz."
+msgid ":gh:`163973`: Fix :meth:`datetime.datetime.fromisoformat` and :meth:`datetime.time.fromisoformat` accepting a NUL character after ``Z``."
+msgstr ":gh:`126883`: افزودن بررسی اینکه فیلدهای منطقه‌ی زمانی در محدوده معتبر برای :meth:`datetime.datetime.fromisoformat` و :meth:`datetime.time.fromisoformat` قرار دارند. وصله توسط Semyon Moroz."
+
+msgid ":gh:`163883`: Fix NaN's unpacking with :func:`struct.unpack` on RISC-V: preserve sign and payload with ``'f'``/``'Zf'`` type codes.  Patch by Sergey B Kirpichev."
+msgstr ""
+
+#, fuzzy
 #| msgid ":gh:`116738`: Fix thread safety of :func:`contextvars.Context.run`."
 msgid ":gh:`163860`: Fix :meth:`asyncio.Runner.close` to release its embedded :class:`contextvars.Context`."
 msgstr ":gh:`116738`: رفع امنیت نخ در :func:`contextvars.Context.run`."
@@ -179,6 +190,9 @@ msgid ":gh:`162010`: Fix an issue in :mod:`imaplib` where a rejected :meth:`~ima
 msgstr ""
 
 msgid ":gh:`161809`: Fix :meth:`xml.etree.ElementTree.Element.itertext` and :func:`xml.etree.ElementTree.tostring` with ``method=\"text\"``, which lost the text of elements whose tag is a :class:`~xml.etree.ElementTree.QName`. Only comments and processing instructions are now skipped."
+msgstr ""
+
+msgid ":gh:`160810`: Fix :func:`repr` of :class:`symtable.Symbol` raising :exc:`TypeError` when all imports are lazy (``-X lazy_imports=all``)."
 msgstr ""
 
 msgid ":gh:`158006`: Fix :meth:`subprocess.Popen.communicate` on Windows returning ``None`` for a stream if reading it failed, for example with :exc:`UnicodeDecodeError`. This happened when *timeout* was used or more than one stream was a pipe. The error is now raised in the caller. On all platforms, the pipe is now closed if reading from it fails."

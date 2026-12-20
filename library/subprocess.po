@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 04:10+0000\n"
+"POT-Creation-Date: 2026-12-20 04:09+0000\n"
 "PO-Revision-Date: 2026-09-14 12:36+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -82,7 +82,9 @@ msgstr "اگر *check* درست باشد و فرایند با کد خروجی غ
 msgid "If *encoding* or *errors* are specified, or *text* is true, file objects for stdin, stdout and stderr are opened in text mode using the specified *encoding* and *errors* or the :class:`io.TextIOWrapper` default. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
 msgstr "اگر *encoding* یا *errors* مشخص شده باشند، یا مقدار *text* درست باشد، اشیای پرونده برای stdin، stdout و stderr در حالت متنی با استفاده از *encoding* و *errors* مشخص‌شده یا پیش‌فرض :class:`io.TextIOWrapper` باز می‌شوند. آرگومان *universal_newlines* معادل *text* است و برای سازگاری با نسخه‌های پیشین ارائه شده است. به‌طور پیش‌فرض، اشیای پرونده در حالت دودویی باز می‌شوند."
 
-msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. It is passed directly to :class:`Popen`. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+#, fuzzy
+#| msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. It is passed directly to :class:`Popen`. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. It is passed directly to :class:`Popen`. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`. It should provide all variables needed by the program; on Windows, many programs need :envvar:`!SystemRoot` and :envvar:`!SystemDrive`. To change only some variables, it is simpler to start from a copy of :data:`os.environ`."
 msgstr "اگر *env* ``None`` نباشد، باید نگاشتی باشد که متغیرهای محیطی فرایند جدید را تعریف می‌کند؛ این متغیرها به جای رفتار پیش‌فرضِ به ارث بردن محیط فرایند جاری استفاده می‌شوند. این نگاشت مستقیماً به :class:`Popen` داده می‌شود. این نگاشت می‌تواند در هر پلتفرمی از str به str یا در پلتفرم‌های POSIX از bytes به bytes باشد، درست مانند :data:`os.environ` یا :data:`os.environb`."
 
 msgid "Examples::"
@@ -413,11 +415,10 @@ msgstr "تعیین *user*، عضویت‌های گروه تکمیلی موجود
 msgid "If *umask* is not negative, the umask() system call will be made in the child process prior to the execution of the subprocess."
 msgstr "اگر *umask* منفی نباشد، فراخوانی سیستمی umask() پیش از اجرای زیرفرایند، در فرایند فرزند انجام می‌شود."
 
-msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+#, fuzzy
+#| msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`. It should provide all variables needed by the program; on Windows, many programs need :envvar:`!SystemRoot` and :envvar:`!SystemDrive`. To change only some variables, it is simpler to start from a copy of :data:`os.environ`."
 msgstr "اگر *env* برابر ``None`` نباشد، باید یک نگاشت باشد که متغیرهای محیطی فرایند جدید را تعریف می‌کند؛ این متغیرها به جای رفتار پیش‌فرضِ به ارث بردن محیط فرایند جاری استفاده می‌شوند. این نگاشت می‌تواند در هر پلتفرمی از str به str یا در پلتفرم‌های POSIX از bytes به bytes باشد، درست مانند :data:`os.environ` یا :data:`os.environb`."
-
-msgid "If specified, *env* must provide any variables required for the program to execute.  On Windows, in order to run a `side-by-side assembly`_ the specified *env* **must** include a valid ``%SystemRoot%``."
-msgstr "اگر مشخص شده باشد، *env* باید هر متغیر مورد نیاز برای اجرای برنامه را فراهم کند. در ویندوز، برای اجرای یک `side-by-side assembly`_، *env* مشخص‌شده **باید** شامل یک ``%SystemRoot%`` معتبر باشد."
 
 msgid "If *encoding* or *errors* are specified, or *text* is true, the file objects *stdin*, *stdout* and *stderr* are opened in text mode with the specified *encoding* and *errors*, as described above in :ref:`frequently-used-arguments`. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
 msgstr "اگر *encoding* یا *errors* مشخص شده باشند، یا *text* true باشد، اشیای پرونده *stdin*، *stdout* و *stderr* در حالت متنی با *encoding* و *errors* مشخص‌شده باز می‌شوند، همان‌طور که در بالا در :ref:`frequently-used-arguments` توضیح داده شده است. آرگومان *universal_newlines* معادل *text* است و برای سازگاری با نسخه‌های پیشین ارائه شده است. به‌طور پیش‌فرض، اشیای پرونده در حالت دودویی باز می‌شوند."
@@ -1168,6 +1169,9 @@ msgstr "سطرهای جدید همگانی"
 
 msgid "subprocess module"
 msgstr "ماژول subprocess"
+
+#~ msgid "If specified, *env* must provide any variables required for the program to execute.  On Windows, in order to run a `side-by-side assembly`_ the specified *env* **must** include a valid ``%SystemRoot%``."
+#~ msgstr "اگر مشخص شده باشد، *env* باید هر متغیر مورد نیاز برای اجرای برنامه را فراهم کند. در ویندوز، برای اجرای یک `side-by-side assembly`_، *env* مشخص‌شده **باید** شامل یک ``%SystemRoot%`` معتبر باشد."
 
 #~ msgid "When the ``timeout`` parameter is not ``None``, then (on POSIX) the function is implemented using a busy loop (non-blocking call and short sleeps). Use the :mod:`asyncio` module for an asynchronous wait: see :class:`asyncio.create_subprocess_exec`."
 #~ msgstr "هنگامی که پارامتر ``timeout`` برابر ``None`` نباشد، در این صورت (در POSIX) این تابع با استفاده از یک حلقه‌ی مشغول (busy loop) پیاده‌سازی می‌شود (فراخوانی غیرمسدودکننده و توقف‌های کوتاه). برای انتظار ناهمگام، از ماژول :mod:`asyncio` استفاده کنید: :class:`asyncio.create_subprocess_exec` را ببینید."
