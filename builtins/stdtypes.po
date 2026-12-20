@@ -956,7 +956,7 @@ msgstr ""
 "123"
 
 msgid "At this point, execution of the generator function is *suspended* again. By *suspended*, we mean that all local execution state is retained, including the current bindings of local variables, the \"instruction pointer\" (index of the :keyword:`!yield` expression at which execution is suspended), the internal evaluation stack, and the state of any exception handling."
-msgstr "در این مرحله، اجرای تابع تولیدگر دوباره *معلق* (*suspended*) می‌شود. منظور از *معلق* این است که تمام وضعیت اجرای محلی حفظ می‌شود؛ از جمله پیوندهای فعلی متغیرهای محلی، «اشاره‌گر دستور» (شاخص عبارت محلِ عبارت :keyword:`!yield` که اجرا در آن معلق شده است)، پشتهٔ ارزیابی داخلی و وضعیت هرگونه مدیریت استثنا."
+msgstr "در این مرحله، اجرای تابع تولیدگر دوباره *معلق* (*suspended*) می‌شود. منظور از *معلق* این است که تمام وضعیت اجرای محلی حفظ می‌شود؛ از جمله پیوندهای فعلی متغیرهای محلی، «اشاره‌گر دستور» (اندیس عبارت محلِ عبارت :keyword:`!yield` که اجرا در آن معلق شده است)، پشتهٔ ارزیابی داخلی و وضعیت هرگونه مدیریت استثنا."
 
 msgid "When the iterator is asked to produce another value, execution is *resumed*: the function proceeds from the :keyword:`!yield` expression where it was suspended and continues until the next :keyword:`!yield` expression is encountered::"
 msgstr "هنگامی که از پیمایش‌گر خواسته می‌شود مقدار دیگری تولید کند، اجرا *از سر گرفته می‌شود*: اجرای تابع از نقطه‌ای که در عبارت :keyword:`!yield` در آن متوقف شده بود، ادامه می‌یابد و تا رسیدن به عبارت :keyword:`!yield` بعدی پیش می‌رود::"
@@ -1047,13 +1047,13 @@ msgid "Generator finalization"
 msgstr "نهایی‌سازی تولیدگرها"
 
 msgid "If a generator iterator is not resumed before it is destroyed (:term:`garbage collected <garbage collection>`), its :meth:`~generator.close` method will be called, raising a :exc:`GeneratorExit` at the :keyword:`!yield` expression where the function is suspended. If that :keyword:`!yield` expression is in a :keyword:`try` construct, pending :keyword:`finally` clauses execute."
-msgstr "اگر یک پیمایش‌گر تولیدگر پیش از آنکه اجرای آن دوباره از سر گرفته شود، با :term:`جمع‌آوری زباله <garbage collection>` نابود شود، متد :meth:`~generator.close` آن فراخوانی می‌شود و در عبارت :keyword:`!yield` که تابع در آن معلق است، استثنای :exc:`GeneratorExit` بالا می‌آورد. اگر آن عبارت :keyword:`!yield` داخل یک ساختار :keyword:`try` باشد، بندهای در انتظارِ :keyword:`finally` اجرا می‌شوند."
+msgstr "اگر یک پیمایش‌گر تولیدگر پیش از آنکه اجرای آن دوباره از سر گرفته شود، با :term:`زباله‌روبی <garbage collection>` نابود شود، متد :meth:`~generator.close` آن فراخوانی می‌شود و در عبارت :keyword:`!yield` که تابع در آن معلق است، استثنای :exc:`GeneratorExit` بالا می‌آورد. اگر آن عبارت :keyword:`!yield` داخل یک ساختار :keyword:`try` باشد، بندهای در انتظارِ :keyword:`finally` اجرا می‌شوند."
 
 msgid "CPython implementation detail"
-msgstr "جزئیات پیاده‌سازی CPython"
+msgstr "جزئیات پیاده‌سازی سی‌پایتون"
 
 msgid "In the following example, ``iterator`` is garbage collected immediately after the ``del iterator`` statement, triggering the ``finally`` block::"
-msgstr "در مثال زیر، بلافاصله پس از اجرای دستور ``del iterator``، شیء ``iterator`` جمع‌آوری زباله می‌شود و در نتیجه، بلوک ``finally`` اجرا می‌شود::"
+msgstr "در مثال زیر، بلافاصله پس از اجرای دستور ``del iterator``، زباله‌روبیِ شیء ``iterator`` انجام می‌شود و در نتیجه، بلوک ``finally`` اجرا می‌شود::"
 
 msgid ""
 ">>> def gen():\n"
@@ -1081,7 +1081,7 @@ msgstr ""
 "shutting down"
 
 msgid "On non-CPython implementations, or future versions of CPython, garbage collection (and thus printing the message) may happen at any later point, or even not at all."
-msgstr "در پیاده‌سازی‌هایی غیر از CPython یا در نسخه‌های آیندهٔ CPython، ممکن است جمع‌آوری زباله (و در نتیجه چاپ پیام) در هر زمان دیرتری رخ دهد یا اصلاً رخ ندهد."
+msgstr "در پیاده‌سازی‌هایی غیر از سی‌پایتون یا در نسخه‌های آیندهٔ سی‌پایتون، ممکن است زباله‌روبی (و در نتیجه چاپ پیام) در هر زمان دیرتری رخ دهد یا اصلاً رخ ندهد."
 
 msgid "After :meth:`~generator.close` raises :exc:`!GeneratorExit`, the underlying function must not yield. If it does, :exc:`RuntimeError` is raised instead of suspending the function::"
 msgstr "پس از آنکه :meth:`~generator.close` استثنای :exc:`!GeneratorExit` را بالا می‌آورد، تابع زیربنایی نباید مقدار دیگری با yield تولید کند. اگر چنین کند، به‌جای معلق ماندن تابع، استثنای :exc:`RuntimeError` بالا آورده می‌شود::"
@@ -1134,7 +1134,7 @@ msgid "This method is normally called implicitly, for example by a :keyword:`for
 msgstr "این متد معمولاً به‌صورت ضمنی فراخوانی می‌شود، برای مثال توسط یک حلقه‌ی :keyword:`for` یا توسط تابع توکار :func:`next`."
 
 msgid "Generator iterators have a few more methods than generic iterators. These can be used to control the execution of the underlying generator function:"
-msgstr "پیمایش‌گرهای تولیدگر در مقایسه با پیمایش‌گرهای عمومی چند متد بیشتر دارند. از این متدها می‌توان برای کنترل اجرای تابع تولیدگر زیربنایی استفاده کرد:"
+msgstr "پیمایش‌گرهای تولیدگر در مقایسه با پیمایش‌گرهای عام چند متد بیشتر دارند. از این متدها می‌توان برای کنترل اجرای تابع تولیدگر زیربنایی استفاده کرد:"
 
 msgid "\"Sends\" a value into the generator function: the *value* argument becomes the result of the current yield expression."
 msgstr "یک مقدار را به درون تابع تولیدگر «ارسال» می‌کند: آرگومان *value* به نتیجه‌ی عبارت yield فعلی تبدیل می‌شود."
@@ -5360,7 +5360,7 @@ msgstr ""
 "{'one': 42, 'three': 3, 'four': 4, 'two': None}"
 
 msgid "Dictionary order is guaranteed to be insertion order.  This behavior was an implementation detail of CPython from 3.6."
-msgstr "تضمین می‌شود که ترتیب دیکشنری، ترتیب درج باشد. این رفتار از نسخه 3.6، جزئیاتی از پیاده‌سازی CPython بود."
+msgstr "تضمین می‌شود که ترتیب دیکشنری، ترتیب درج باشد. این رفتار از نسخه 3.6، جزئیاتی از پیاده‌سازی سی‌پایتون بود."
 
 msgid "Dictionaries are :ref:`generic <generics>` over two types, signifying (respectively) the types of the dictionary's keys and values."
 msgstr "دیکشنری‌ها نسبت به دو نوع :ref:`generic <generics>` هستند، که (به‌ترتیب) نشان‌دهنده‌ی انواع کلیدها و مقادیر دیکشنری‌اند."
@@ -6453,15 +6453,11 @@ msgstr ":ref:`پارامترهای نوع <type-params>` کلاس‌ها، تو�
 msgid "Integer string conversion length limitation"
 msgstr "محدودیت طول تبدیل عدد صحیح به رشته"
 
-#, fuzzy
-#| msgid "CPython has a global limit for converting between :class:`int` and :class:`str` to mitigate denial of service attacks. This limit *only* applies to decimal or other non-power-of-two number bases. Hexadecimal, octal, and binary conversions are unlimited. The limit can be configured."
 msgid "Python has a global limit for converting between :class:`int` and :class:`str` to mitigate denial of service attacks. This limit *only* applies to decimal or other non-power-of-two number bases. Hexadecimal, octal, and binary conversions are unlimited. The limit :ref:`can be configured <configuring-the-intlen-limit>`."
-msgstr "CPython یک محدودیت سراسری برای تبدیل بین :class:`int` و :class:`str` برای کاهش اثر حملات منع سرویس دارد. این محدودیت *فقط* در مورد مبنای ده یا سایر مبناهای عددی غیر از توان ۲ اعمال می‌شود. تبدیل‌های مبنای شانزده، مبنای هشت و مبنای دو نامحدود هستند. این محدودیت قابل پیکربندی است."
+msgstr "پایتون برای کاهش اثر حملات منع سرویس، محدودیتی سراسری برای تبدیل بین :class:`int` و :class:`str` دارد. این محدودیت *فقط* در مورد مبنای ده یا سایر مبناهای عددی غیر از توان ۲ اعمال می‌شود. تبدیل‌های مبنای شانزده، مبنای هشت و مبنای دو نامحدود هستند. این محدودیت :ref:`قابل پیکربندی است <configuring-the-intlen-limit>`."
 
-#, fuzzy
-#| msgid "The :class:`int` type in CPython is an arbitrary length number stored in binary form (commonly known as a \"bignum\"). There exists no algorithm that can convert a string to a binary integer or a binary integer to a string in linear time, *unless* the base is a power of 2. Even the best known algorithms for base 10 have sub-quadratic complexity. Converting a large value such as ``int('1' * 500_000)`` can take over a second on a fast CPU."
-msgid "The :class:`int` type in CPython is an arbitrary length number stored in binary form (commonly known as a \"bignum\").  CPython's algorithms can't convert a string to a binary integer or a binary integer to a string in quasilinear time, *unless* the base is a power of 2."
-msgstr "نوع :class:`int` در CPython عددی با طول دلخواه است که به صورت دودویی ذخیره می‌شود (و معمولاً با نام «bignum» شناخته می‌شود). هیچ الگوریتمی وجود ندارد که بتواند یک رشته را به یک عدد صحیح دودویی یا یک عدد صحیح دودویی را به یک رشته در زمان خطی تبدیل کند، *مگر اینکه* پایه توانی از ۲ باشد. حتی بهترین الگوریتم‌های شناخته‌شده برای پایه‌ی ۱۰ نیز پیچیدگی کمتر از درجه‌ی دو دارند. تبدیل یک مقدار بزرگ مانند ``int('1' * 500_000)`` می‌تواند بیش از یک ثانیه روی یک پردازنده سریع زمان ببرد."
+msgid "The :class:`int` type in CPython is an arbitrary length number stored in binary form (commonly known as a \"bignum\").  CPython's algorithmscan't convert a string to a binary integer or a binary integer to a string in quasilinear time, *unless* the base is a power of 2."
+msgstr "نوع :class:`int` در سی‌پایتون عددی با طول دلخواه است که به‌صورت دودویی ذخیره می‌شود (و معمولاً با نام «bignum» شناخته می‌شود). الگوریتم‌های سی‌پایتون نمی‌توانند یک رشته را به عدد صحیح دودویی یا یک عدد صحیح دودویی را به رشته، در زمانی شبه‌خطی تبدیل کنند، *مگر آنکه* مبنا توانی از ۲ باشد."
 
 msgid "Limiting conversion size offers a practical way to avoid :cve:`2020-10735`."
 msgstr "محدود کردن اندازه‌ی تبدیل، راهی عملی برای اجتناب از :cve:`2020-10735` فراهم می‌کند."
