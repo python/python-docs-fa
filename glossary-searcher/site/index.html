@@ -15,6 +15,10 @@
 <div class="topbar">
   <div></div>
   <div class="topbar-links">
+    <a class="icon-link open-glossary-table" href="#glossary-table">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16"/></svg>
+      <span>جدول واژه‌نامه</span>
+    </a>
     <a class="icon-link" href="https://docs.python.org/fa/3/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6.5C10 4 6 4 6 4v13s4 0 6 2.5M12 6.5C14 4 18 4 18 4v13s-4 0-6 2.5M12 6.5v13"/></svg>
       <span>مستندات پایتون</span>
@@ -37,9 +41,39 @@
     </div>
     <p class="search-hint">جست‌وجو در واژه‌نامه رسمی و پیکره‌ی ترجمه‌ی مستندات پایتون</p>
   </div>
+  <div class="hero-actions">
+    <a class="table-link open-glossary-table" href="#glossary-table">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16"/></svg>
+      <span>مشاهده‌ی جدول کامل واژه‌نامه</span>
+    </a>
+  </div>
 </div>
 
 <div class="results-area" id="results-area"></div>
+
+<section class="glossary-section" id="glossary-table" aria-labelledby="glossary-table-title">
+  <div class="glossary-toolbar">
+    <div>
+      <h2 class="glossary-title" id="glossary-table-title">جدول واژه‌نامه</h2>
+      <p class="glossary-count" id="glossary-count"></p>
+    </div>
+    <div class="glossary-controls">
+      <input type="search" id="glossary-filter" class="glossary-filter" placeholder="فیلتر در جدول واژه‌نامه…" autocomplete="off" spellcheck="false" aria-label="فیلتر در جدول واژه‌نامه">
+      <button type="button" class="back-button" id="back-to-search">بازگشت به جست‌وجو</button>
+    </div>
+  </div>
+  <div class="glossary-table-wrap">
+    <table class="glossary-table">
+      <thead>
+        <tr>
+          <th scope="col">انگلیسی</th>
+          <th scope="col">فارسی</th>
+        </tr>
+      </thead>
+      <tbody id="glossary-table-body"></tbody>
+    </table>
+  </div>
+</section>
 
 
 <div class="footer">

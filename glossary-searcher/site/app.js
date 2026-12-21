@@ -108,6 +108,10 @@
   const hero = document.getElementById('hero');
   const resultsArea = document.getElementById('results-area');
   const input = document.getElementById('search-input');
+  const glossaryFilter = document.getElementById('glossary-filter');
+  const glossaryBody = document.getElementById('glossary-table-body');
+  const glossaryCount = document.getElementById('glossary-count');
+  const backToSearchBtn = document.getElementById('back-to-search');
 
   const PAGE_SIZE = 10;
   let currentPage = 1;
@@ -196,6 +200,66 @@
       });
     });
   }
+
+  // ---------- Full glossary table ----------
+  const sortedGlossary = GLOSSARY.slice().sort((a, b) =>
+    a.en.localeCompare(b.en, 'en', {sensitivity: 'base'})
+  );
+
+  function renderGlossaryTable(){
+    const q = normalize(glossaryFilter.value || '');
+    const rows = q
+      ? sortedGlossary.filter(entry =>
+          normalize(entry.en).includes(q) || normalize(entry.fa).includes(q)
+        )
+      : sortedGlossary;
+    const total = sortedGlossary.length;
+    glossaryCount.textContent = q
+      ? `${rows.length.toLocaleString('fa-IR')} نتیجه از ${total.toLocaleString('fa-IR')} واژه`
+      : `${total.toLocaleString('fa-IR')} واژه در واژه‌نامه`;
+
+    if (!rows.length){
+      glossaryBody.innerHTML = '<tr><td class="glossary-empty" colspan="2">واژه‌ای با این فیلتر پیدا نشد.</td></tr>';
+      return;
+    }
+    glossaryBody.innerHTML = rows.map(entry =>
+      `<tr>
+        <td class="glossary-term-en" dir="ltr">${escapeHtml(entry.en)}</td>
+        <td class="glossary-term-fa" dir="rtl">${escapeHtml(entry.fa)}</td>
+      </tr>`
+    ).join('');
+  }
+
+  function showGlossaryTable(){
+    document.body.classList.add('table-view');
+    renderGlossaryTable();
+    if (location.hash !== '#glossary-table'){
+      history.replaceState(null, '', '#glossary-table');
+    }
+    window.scrollTo({top: 0});
+  }
+
+  function hideGlossaryTable(){
+    document.body.classList.remove('table-view');
+    if (location.hash === '#glossary-table'){
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
+  document.querySelectorAll('.open-glossary-table').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showGlossaryTable();
+    });
+  });
+
+  backToSearchBtn.addEventListener('click', hideGlossaryTable);
+  glossaryFilter.addEventListener('input', renderGlossaryTable);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#glossary-table') showGlossaryTable();
+    else if (document.body.classList.contains('table-view')) hideGlossaryTable();
+  });
+  if (location.hash === '#glossary-table') showGlossaryTable();
 
   function doSearch(term){
     term = term.trim();
