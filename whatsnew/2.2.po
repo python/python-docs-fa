@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 12:56+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-14 13:45+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -915,7 +915,9 @@ msgstr "ماژول :mod:`SimpleXMLRPCServer <xmlrpc.server>` ایجاد سرور
 msgid "The new :mod:`hmac` module implements the HMAC algorithm described by :rfc:`2104`. (Contributed by Gerhard Häring.)"
 msgstr "ماژول جدید :mod:`hmac` الگوریتم HMAC توصیف‌شده در :rfc:`2104` را پیاده‌سازی می‌کند. (با مشارکت Gerhard Häring.)"
 
-msgid "Several functions that originally returned lengthy tuples now return pseudo-sequences that still behave like tuples but also have mnemonic attributes such as :attr:`!memberst_mtime` or :attr:`~time.struct_time.tm_year`. The enhanced functions include :func:`~os.stat`, :func:`~os.fstat`, :func:`~os.statvfs`, and :func:`~os.fstatvfs` in the :mod:`os` module, and :func:`~time.localtime`, :func:`~time.gmtime`, and :func:`~time.strptime` in the :mod:`time` module."
+#, fuzzy
+#| msgid "Several functions that originally returned lengthy tuples now return pseudo-sequences that still behave like tuples but also have mnemonic attributes such as :attr:`!memberst_mtime` or :attr:`~time.struct_time.tm_year`. The enhanced functions include :func:`~os.stat`, :func:`~os.fstat`, :func:`~os.statvfs`, and :func:`~os.fstatvfs` in the :mod:`os` module, and :func:`~time.localtime`, :func:`~time.gmtime`, and :func:`~time.strptime` in the :mod:`time` module."
+msgid "Several functions that originally returned lengthy tuples now return pseudo-sequences that still behave like tuples but also have mnemonic attributes such as :attr:`~os.stat_result.st_mtime` or :attr:`~time.struct_time.tm_year`. The enhanced functions include :func:`~os.stat`, :func:`~os.fstat`, :func:`~os.statvfs`, and :func:`~os.fstatvfs` in the :mod:`os` module, and :func:`~time.localtime`, :func:`~time.gmtime`, and :func:`~time.strptime` in the :mod:`time` module."
 msgstr "چندین تابع که در ابتدا تاپل‌های طولانی برمی‌گرداندند، اکنون شبه‌دنباله‌هایی (pseudo-sequence) برمی‌گردانند که همچنان مانند تاپل‌ها رفتار می‌کنند، اما ویژگی‌های یادیاری مانند :attr:`!memberst_mtime` یا :attr:`~time.struct_time.tm_year` نیز دارند. توابع ارتقایافته شامل :func:`~os.stat`، :func:`~os.fstat`، :func:`~os.statvfs` و :func:`~os.fstatvfs` در ماژول :mod:`os` و :func:`~time.localtime`، :func:`~time.gmtime` و :func:`~time.strptime` در ماژول :mod:`time` هستند."
 
 msgid "For example, to obtain a file's size using the old tuples, you'd end up writing something like ``file_size = os.stat(filename)[stat.ST_SIZE]``, but now this can be written more clearly as ``file_size = os.stat(filename).st_size``."
@@ -981,11 +983,10 @@ msgstr "برای ارتقای یک ماژول توسعه‌ای به API جدی�
 msgid "Rename :c:macro:`!Py_TPFLAGS_GC` to :c:macro:`Py_TPFLAGS_HAVE_GC`."
 msgstr "نام :c:macro:`!Py_TPFLAGS_GC` به :c:macro:`Py_TPFLAGS_HAVE_GC` تغییر یافت."
 
-msgid "Use :c:func:`PyObject_GC_New` or :c:func:`PyObject_GC_NewVar` to allocate"
+#, fuzzy
+#| msgid "Use :c:func:`PyObject_GC_New` or :c:func:`PyObject_GC_NewVar` to allocate"
+msgid "Use :c:func:`PyObject_GC_New` or :c:func:`PyObject_GC_NewVar` to allocate objects, and :c:func:`PyObject_GC_Del` to deallocate them."
 msgstr "برای تخصیص دادن، از :c:func:`PyObject_GC_New` یا :c:func:`PyObject_GC_NewVar` استفاده کنید"
-
-msgid "objects, and :c:func:`PyObject_GC_Del` to deallocate them."
-msgstr "اشیاء، و :c:func:`PyObject_GC_Del` برای آزادسازی آن‌ها."
 
 msgid "Rename :c:func:`!PyObject_GC_Init` to :c:func:`PyObject_GC_Track` and :c:func:`!PyObject_GC_Fini` to :c:func:`PyObject_GC_UnTrack`."
 msgstr "تغییر نام :c:func:`!PyObject_GC_Init` به :c:func:`PyObject_GC_Track` و :c:func:`!PyObject_GC_Fini` به :c:func:`PyObject_GC_UnTrack`."
@@ -1079,3 +1080,6 @@ msgstr "قدردانی‌ها"
 
 msgid "The author would like to thank the following people for offering suggestions, corrections and assistance with various drafts of this article: Fred Bremmer, Keith Briggs, Andrew Dalke, Fred L. Drake, Jr., Carel Fellinger, David Goodger, Mark Hammond, Stephen Hansen, Michael Hudson, Jack Jansen, Marc-André Lemburg, Martin von Löwis, Fredrik Lundh, Michael McLay, Nick Mathewson, Paul Moore, Gustavo Niemeyer, Don O'Donnell, Joonas Paalasma, Tim Peters, Jens Quade, Tom Reinhardt, Neil Schemenauer, Guido van Rossum, Greg Ward, Edward Welbourne."
 msgstr "نویسنده مایل است از افراد زیر برای ارائه پیشنهادها، اصلاحات و کمک در پیش‌نویس‌های مختلف این مقاله تشکر کند: Fred Bremmer, Keith Briggs, Andrew Dalke, Fred L. Drake, Jr., Carel Fellinger, David Goodger, Mark Hammond, Stephen Hansen, Michael Hudson, Jack Jansen, Marc-André Lemburg, Martin von Löwis, Fredrik Lundh, Michael McLay, Nick Mathewson, Paul Moore, Gustavo Niemeyer, Don O'Donnell, Joonas Paalasma, Tim Peters, Jens Quade, Tom Reinhardt, Neil Schemenauer, Guido van Rossum, Greg Ward, Edward Welbourne."
+
+#~ msgid "objects, and :c:func:`PyObject_GC_Del` to deallocate them."
+#~ msgstr "اشیاء، و :c:func:`PyObject_GC_Del` برای آزادسازی آن‌ها."

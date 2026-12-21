@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 12:56+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-14 15:38+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -87,41 +87,198 @@ msgstr "برخلاف pickle، سریال‌زدای JSON غیرقابل‌اعت
 msgid "The :mod:`json` module: a standard library module allowing JSON serialization and deserialization."
 msgstr "ماژول :mod:`json`: ماژولی از کتابخانه استاندارد که امکان سریال‌سازی  و سریال‌زدایی (deserialization) JSON را فراهم می‌کند."
 
-msgid "Data stream format"
-msgstr "قالب جریان داده"
+#, fuzzy
+#| msgid "persistent_id (pickle protocol)"
+msgid "The pickle protocol"
+msgstr "persistent_id (پروتکل pickle)"
 
-msgid "The data format used by :mod:`!pickle` is Python-specific.  This has the advantage that there are no restrictions imposed by external standards such as JSON (which can't represent pointer sharing); however it means that non-Python programs may not be able to reconstruct pickled Python objects."
-msgstr "قالب داده‌ای که توسط :mod:`!pickle` استفاده می‌شود، مختص پایتون است. این امر این مزیت را دارد که هیچ محدودیتی از سوی استانداردهای خارجی مانند JSON (که نمی‌تواند اشتراک‌گذاری اشاره‌گر را بازنمایی کند) اعمال نمی‌شود؛ با این حال، این بدان معناست که برنامه‌های غیرپایتونی ممکن است نتوانند اشیای پایتونی pickleشده را بازسازی کنند."
+msgid "The \"pickle protocol\" is a versioned data format for encoding Python objects. The format is Python-specific: non-Python programs are not guaranteed to be able to reconstruct pickled Python objects."
+msgstr ""
 
-msgid "By default, the :mod:`!pickle` data format uses a relatively compact binary representation.  If you need optimal size characteristics, you can efficiently :doc:`compress <archiving>` pickled data."
+#, fuzzy
+#| msgid "By default, the :mod:`!pickle` data format uses a relatively compact binary representation.  If you need optimal size characteristics, you can efficiently :doc:`compress <archiving>` pickled data."
+msgid "By default, the :mod:`!pickle` data format uses a relatively compact binary representation.  If you need optimal size characteristics, you can :doc:`compress <archiving>` pickled data."
 msgstr "به‌طور پیش‌فرض، قالب داده‌ی :mod:`!pickle` از یک نمایش دودویی نسبتاً فشرده استفاده می‌کند. اگر به ویژگی‌های اندازه‌ی بهینه نیاز دارید، می‌توانید داده‌های pickleشده را به‌طور کارآمد :doc:`فشرده‌سازی <archiving>` کنید."
+
+#, fuzzy
+#| msgid "There are currently 6 different protocols which can be used for pickling. The higher the protocol used, the more recent the version of Python needed to read the pickle produced."
+msgid "There are six different protocols which can be used for pickling. The higher the protocol used, the more recent the version of Python needed to read the pickle produced."
+msgstr "در حال حاضر ۶ پروتکل متفاوت وجود دارد که می‌توان از آن‌ها برای پیکل‌کردن  استفاده کرد. هرچه پروتکل مورد استفاده بالاتر باشد، برای خواندن پیکل تولیدشده به نسخه‌ی جدیدتری از پایتون نیاز است."
+
+#, fuzzy
+#| msgid "protocol"
+msgid "Protocol"
+msgstr "پروتکل"
+
+msgid "Added in"
+msgstr ""
+
+msgid "Default since"
+msgstr ""
+
+msgid "Version 0"
+msgstr ""
+
+msgid "Python 1.2"
+msgstr ""
+
+msgid "Version 1"
+msgstr ""
+
+msgid "Python 1.5"
+msgstr ""
+
+msgid "(never)"
+msgstr ""
+
+msgid "Version 2"
+msgstr ""
+
+msgid "Python 2.3"
+msgstr ""
+
+msgid "Version 3"
+msgstr ""
+
+msgid "Python 3.0"
+msgstr ""
+
+msgid "Version 4"
+msgstr ""
+
+msgid "Python 3.4"
+msgstr ""
+
+msgid "Python 3.8"
+msgstr ""
+
+msgid "Version 5"
+msgstr ""
+
+msgid "Python 3.14"
+msgstr ""
+
+msgid "For more detail, refer to the :ref:`history of the protocol <pickle-history>`."
+msgstr ""
+
+msgid "In order to get the best performance and most up-to-date features, users of :mod:`!pickle` should choose the latest version of the protocol that they can, based on their compatibility requirements."
+msgstr ""
+
+msgid "Pickle structure and opcodes"
+msgstr ""
+
+msgid "A pickled object is a program.  When executed by a Python interpreter, the process we call \"unpickling\", that program builds a Python object which is the same as the original."
+msgstr ""
+
+msgid "Pickled data consists of a series of opcodes, instructions for the unpickler, and their arguments.  An opcode is a single character in the data stream, and some opcodes consume an argument which immediately follows the opcode."
+msgstr ""
+
+msgid "For example, the following pickle call prints the encoding of the integer ``2``::"
+msgstr ""
+
+msgid ""
+">>> import pickle\n"
+">>> pickle.dumps(2)\n"
+"b'\\x80\\x05K\\x02.'"
+msgstr ""
+
+msgid "This data stream contains three instructions:"
+msgstr ""
+
+msgid ""
+"\\x80 PROTO      5\n"
+"K    BININT1    2\n"
+".    STOP"
+msgstr ""
+
+msgid "The first instruction declares the protocol version, 5; the second one creates a small integer, 2; and the final instruction stops execution.  All pickle encoding is expressed in terms of opcodes.  Several dedicated codes, called \"extension codes\", allow users to customize unpickling by referring to a registry of objects and classes.  See :mod:`copyreg` for the interface to the extension registry."
+msgstr ""
 
 msgid "The module :mod:`pickletools` contains tools for analyzing data streams generated by :mod:`!pickle`.  :mod:`pickletools` source code has extensive comments about opcodes used by pickle protocols."
 msgstr "ماژول :mod:`pickletools` شامل ابزارهایی برای تحلیل جریان‌های داده تولیدشده توسط :mod:`!pickle` است. کد منبع :mod:`pickletools` دارای کامنت‌های گسترده‌ای درباره آپ‌کدهای (opcodes) استفاده‌شده در پروتکل‌های pickle است."
 
-msgid "There are currently 6 different protocols which can be used for pickling. The higher the protocol used, the more recent the version of Python needed to read the pickle produced."
-msgstr "در حال حاضر ۶ پروتکل متفاوت وجود دارد که می‌توان از آن‌ها برای پیکل‌کردن  استفاده کرد. هرچه پروتکل مورد استفاده بالاتر باشد، برای خواندن پیکل تولیدشده به نسخه‌ی جدیدتری از پایتون نیاز است."
+msgid "What can be pickled and unpickled?"
+msgstr "چه چیزهایی را می‌توان pickle و unpickle کرد؟"
 
-msgid "Protocol version 0 is the original \"human-readable\" protocol and is backwards compatible with earlier versions of Python."
-msgstr "پروتکل نسخه‌ی 0، پروتکل اصلی «قابل خواندن برای انسان» است و با نسخه‌های پیشین پایتون سازگار است."
+msgid ":mod:`!pickle` supports all of the builtin types by default, including:"
+msgstr ""
 
-msgid "Protocol version 1 is an old binary format which is also compatible with earlier versions of Python."
-msgstr "پروتکل نسخه‌ی 1 یک قالب دودویی قدیمی است که با نسخه‌های پیشین پایتون نیز سازگار است."
+#, fuzzy
+#| msgid "built-in constants (``None``, ``True``, ``False``, ``Ellipsis``, and :data:`NotImplemented`);"
+msgid "built-in constants (``None``, ``True``, ``False``, ``Ellipsis``, and :data:`NotImplemented`)"
+msgstr "ثابت‌های توکار (``None``، ``True``، ``False``، ``Ellipsis`` و :data:`NotImplemented`)؛"
 
-msgid "Protocol version 2 was introduced in Python 2.3.  It provides much more efficient pickling of :term:`new-style classes <new-style class>`.  Refer to :pep:`307` for information about improvements brought by protocol 2."
-msgstr "نسخه‌ی ۲ پروتکل در پایتون 2.3 معرفی شد. این نسخه، امکان پیکل‌کردن بسیار کارآمدتری را برای :term:`کلاس‌های جدید <new-style class>` فراهم می‌کند. برای اطلاعات درباره‌ی بهبودهای پروتکل ۲، به :pep:`307` مراجعه کنید."
+#, fuzzy
+#| msgid "integers, floating-point numbers, complex numbers;"
+msgid "integers, floating-point numbers, complex numbers"
+msgstr "اعداد صحیح، اعداد ممیز شناور، اعداد مختلط؛"
 
-msgid "Protocol version 3 was added in Python 3.0.  It has explicit support for :class:`bytes` objects and cannot be unpickled by Python 2.x.  This was the default protocol in Python 3.0--3.7."
-msgstr "نسخه‌ی 3 پروتکل در Python 3.0 افزوده شد. این پروتکل به‌طور صریح از اشیای :class:`bytes` پشتیبانی می‌کند و نمی‌توان آن را با Python 2.x پیکل‌گشایی کرد (unpickle). این پروتکل، پروتکل پیش‌فرض در Python 3.0--3.7 بود."
+#, fuzzy
+#| msgid "strings, bytes, bytearrays;"
+msgid "strings, bytes, bytearrays"
+msgstr "رشته‌ها، بایت‌ها، آرایه‌های بایتی؛"
 
-msgid "Protocol version 4 was added in Python 3.4.  It adds support for very large objects, pickling more kinds of objects, and some data format optimizations.  This was the default protocol in Python 3.8--3.13. Refer to :pep:`3154` for information about improvements brought by protocol 4."
-msgstr "نسخه‌ی 4 پروتکل در پایتون 3.4 افزوده شد. این نسخه پشتیبانی از اشیاء بسیار بزرگ، پیکل‌کردن انواع بیشتری از اشیاء، و برخی بهینه‌سازی‌های قالب داده را اضافه می‌کند. این پروتکل، پروتکل پیش‌فرض در پایتون 3.8--3.13 بود. برای اطلاعات درباره‌ی بهبودهای ارائه‌شده توسط پروتکل 4، به :pep:`3154` مراجعه کنید."
+#, fuzzy
+#| msgid "tuples, lists, sets, and dictionaries containing only picklable objects;"
+msgid "tuples, lists, sets, and dictionaries containing only picklable objects"
+msgstr "تاپل‌ها، فهرست‌ها، مجموعه‌ها و دیکشنری‌هایی که فقط شامل اشیاء پیکل‌پذیر هستند؛"
 
-msgid "Protocol version 5 was added in Python 3.8.  It adds support for out-of-band data and speedup for in-band data.  It is the default protocol starting with Python 3.14.  Refer to :pep:`574` for information about improvements brought by protocol 5."
-msgstr "نسخه‌ی 5 پروتکل در پایتون 3.8 افزوده شد. این نسخه پشتیبانی از داده‌های خارج از باند و سرعت‌بخشی به داده‌های درون‌باند را اضافه می‌کند. از پایتون 3.14 به بعد، این پروتکل پیش‌فرض است. برای اطلاعات درباره‌ی بهبودهای پروتکل 5، به :pep:`574` مراجعه کنید."
+#, fuzzy
+#| msgid "functions (built-in and user-defined) accessible from the top level of a module (using :keyword:`def`, not :keyword:`lambda`);"
+msgid "functions (built-in and user-defined) accessible from the top level of a module (but only those using :keyword:`def`, not :keyword:`lambda`)"
+msgstr "توابع (توکار و تعریف‌شده توسط کاربر) که از سطح بالایی یک ماژول قابل دسترسی هستند (با استفاده از :keyword:`def`، نه :keyword:`lambda`)؛"
 
-msgid "Serialization is a more primitive notion than persistence; although :mod:`!pickle` reads and writes file objects, it does not handle the issue of naming persistent objects, nor the (even more complicated) issue of concurrent access to persistent objects.  The :mod:`!pickle` module can transform a complex object into a byte stream and it can transform the byte stream into an object with the same internal structure.  Perhaps the most obvious thing to do with these byte streams is to write them onto a file, but it is also conceivable to send them across a network or store them in a database.  The :mod:`shelve` module provides a simple interface to pickle and unpickle objects on DBM-style database files."
-msgstr "سریال‌سازی مفهومی ابتدایی‌تر از ماندگاری است؛ اگرچه :mod:`!pickle` اشیاء پرونده را می‌خواند و می‌نویسد، اما نه به مسئله‌ی نام‌گذاری اشیاء ماندگار رسیدگی می‌کند و نه به مسئله‌ی دسترسی همزمان به اشیاء ماندگار (که حتی پیچیده‌تر است). ماژول :mod:`!pickle` می‌تواند یک شیء پیچیده را به یک جریان بایت تبدیل کند و می‌تواند جریان بایت را به شیء‌ای با همان ساختار داخلی تبدیل کند. شاید واضح‌ترین کاری که بتوان با این جریان‌های بایت انجام داد، نوشتن آن‌ها در یک پرونده باشد، اما همچنین قابل تصور است که آن‌ها را از طریق یک شبکه ارسال کرد یا در یک پایگاه داده ذخیره کرد. ماژول :mod:`shelve` رابط ساده‌ای برای pickle و unpickle کردن اشیاء در پرونده‌های پایگاه داده به سبک DBM فراهم می‌کند."
+#, fuzzy
+#| msgid "classes accessible from the top level of a module;"
+msgid "classes accessible from the top level of a module"
+msgstr "کلاس‌های قابل‌دسترسی از سطح بالایی یک ماژول؛"
+
+msgid "Additionally, :mod:`!pickle` handles:"
+msgstr ""
+
+#, fuzzy
+#| msgid "instances of such classes for which the result of calling :meth:`~object.__getstate__` is picklable  (see section :ref:`pickle-inst` for details)."
+msgid "instances of classes which define the requisite hooks (see section :ref:`pickle-inst` for details)"
+msgstr "نمونه‌هایی از چنین کلاس‌هایی که نتیجه‌ی فراخوانی :meth:`~object.__getstate__` برای آن‌ها پیکل‌پذیر باشد (برای جزئیات، بخش :ref:`pickle-inst` را ببینید)."
+
+msgid "weak references and the weak containers from the :mod:`weakref` module, provided that the weakly referenced objects are strongly referenced elsewhere in the same pickle (see :class:`weakref.ref`)"
+msgstr ""
+
+#, fuzzy
+#| msgid "Note that functions (built-in and user-defined) are pickled by fully :term:`qualified name`, not by value. [#]_  This means that only the function name is pickled, along with the name of the containing module and classes.  Neither the function's code, nor any of its function attributes are pickled.  Thus the defining module must be importable in the unpickling environment, and the module must contain the named object, otherwise an exception will be raised. [#]_"
+msgid "Note that functions and classes are pickled by fully :term:`qualified name`, not by value. [#]_  This means that only the function or class name is pickled, along with the name of the containing module and classes.  The defining module must be importable in the unpickling environment, and the module must contain the named object. [#]_"
+msgstr "توجه داشته باشید که توابع (توکار و تعریف‌شده توسط کاربر) با نام کامل مشخص (:term:`نام کامل <qualified name>`) پیکل می‌شوند، نه با مقدار. [#]_ این بدان معناست که فقط نام تابع پیکل می‌شود، به‌همراه نام ماژول و کلاس‌های حاوی آن. نه کد تابع و نه هیچ‌یک از ویژگی‌های تابع آن پیکل نمی‌شوند. بنابراین ماژول تعریف‌کننده باید در محیط پیکل‌گشایی قابل ایمپورت باشد و ماژول باید شامل شیء نام‌برده باشد، در غیر این صورت استثنایی پرتاب خواهد شد. [#]_"
+
+msgid "Pickling and unpickling limitations"
+msgstr ""
+
+#, fuzzy
+#| msgid "Attempts to pickle unpicklable objects will raise the :exc:`PicklingError` exception; when this happens, an unspecified number of bytes may have already been written to the underlying file.  Trying to pickle a highly recursive data structure may exceed the maximum recursion depth, a :exc:`RecursionError` will be raised in this case.  You can carefully raise this limit with :func:`sys.setrecursionlimit`."
+msgid "Attempts to pickle unpicklable objects will raise the :exc:`PicklingError` exception.  When this happens, an unspecified number of bytes may have already been produced.  Trying to pickle a highly recursive data structure may exceed the maximum recursion depth and raise a :exc:`RecursionError`."
+msgstr "تلاش برای پیکل کردن اشیاء غیرقابل پیکل، باعث پرتاب استثنای :exc:`PicklingError` می‌شود؛ هنگامی که این اتفاق می‌افتد، ممکن است تعداد نامشخصی بایت از قبل در پرونده زیرین نوشته شده باشند. تلاش برای پیکل کردن یک ساختار داده به‌شدت بازگشتی ممکن است از حداکثر عمق بازگشت فراتر رود؛ در این حالت یک :exc:`RecursionError` پرتاب می‌شود. شما می‌توانید این محدودیت را با :func:`sys.setrecursionlimit` با احتیاط افزایش دهید."
+
+msgid "Functions and classes are pickled by name, which means that function or class code and attributes are not pickled.  This means that function and class code can change between the environment which pickles an object and one which unpickles it.  For example, in the following example the class attribute ``attr`` is not stored in the pickled data::"
+msgstr ""
+
+msgid ""
+"class Foo:\n"
+"    attr = 'A class attribute'\n"
+"\n"
+"picklestring = pickle.dumps(Foo)"
+msgstr ""
+"class Foo:\n"
+"    attr = 'A class attribute'\n"
+"\n"
+"picklestring = pickle.dumps(Foo)"
+
+msgid "These restrictions are why picklable functions and classes must be defined at the top level of a module."
+msgstr "به دلیل همین محدودیت‌ها، توابع و کلاس‌های پیکل‌پذیر باید در سطح بالای یک ماژول تعریف شوند."
+
+msgid "Relatedly, when class instances are pickled, their class's code and data are not pickled along with them.  Only the instance data is pickled."
+msgstr ""
+
+msgid "Pickling and unpickling does not do any checks on user-defined classes to see if the class definition has changed.  If you pickle an instance of a class, make changes to the class, and then unpickle the instance, new attributes may be missing and old ones may be present.  If you need to support such usage, consider using versioning or feature detection to identify and convert older data in a :meth:`~object.__setstate__` method at unpickling time."
+msgstr ""
 
 msgid "Module Interface"
 msgstr "رابط ماژول"
@@ -320,59 +477,6 @@ msgstr "یک :class:`memoryview` از ناحیه‌ی حافظه‌ی زیربن
 
 msgid "Release the underlying buffer exposed by the PickleBuffer object."
 msgstr "بافر زیرین را که توسط شیء PickleBuffer در معرض قرار گرفته است، آزاد کنید."
-
-msgid "What can be pickled and unpickled?"
-msgstr "چه چیزهایی را می‌توان pickle و unpickle کرد؟"
-
-msgid "The following types can be pickled:"
-msgstr "انواع زیر را می‌توان پیکل کرد:"
-
-msgid "built-in constants (``None``, ``True``, ``False``, ``Ellipsis``, and :data:`NotImplemented`);"
-msgstr "ثابت‌های توکار (``None``، ``True``، ``False``، ``Ellipsis`` و :data:`NotImplemented`)؛"
-
-msgid "integers, floating-point numbers, complex numbers;"
-msgstr "اعداد صحیح، اعداد ممیز شناور، اعداد مختلط؛"
-
-msgid "strings, bytes, bytearrays;"
-msgstr "رشته‌ها، بایت‌ها، آرایه‌های بایتی؛"
-
-msgid "tuples, lists, sets, and dictionaries containing only picklable objects;"
-msgstr "تاپل‌ها، فهرست‌ها، مجموعه‌ها و دیکشنری‌هایی که فقط شامل اشیاء پیکل‌پذیر هستند؛"
-
-msgid "functions (built-in and user-defined) accessible from the top level of a module (using :keyword:`def`, not :keyword:`lambda`);"
-msgstr "توابع (توکار و تعریف‌شده توسط کاربر) که از سطح بالایی یک ماژول قابل دسترسی هستند (با استفاده از :keyword:`def`، نه :keyword:`lambda`)؛"
-
-msgid "classes accessible from the top level of a module;"
-msgstr "کلاس‌های قابل‌دسترسی از سطح بالایی یک ماژول؛"
-
-msgid "instances of such classes for which the result of calling :meth:`~object.__getstate__` is picklable  (see section :ref:`pickle-inst` for details)."
-msgstr "نمونه‌هایی از چنین کلاس‌هایی که نتیجه‌ی فراخوانی :meth:`~object.__getstate__` برای آن‌ها پیکل‌پذیر باشد (برای جزئیات، بخش :ref:`pickle-inst` را ببینید)."
-
-msgid "Attempts to pickle unpicklable objects will raise the :exc:`PicklingError` exception; when this happens, an unspecified number of bytes may have already been written to the underlying file.  Trying to pickle a highly recursive data structure may exceed the maximum recursion depth, a :exc:`RecursionError` will be raised in this case.  You can carefully raise this limit with :func:`sys.setrecursionlimit`."
-msgstr "تلاش برای پیکل کردن اشیاء غیرقابل پیکل، باعث پرتاب استثنای :exc:`PicklingError` می‌شود؛ هنگامی که این اتفاق می‌افتد، ممکن است تعداد نامشخصی بایت از قبل در پرونده زیرین نوشته شده باشند. تلاش برای پیکل کردن یک ساختار داده به‌شدت بازگشتی ممکن است از حداکثر عمق بازگشت فراتر رود؛ در این حالت یک :exc:`RecursionError` پرتاب می‌شود. شما می‌توانید این محدودیت را با :func:`sys.setrecursionlimit` با احتیاط افزایش دهید."
-
-msgid "Note that functions (built-in and user-defined) are pickled by fully :term:`qualified name`, not by value. [#]_  This means that only the function name is pickled, along with the name of the containing module and classes.  Neither the function's code, nor any of its function attributes are pickled.  Thus the defining module must be importable in the unpickling environment, and the module must contain the named object, otherwise an exception will be raised. [#]_"
-msgstr "توجه داشته باشید که توابع (توکار و تعریف‌شده توسط کاربر) با نام کامل مشخص (:term:`نام کامل <qualified name>`) پیکل می‌شوند، نه با مقدار. [#]_ این بدان معناست که فقط نام تابع پیکل می‌شود، به‌همراه نام ماژول و کلاس‌های حاوی آن. نه کد تابع و نه هیچ‌یک از ویژگی‌های تابع آن پیکل نمی‌شوند. بنابراین ماژول تعریف‌کننده باید در محیط پیکل‌گشایی قابل ایمپورت باشد و ماژول باید شامل شیء نام‌برده باشد، در غیر این صورت استثنایی پرتاب خواهد شد. [#]_"
-
-msgid "Similarly, classes are pickled by fully qualified name, so the same restrictions in the unpickling environment apply.  Note that none of the class's code or data is pickled, so in the following example the class attribute ``attr`` is not restored in the unpickling environment::"
-msgstr "به‌طور مشابه، کلاس‌ها با نام کامل پیکل  می‌شوند، بنابراین همان محدودیت‌ها در محیط بارگذاری پیکل اعمال می‌شوند. توجه داشته باشید که هیچ‌یک از کد یا داده‌های کلاس پیکل نمی‌شود، بنابراین در مثال زیر ویژگی کلاس ``attr`` در محیط بارگذاری پیکل  بازیابی نمی‌شود::"
-
-msgid ""
-"class Foo:\n"
-"    attr = 'A class attribute'\n"
-"\n"
-"picklestring = pickle.dumps(Foo)"
-msgstr ""
-"class Foo:\n"
-"    attr = 'A class attribute'\n"
-"\n"
-"picklestring = pickle.dumps(Foo)"
-
-msgid "These restrictions are why picklable functions and classes must be defined at the top level of a module."
-msgstr "به دلیل همین محدودیت‌ها، توابع و کلاس‌های پیکل‌پذیر باید در سطح بالای یک ماژول تعریف شوند."
-
-msgid "Similarly, when class instances are pickled, their class's code and data are not pickled along with them.  Only the instance data are pickled.  This is done on purpose, so you can fix bugs in a class or add methods to the class and still load objects that were created with an earlier version of the class.  If you plan to have long-lived objects that will see many versions of a class, it may be worthwhile to put a version number in the objects so that suitable conversions can be made by the class's :meth:`~object.__setstate__` method."
-msgstr "به‌طور مشابه، هنگامی که نمونه‌های کلاس پیکل می‌شوند، کد و داده‌های کلاس آن‌ها همراه با آن‌ها پیکل نمی‌شوند. تنها داده‌های نمونه پیکل می‌شوند. این کار از روی عمد انجام می‌شود تا بتوانید اشکالات یک کلاس را رفع کنید یا متدهایی به آن کلاس اضافه کنید و همچنان اشیایی را که با نسخه‌ی پیشین آن کلاس ایجاد شده‌اند بارگذاری کنید. اگر قصد دارید اشیایی با عمر طولانی داشته باشید که نسخه‌های زیادی از یک کلاس را تجربه خواهند کرد، ممکن است ارزش داشته باشد که یک شماره نسخه در آن شیء‌ها قرار دهید تا متد :meth:`~object.__setstate__` کلاس بتواند تبدیل‌های مناسب را انجام دهد."
 
 msgid "Pickling Class Instances"
 msgstr "پیکل‌کردن نمونه‌های کلاس"
@@ -1226,6 +1330,32 @@ msgstr "گزینه‌ی زیر پذیرفته می‌شود:"
 msgid "A pickle file to read, or ``-`` to indicate reading from standard input."
 msgstr "یک پرونده pickle برای خواندن، یا ``-`` برای نشان دادن اینکه از ورودی استاندارد خوانده شود."
 
+#, fuzzy
+#| msgid "persistent_id (pickle protocol)"
+msgid "History of the pickle protocol"
+msgstr "persistent_id (پروتکل pickle)"
+
+msgid "The protocol for ``pickle`` has evolved over the course of multiple iterations:"
+msgstr ""
+
+msgid "Version 0: the original \"human-readable\" protocol."
+msgstr ""
+
+msgid "Version 1: updates pickle to a binary format."
+msgstr ""
+
+msgid "Version 2: improves efficiency, establishes version numbers, and introduces extensions via :mod:`copyreg`. See :pep:`307`."
+msgstr ""
+
+msgid "Verison 3: adds support for Python 3 features like :class:`bytes` objects."
+msgstr ""
+
+msgid "Version 4: makes multiple improvements, especially for pickling large objects. See :pep:`3154`."
+msgstr ""
+
+msgid "Version 5: makes further improvements for large objects and introduces :ref:`out-of-band buffer <pickle-oob>` support. See :pep:`574`."
+msgstr ""
+
 msgid "Module :mod:`copyreg`"
 msgstr "ماژول :mod:`copyreg`"
 
@@ -1259,14 +1389,16 @@ msgstr "سریال‌سازی انواع توکار با کارایی بالا."
 msgid "Footnotes"
 msgstr "پانویس‌ها"
 
-msgid "Don't confuse this with the :mod:`marshal` module"
+#, fuzzy
+#| msgid "Don't confuse this with the :mod:`marshal` module"
+msgid "Don't confuse this with the :mod:`marshal` module."
 msgstr "این را با ماژول :mod:`marshal` اشتباه نگیرید"
 
 msgid "This is why :keyword:`lambda` functions cannot be pickled:  all :keyword:`!lambda` functions share the same name:  ``<lambda>``."
 msgstr "به همین دلیل است که توابع :keyword:`lambda` قابل پیکل شدن نیستند:  همه‌ی توابع :keyword:`!lambda` نام یکسانی دارند:  ``<lambda>``."
 
-msgid "The exception raised will likely be an :exc:`ImportError` or an :exc:`AttributeError` but it could be something else."
-msgstr "استثنای پرتاب‌شده احتمالاً :exc:`ImportError` یا :exc:`AttributeError` خواهد بود، اما ممکن است چیز دیگری باشد."
+msgid "If the class or name is missing, unpickling will raise an error -- most likely an :exc:`ImportError` or an :exc:`AttributeError`."
+msgstr ""
 
 msgid "The :mod:`copy` module uses this protocol for shallow and deep copying operations."
 msgstr "ماژول :mod:`copy` از این پروتکل برای عملیات کپی سطحی و عمیق استفاده می‌کند."
@@ -1318,3 +1450,42 @@ msgstr "__setstate__() (پروتکل کپی)"
 
 msgid "find_class() (pickle protocol)"
 msgstr "find_class() (پروتکل pickle)"
+
+#~ msgid "Data stream format"
+#~ msgstr "قالب جریان داده"
+
+#~ msgid "The data format used by :mod:`!pickle` is Python-specific.  This has the advantage that there are no restrictions imposed by external standards such as JSON (which can't represent pointer sharing); however it means that non-Python programs may not be able to reconstruct pickled Python objects."
+#~ msgstr "قالب داده‌ای که توسط :mod:`!pickle` استفاده می‌شود، مختص پایتون است. این امر این مزیت را دارد که هیچ محدودیتی از سوی استانداردهای خارجی مانند JSON (که نمی‌تواند اشتراک‌گذاری اشاره‌گر را بازنمایی کند) اعمال نمی‌شود؛ با این حال، این بدان معناست که برنامه‌های غیرپایتونی ممکن است نتوانند اشیای پایتونی pickleشده را بازسازی کنند."
+
+#~ msgid "Protocol version 0 is the original \"human-readable\" protocol and is backwards compatible with earlier versions of Python."
+#~ msgstr "پروتکل نسخه‌ی 0، پروتکل اصلی «قابل خواندن برای انسان» است و با نسخه‌های پیشین پایتون سازگار است."
+
+#~ msgid "Protocol version 1 is an old binary format which is also compatible with earlier versions of Python."
+#~ msgstr "پروتکل نسخه‌ی 1 یک قالب دودویی قدیمی است که با نسخه‌های پیشین پایتون نیز سازگار است."
+
+#~ msgid "Protocol version 2 was introduced in Python 2.3.  It provides much more efficient pickling of :term:`new-style classes <new-style class>`.  Refer to :pep:`307` for information about improvements brought by protocol 2."
+#~ msgstr "نسخه‌ی ۲ پروتکل در پایتون 2.3 معرفی شد. این نسخه، امکان پیکل‌کردن بسیار کارآمدتری را برای :term:`کلاس‌های جدید <new-style class>` فراهم می‌کند. برای اطلاعات درباره‌ی بهبودهای پروتکل ۲، به :pep:`307` مراجعه کنید."
+
+#~ msgid "Protocol version 3 was added in Python 3.0.  It has explicit support for :class:`bytes` objects and cannot be unpickled by Python 2.x.  This was the default protocol in Python 3.0--3.7."
+#~ msgstr "نسخه‌ی 3 پروتکل در Python 3.0 افزوده شد. این پروتکل به‌طور صریح از اشیای :class:`bytes` پشتیبانی می‌کند و نمی‌توان آن را با Python 2.x پیکل‌گشایی کرد (unpickle). این پروتکل، پروتکل پیش‌فرض در Python 3.0--3.7 بود."
+
+#~ msgid "Protocol version 4 was added in Python 3.4.  It adds support for very large objects, pickling more kinds of objects, and some data format optimizations.  This was the default protocol in Python 3.8--3.13. Refer to :pep:`3154` for information about improvements brought by protocol 4."
+#~ msgstr "نسخه‌ی 4 پروتکل در پایتون 3.4 افزوده شد. این نسخه پشتیبانی از اشیاء بسیار بزرگ، پیکل‌کردن انواع بیشتری از اشیاء، و برخی بهینه‌سازی‌های قالب داده را اضافه می‌کند. این پروتکل، پروتکل پیش‌فرض در پایتون 3.8--3.13 بود. برای اطلاعات درباره‌ی بهبودهای ارائه‌شده توسط پروتکل 4، به :pep:`3154` مراجعه کنید."
+
+#~ msgid "Protocol version 5 was added in Python 3.8.  It adds support for out-of-band data and speedup for in-band data.  It is the default protocol starting with Python 3.14.  Refer to :pep:`574` for information about improvements brought by protocol 5."
+#~ msgstr "نسخه‌ی 5 پروتکل در پایتون 3.8 افزوده شد. این نسخه پشتیبانی از داده‌های خارج از باند و سرعت‌بخشی به داده‌های درون‌باند را اضافه می‌کند. از پایتون 3.14 به بعد، این پروتکل پیش‌فرض است. برای اطلاعات درباره‌ی بهبودهای پروتکل 5، به :pep:`574` مراجعه کنید."
+
+#~ msgid "Serialization is a more primitive notion than persistence; although :mod:`!pickle` reads and writes file objects, it does not handle the issue of naming persistent objects, nor the (even more complicated) issue of concurrent access to persistent objects.  The :mod:`!pickle` module can transform a complex object into a byte stream and it can transform the byte stream into an object with the same internal structure.  Perhaps the most obvious thing to do with these byte streams is to write them onto a file, but it is also conceivable to send them across a network or store them in a database.  The :mod:`shelve` module provides a simple interface to pickle and unpickle objects on DBM-style database files."
+#~ msgstr "سریال‌سازی مفهومی ابتدایی‌تر از ماندگاری است؛ اگرچه :mod:`!pickle` اشیاء پرونده را می‌خواند و می‌نویسد، اما نه به مسئله‌ی نام‌گذاری اشیاء ماندگار رسیدگی می‌کند و نه به مسئله‌ی دسترسی همزمان به اشیاء ماندگار (که حتی پیچیده‌تر است). ماژول :mod:`!pickle` می‌تواند یک شیء پیچیده را به یک جریان بایت تبدیل کند و می‌تواند جریان بایت را به شیء‌ای با همان ساختار داخلی تبدیل کند. شاید واضح‌ترین کاری که بتوان با این جریان‌های بایت انجام داد، نوشتن آن‌ها در یک پرونده باشد، اما همچنین قابل تصور است که آن‌ها را از طریق یک شبکه ارسال کرد یا در یک پایگاه داده ذخیره کرد. ماژول :mod:`shelve` رابط ساده‌ای برای pickle و unpickle کردن اشیاء در پرونده‌های پایگاه داده به سبک DBM فراهم می‌کند."
+
+#~ msgid "The following types can be pickled:"
+#~ msgstr "انواع زیر را می‌توان پیکل کرد:"
+
+#~ msgid "Similarly, classes are pickled by fully qualified name, so the same restrictions in the unpickling environment apply.  Note that none of the class's code or data is pickled, so in the following example the class attribute ``attr`` is not restored in the unpickling environment::"
+#~ msgstr "به‌طور مشابه، کلاس‌ها با نام کامل پیکل  می‌شوند، بنابراین همان محدودیت‌ها در محیط بارگذاری پیکل اعمال می‌شوند. توجه داشته باشید که هیچ‌یک از کد یا داده‌های کلاس پیکل نمی‌شود، بنابراین در مثال زیر ویژگی کلاس ``attr`` در محیط بارگذاری پیکل  بازیابی نمی‌شود::"
+
+#~ msgid "Similarly, when class instances are pickled, their class's code and data are not pickled along with them.  Only the instance data are pickled.  This is done on purpose, so you can fix bugs in a class or add methods to the class and still load objects that were created with an earlier version of the class.  If you plan to have long-lived objects that will see many versions of a class, it may be worthwhile to put a version number in the objects so that suitable conversions can be made by the class's :meth:`~object.__setstate__` method."
+#~ msgstr "به‌طور مشابه، هنگامی که نمونه‌های کلاس پیکل می‌شوند، کد و داده‌های کلاس آن‌ها همراه با آن‌ها پیکل نمی‌شوند. تنها داده‌های نمونه پیکل می‌شوند. این کار از روی عمد انجام می‌شود تا بتوانید اشکالات یک کلاس را رفع کنید یا متدهایی به آن کلاس اضافه کنید و همچنان اشیایی را که با نسخه‌ی پیشین آن کلاس ایجاد شده‌اند بارگذاری کنید. اگر قصد دارید اشیایی با عمر طولانی داشته باشید که نسخه‌های زیادی از یک کلاس را تجربه خواهند کرد، ممکن است ارزش داشته باشد که یک شماره نسخه در آن شیء‌ها قرار دهید تا متد :meth:`~object.__setstate__` کلاس بتواند تبدیل‌های مناسب را انجام دهد."
+
+#~ msgid "The exception raised will likely be an :exc:`ImportError` or an :exc:`AttributeError` but it could be something else."
+#~ msgstr "استثنای پرتاب‌شده احتمالاً :exc:`ImportError` یا :exc:`AttributeError` خواهد بود، اما ممکن است چیز دیگری باشد."

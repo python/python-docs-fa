@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-01 04:48+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-13 15:23+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -106,6 +106,16 @@ msgstr ""
 msgid "Client socket example with custom context and IPv4::"
 msgstr "مثال سوکت کلاینت با زمینه سفارشی و IPv4::"
 
+#, fuzzy
+#| msgid ""
+#| "hostname = 'www.python.org'\n"
+#| "# PROTOCOL_TLS_CLIENT requires valid cert chain and hostname\n"
+#| "context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)\n"
+#| "context.load_verify_locations('path/to/cabundle.pem')\n"
+#| "\n"
+#| "with socket.socket(socket.AF_INET, socket.SOCK_STREAM, 0) as sock:\n"
+#| "    with context.wrap_socket(sock, server_hostname=hostname) as ssock:\n"
+#| "        print(ssock.version())"
 msgid ""
 "hostname = 'www.python.org'\n"
 "# PROTOCOL_TLS_CLIENT requires valid cert chain and hostname\n"
@@ -114,6 +124,7 @@ msgid ""
 "\n"
 "with socket.socket(socket.AF_INET, socket.SOCK_STREAM, 0) as sock:\n"
 "    with context.wrap_socket(sock, server_hostname=hostname) as ssock:\n"
+"        ssock.connect((hostname, 443))\n"
 "        print(ssock.version())"
 msgstr ""
 "hostname = 'www.python.org'\n"
@@ -312,7 +323,9 @@ msgstr "برای تاریخ‌های «notBefore» یا «notAfter» باید ا
 msgid "Interpret the input time as a time in UTC as specified by 'GMT' timezone in the input string. Local timezone was used previously. Return an integer (no fractions of a second in the input format)"
 msgstr "زمان ورودی به‌عنوان زمانی در UTC تفسیر می‌شود، همان‌طور که با منطقه زمانی 'GMT' در رشته ورودی مشخص شده است. پیش‌تر از منطقه زمانی محلی استفاده می‌شد. یک عدد صحیح برگردانده می‌شود (در قالب ورودی کسری از ثانیه وجود ندارد)."
 
-msgid "Given the address ``addr`` of an SSL-protected server, as a (*hostname*, *port-number*) pair, fetches the server's certificate, and returns it as a PEM-encoded string.  If ``ssl_version`` is specified, uses that version of the SSL protocol to attempt to connect to the server.  If *ca_certs* is specified, it should be a file containing a list of root certificates, the same format as used for the *cafile* parameter in :meth:`SSLContext.load_verify_locations`.  The call will attempt to validate the server certificate against that set of root certificates, and will fail if the validation attempt fails.  A timeout can be specified with the ``timeout`` parameter."
+#, fuzzy
+#| msgid "Given the address ``addr`` of an SSL-protected server, as a (*hostname*, *port-number*) pair, fetches the server's certificate, and returns it as a PEM-encoded string.  If ``ssl_version`` is specified, uses that version of the SSL protocol to attempt to connect to the server.  If *ca_certs* is specified, it should be a file containing a list of root certificates, the same format as used for the *cafile* parameter in :meth:`SSLContext.load_verify_locations`.  The call will attempt to validate the server certificate against that set of root certificates, and will fail if the validation attempt fails.  A timeout can be specified with the ``timeout`` parameter."
+msgid "Given the address ``addr`` of an SSL-protected server, as a (*hostname*, *port-number*) pair, fetches the server's certificate, and returns it as a PEM-encoded string.  If ``ssl_version`` is specified, uses that version of the SSL protocol to attempt to connect to the server.  If *ca_certs* is specified, it should be a file containing a list of root certificates, the same format as used for the *cafile* parameter in :meth:`SSLContext.load_verify_locations`.  The call will attempt to validate the server certificate against that set of root certificates, and will fail if the validation attempt fails or the certificate hostname does not match the server hostname.  A timeout can be specified with the ``timeout`` parameter."
 msgstr "با ارائه‌ی آدرس ``addr`` یک سرور محافظت‌شده با SSL، به‌صورت یک جفت (*نام میزبان*، *شماره پورت*)، گواهی سرور را دریافت می‌کند و آن را به‌صورت یک رشته‌ی کدگذاری‌شده با PEM برمی‌گرداند. اگر ``ssl_version`` مشخص شده باشد، از آن نسخه از پروتکل SSL برای تلاش جهت اتصال به سرور استفاده می‌کند. اگر *ca_certs* مشخص شده باشد، باید یک پرونده حاوی فهرستی از گواهی‌های ریشه باشد، با همان قالبی که برای پارامتر *cafile* در :meth:`SSLContext.load_verify_locations` استفاده می‌شود. این فراخوانی تلاش می‌کند گواهی سرور را در برابر آن مجموعه از گواهی‌های ریشه اعتبارسنجی کند، و اگر اعتبارسنجی ناموفق باشد، شکست می‌خورد. می‌توان یک مهلت زمانی را با پارامتر ``timeout`` مشخص کرد."
 
 msgid "This function is now IPv6-compatible."
@@ -323,6 +336,9 @@ msgstr "مقدار پیش‌فرض *ssl_version* برای بیشترین ساز�
 
 msgid "The *timeout* parameter was added."
 msgstr "پارامتر *timeout* افزوده شد."
+
+msgid "The function now raises :exc:`SSLCertVerificationError` if *ca_certs* is specified but the certificate hostname does not match the server hostname."
+msgstr ""
 
 msgid "Given a certificate as a DER-encoded blob of bytes, returns a PEM-encoded string version of the same certificate."
 msgstr "با دریافت یک گواهی به‌صورت هیپ‌ای (blob) از بایت‌های کدگذاری‌شده با DER، نسخه‌ی رشته‌ای کدگذاری‌شده با PEM از همان گواهی را برمی‌گرداند."
@@ -354,7 +370,9 @@ msgstr ":attr:`openssl_capath` - مسیر سخت‌کدشده به یک پوشه
 msgid "Retrieve certificates from Windows' system cert store. *store_name* may be one of ``CA``, ``ROOT`` or ``MY``. Windows may provide additional cert stores, too."
 msgstr "گواهی‌ها را از مخزن گواهی سیستم ویندوز بازیابی می‌کند. *store_name* می‌تواند یکی از ``CA``، ``ROOT`` یا ``MY`` باشد. ویندوز ممکن است مخازن گواهی بیشتری نیز ارائه دهد."
 
-msgid "The function returns a list of (cert_bytes, encoding_type, trust) tuples. The encoding_type specifies the encoding of cert_bytes. It is either :const:`x509_asn` for X.509 ASN.1 data or :const:`pkcs_7_asn` for PKCS#7 ASN.1 data. Trust specifies the purpose of the certificate as a set of OIDS or exactly ``True`` if the certificate is trustworthy for all purposes."
+#, fuzzy
+#| msgid "The function returns a list of (cert_bytes, encoding_type, trust) tuples. The encoding_type specifies the encoding of cert_bytes. It is either :const:`x509_asn` for X.509 ASN.1 data or :const:`pkcs_7_asn` for PKCS#7 ASN.1 data. Trust specifies the purpose of the certificate as a set of OIDS or exactly ``True`` if the certificate is trustworthy for all purposes."
+msgid "The function returns a list of (cert_bytes, encoding_type, trust) tuples. The encoding_type specifies the encoding of cert_bytes. It is either ``'x509_asn'`` for X.509 ASN.1 data or ``'pkcs_7_asn'`` for PKCS#7 ASN.1 data. Trust specifies the purpose of the certificate as a set of OIDS or exactly ``True`` if the certificate is trustworthy for all purposes."
 msgstr "این تابع فهرستی از تاپل‌های (cert_bytes, encoding_type, trust) را برمی‌گرداند. encoding_type کدگذاری cert_bytes را مشخص می‌کند. این مقدار یا :const:`x509_asn` برای داده‌های X.509 ASN.1 است یا :const:`pkcs_7_asn` برای داده‌های PKCS#7 ASN.1. trust هدف گواهی را به‌صورت مجموعه‌ای از OIDS یا، اگر گواهی برای تمام اهداف قابل اعتماد باشد، دقیقاً به‌صورت ``True`` مشخص می‌کند."
 
 msgid "Example::"
@@ -372,7 +390,9 @@ msgstr ""
 msgid "Retrieve CRLs from Windows' system cert store. *store_name* may be one of ``CA``, ``ROOT`` or ``MY``. Windows may provide additional cert stores, too."
 msgstr "بازیابی CRLها از مخزن گواهی سیستمی ویندوز (cert store). *store_name* می‌تواند یکی از ``CA``، ``ROOT`` یا ``MY`` باشد. ویندوز ممکن است فروشگاه‌های گواهی دیگری نیز ارائه دهد."
 
-msgid "The function returns a list of (cert_bytes, encoding_type, trust) tuples. The encoding_type specifies the encoding of cert_bytes. It is either :const:`x509_asn` for X.509 ASN.1 data or :const:`pkcs_7_asn` for PKCS#7 ASN.1 data."
+#, fuzzy
+#| msgid "The function returns a list of (cert_bytes, encoding_type, trust) tuples. The encoding_type specifies the encoding of cert_bytes. It is either :const:`x509_asn` for X.509 ASN.1 data or :const:`pkcs_7_asn` for PKCS#7 ASN.1 data."
+msgid "The function returns a list of (cert_bytes, encoding_type) tuples. The encoding_type specifies the encoding of cert_bytes. It is either ``'x509_asn'`` for X.509 ASN.1 data or ``'pkcs_7_asn'`` for PKCS#7 ASN.1 data."
 msgstr "این تابع فهرستی از تاپل‌های (cert_bytes, encoding_type, trust) را برمی‌گرداند. encoding_type کدگذاری cert_bytes را مشخص می‌کند. این مقدار می‌تواند :const:`x509_asn` برای داده‌های X.509 ASN.1 یا :const:`pkcs_7_asn` برای داده‌های PKCS#7 ASN.1 باشد."
 
 msgid "Constants"
@@ -859,8 +879,14 @@ msgstr "رشته‌های نشانی IPv6 دیگر دارای خط جدید در
 msgid "Returns verified certificate chain provided by the other end of the SSL channel as a list of DER-encoded bytes. If certificate verification was disabled method acts the same as :meth:`~SSLSocket.get_unverified_chain`."
 msgstr "زنجیره‌ی گواهی تأییدشده‌ای که از سوی طرف مقابل کانال SSL ارائه شده است را به‌صورت فهرستی از بایت‌های کدگذاری‌شده با DER برمی‌گرداند. اگر تأیید گواهی غیرفعال شده باشد، این متد همانند :meth:`~SSLSocket.get_unverified_chain` عمل می‌کند."
 
+msgid "The verified chain is not stored with a session, so the list is empty when the session is resumed (see :attr:`~SSLSocket.session_reused`)."
+msgstr ""
+
 msgid "Returns raw certificate chain provided by the other end of the SSL channel as a list of DER-encoded bytes."
 msgstr "زنجیره‌ی گواهی خام ارائه‌شده توسط طرف مقابل کانال SSL را به‌صورت فهرستی از بایت‌های کدگذاری‌شده با DER بازمی‌گرداند."
+
+msgid "No certificates are exchanged when a session is resumed (see :attr:`~SSLSocket.session_reused`); the list then holds what was stored with the session, which for a session resumed from a ticket on the server side is the peer's own certificate only."
+msgstr ""
 
 msgid "Returns a three-value tuple containing the name of the cipher being used, the version of the SSL protocol that defines its use, and the number of secret bits being used.  If no connection has been established, returns ``None``."
 msgstr "یک تاپل سه‌مقداری شامل نام رمزنگار استفاده‌شده، نسخه پروتکل SSL که استفاده از آن را تعریف می‌کند، و تعداد بیت‌های محرمانه استفاده‌شده را برمی‌گرداند. اگر هیچ اتصالی برقرار نشده باشد، ``None`` را برمی‌گرداند."
@@ -1142,7 +1168,9 @@ msgstr ""
 msgid "Load a set of default \"certification authority\" (CA) certificates from a filesystem path defined when building the OpenSSL library.  Unfortunately, there's no easy way to know whether this method succeeds: no error is returned if no certificates are to be found.  When the OpenSSL library is provided as part of the operating system, though, it is likely to be configured properly."
 msgstr "بارگذاری مجموعه‌ای از گواهی‌های پیش‌فرض «مرجع صدور گواهی» (CA) از یک مسیر سامانه فایل‌بندی که هنگام ساخت کتابخانه OpenSSL تعریف شده است. متأسفانه، راه آسانی برای اطلاع از موفقیت این متد وجود ندارد: اگر هیچ گواهی‌ای یافت نشود، هیچ خطایی بازگردانده نمی‌شود. با این حال، وقتی کتابخانه OpenSSL به‌عنوان بخشی از سیستم‌عامل ارائه شده باشد، احتمالاً به‌درستی پیکربندی شده است."
 
-msgid "Set the available ciphers for sockets created with this context. It should be a string in the `OpenSSL cipher list format <https://docs.openssl.org/master/man1/ciphers/>`_. If no cipher can be selected (because compile-time options or other configuration forbids use of all the specified ciphers), an :class:`SSLError` will be raised."
+#, fuzzy
+#| msgid "Set the available ciphers for sockets created with this context. It should be a string in the `OpenSSL cipher list format <https://docs.openssl.org/master/man1/ciphers/>`_. If no cipher can be selected (because compile-time options or other configuration forbids use of all the specified ciphers), an :class:`SSLError` will be raised."
+msgid "Set the available ciphers for sockets created with this context. It should be a string in the `OpenSSL cipher list format <https://docs.openssl.org/master/man1/openssl-ciphers/#cipher-list-format>`_. If no cipher can be selected (because compile-time options or other configuration forbids use of all the specified ciphers), an :class:`SSLError` will be raised."
 msgstr "رمزهای در دسترس را برای سوکت‌های ایجادشده با این زمینه تنظیم می‌کند. این باید رشته‌ای در `قالب فهرست رمزها در OpenSSL <https://docs.openssl.org/master/man1/ciphers/>`_ باشد. اگر هیچ رمزی قابل انتخاب نباشد (زیرا گزینه‌های زمان کامپایل یا پیکربندی دیگر استفاده از همه رمزهای مشخص‌شده را ممنوع می‌کند)، یک :class:`SSLError` پرتاب خواهد شد."
 
 msgid "when connected, the :meth:`SSLSocket.cipher` method of SSL sockets will give the currently selected cipher."
@@ -1226,7 +1254,9 @@ msgstr "سوکت پایتون موجود *sock* را می‌پیچد و نمون
 msgid "The parameter ``server_side`` is a boolean which identifies whether server-side or client-side behavior is desired from this socket."
 msgstr "پارامتر ``server_side`` یک بولی است که مشخص می‌کند آیا رفتار سمت سرور یا رفتار سمت کلاینت از این سوکت مورد انتظار است."
 
-msgid "For client-side sockets, the context construction is lazy; if the underlying socket isn't connected yet, the context construction will be performed after :meth:`connect` is called on the socket.  For server-side sockets, if the socket has no remote peer, it is assumed to be a listening socket, and the server-side SSL wrapping is automatically performed on client connections accepted via the :meth:`accept` method. The method may raise :exc:`SSLError`."
+#, fuzzy
+#| msgid "For client-side sockets, the context construction is lazy; if the underlying socket isn't connected yet, the context construction will be performed after :meth:`connect` is called on the socket.  For server-side sockets, if the socket has no remote peer, it is assumed to be a listening socket, and the server-side SSL wrapping is automatically performed on client connections accepted via the :meth:`accept` method. The method may raise :exc:`SSLError`."
+msgid "For client-side sockets, if *sock* is not yet connected, the underlying SSL object is created when :meth:`~socket.socket.connect` is called. For server-side sockets, if the socket has no remote peer, it is assumed to be a listening socket, and the server-side SSL wrapping is automatically performed on client connections accepted via the :meth:`~socket.socket.accept` method. The method may raise :exc:`SSLError`."
 msgstr "برای سوکت‌های سمت کلاینت، ساخت زمینه با تأخیر انجام می‌شود؛ اگر سوکت زیرین هنوز متصل نشده باشد، ساخت زمینه پس از فراخوانی :meth:`connect` روی سوکت انجام خواهد شد.  برای سوکت‌های سمت سرور، اگر سوکت همتای راه دوری نداشته باشد، فرض می‌شود که یک سوکت شنود است، و پیچیدن SSL در سمت سرور به‌طور خودکار روی اتصال‌های کلاینت پذیرفته‌شده از طریق متد :meth:`accept` انجام می‌شود. این متد ممکن است :exc:`SSLError` را پرتاب کند."
 
 msgid "On client connections, the optional parameter *server_hostname* specifies the hostname of the service which we are connecting to.  This allows a single server to host multiple SSL-based services with distinct certificates, quite similarly to HTTP virtual hosts. Specifying *server_hostname* will raise a :exc:`ValueError` if *server_side* is true."
@@ -1375,7 +1405,9 @@ msgstr "احراز هویت TLS-PSK (کلید از پیش اشتراک‌گذا�
 msgid "In general, certificate based authentication should be preferred over this method."
 msgstr "به‌طور کلی، احراز هویت مبتنی بر گواهی باید بر این روش ترجیح داده شود."
 
-msgid "The parameter ``callback`` is a callable object with the signature: ``def callback(hint: str | None) -> tuple[str | None, bytes]``. The ``hint`` parameter is an optional identity hint sent by the server. The return value is a tuple in the form (client-identity, psk). Client-identity is an optional string which may be used by the server to select a corresponding PSK for the client. The string must be less than or equal to ``256`` octets when UTF-8 encoded. PSK is a :term:`bytes-like object` representing the pre-shared key. Return a zero length PSK to reject the connection."
+#, fuzzy
+#| msgid "The parameter ``callback`` is a callable object with the signature: ``def callback(hint: str | None) -> tuple[str | None, bytes]``. The ``hint`` parameter is an optional identity hint sent by the server. The return value is a tuple in the form (client-identity, psk). Client-identity is an optional string which may be used by the server to select a corresponding PSK for the client. The string must be less than or equal to ``256`` octets when UTF-8 encoded. PSK is a :term:`bytes-like object` representing the pre-shared key. Return a zero length PSK to reject the connection."
+msgid "The parameter ``callback`` is a callable object with the signature: ``def callback(hint: str | None) -> tuple[str | None, bytes]``. The ``hint`` parameter is an optional identity hint sent by the server. The return value is a tuple in the form (client-identity, psk). Client-identity is an optional string which may be used by the server to select a corresponding PSK for the client. The string must be less than or equal to ``256`` octets when UTF-8 encoded. PSK is a :term:`bytes-like object` representing the pre-shared key. With TLS 1.2 and earlier, return a zero length PSK to reject the connection."
 msgstr "پارامتر ``callback`` یک شیء فراخوانی‌پذیر با امضای زیر است: ``def callback(hint: str | None) -> tuple[str | None, bytes]``. پارامتر ``hint`` یک راهنمای هویت اختیاری است که توسط سرور ارسال می‌شود. مقدار بازگشتی یک تاپل به‌شکل (client-identity, psk) است. client-identity یک رشته اختیاری است که ممکن است سرور از آن برای انتخاب یک PSK متناظر برای کلاینت استفاده کند. این رشته باید هنگام کدگذاری با UTF-8 کمتر یا مساوی ``256`` هشت‌بیتی باشد. PSK یک :term:`bytes-like object` است که کلید از پیش اشتراک‌گذاری‌شده را نشان می‌دهد. برای رد کردن اتصال، یک PSK با طول صفر برگردانید."
 
 msgid "Setting ``callback`` to :const:`None` removes any existing callback."
@@ -1390,13 +1422,40 @@ msgstr "پارامتر ``hint`` همیشه :const:`None` است."
 msgid "client-identity must be a non-empty string."
 msgstr "client-identity باید یک رشته غیرخالی باشد."
 
+msgid "the PSK is only offered to the server, which may decline it and authenticate with a certificate instead.  That certificate is checked according to :attr:`~SSLContext.verify_mode`, so a client relying on the PSK to authenticate the server should not set it to :const:`CERT_NONE`, or should check :attr:`SSLSocket.session_reused`, which is true if the PSK was used.  A PSK handshake does not need any CA certificates to be loaded when using :const:`CERT_REQUIRED`."
+msgstr ""
+
+msgid "a zero length PSK does not reject the connection, it only means that no PSK is offered.  An exception raised by the callback has the same effect."
+msgstr ""
+
+msgid "the PSK is used with the SHA-256 handshake digest, so a server can only accept it with a cipher suite that uses SHA-256."
+msgstr ""
+
 msgid "Example usage::"
 msgstr "نمونه استفاده::"
 
+#, fuzzy
+#| msgid ""
+#| "context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)\n"
+#| "context.check_hostname = False\n"
+#| "context.verify_mode = ssl.CERT_NONE\n"
+#| "context.maximum_version = ssl.TLSVersion.TLSv1_2\n"
+#| "context.set_ciphers('PSK')\n"
+#| "\n"
+#| "# A simple lambda:\n"
+#| "psk = bytes.fromhex('c0ffee')\n"
+#| "context.set_psk_client_callback(lambda hint: (None, psk))\n"
+#| "\n"
+#| "# A table using the hint from the server:\n"
+#| "psk_table = { 'ServerId_1': bytes.fromhex('c0ffee'),\n"
+#| "              'ServerId_2': bytes.fromhex('facade')\n"
+#| "}\n"
+#| "def callback(hint):\n"
+#| "    return 'ClientId_1', psk_table.get(hint, b'')\n"
+#| "context.set_psk_client_callback(callback)"
 msgid ""
 "context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)\n"
 "context.check_hostname = False\n"
-"context.verify_mode = ssl.CERT_NONE\n"
 "context.maximum_version = ssl.TLSVersion.TLSv1_2\n"
 "context.set_ciphers('PSK')\n"
 "\n"
@@ -1436,14 +1495,24 @@ msgstr "این متد در صورتی که :data:`HAS_PSK` برابر ``False`` 
 msgid "Enables TLS-PSK (pre-shared key) authentication on a server-side connection."
 msgstr "احراز هویت TLS-PSK (کلید از پیش اشتراک‌گذاشته‌شده) را در یک اتصال سمت سرور فعال می‌کند."
 
-msgid "The parameter ``callback`` is a callable object with the signature: ``def callback(identity: str | None) -> bytes``. The ``identity`` parameter is an optional identity sent by the client which can be used to select a corresponding PSK. The return value is a :term:`bytes-like object` representing the pre-shared key. Return a zero length PSK to reject the connection."
+#, fuzzy
+#| msgid "The parameter ``callback`` is a callable object with the signature: ``def callback(identity: str | None) -> bytes``. The ``identity`` parameter is an optional identity sent by the client which can be used to select a corresponding PSK. The return value is a :term:`bytes-like object` representing the pre-shared key. Return a zero length PSK to reject the connection."
+msgid "The parameter ``callback`` is a callable object with the signature: ``def callback(identity: str | None) -> bytes``. The ``identity`` parameter is an optional identity sent by the client which can be used to select a corresponding PSK. The return value is a :term:`bytes-like object` representing the pre-shared key. With TLS 1.2 and earlier, return a zero length PSK to reject the connection."
 msgstr "پارامتر ``callback`` یک شیء فراخوانی‌پذیر با امضای ``def callback(identity: str | None) -> bytes`` است. پارامتر ``identity`` یک هویت اختیاری ارسال‌شده از سوی کلاینت است که می‌توان از آن برای انتخاب یک PSK متناظر استفاده کرد. مقدار بازگشتی یک :term:`bytes-like object` است که کلید از پیش به اشتراک گذاشته‌شده را نشان می‌دهد. برای رد کردن اتصال، یک PSK با طول صفر برگردانید."
 
 msgid "The parameter ``identity_hint`` is an optional identity hint string sent to the client. The string must be less than or equal to ``256`` octets when UTF-8 encoded."
 msgstr "پارامتر ``identity_hint`` یک رشته‌ی راهنمای هویت اختیاری است که به کلاینت ارسال می‌شود. این رشته باید هنگام کدگذاری با UTF-8 کمتر یا مساوی ``256`` هشت‌بیتی باشد."
 
-msgid "When using TLS 1.3 the ``identity_hint`` parameter is not sent to the client."
+#, fuzzy
+#| msgid "When using TLS 1.3 the ``identity_hint`` parameter is not sent to the client."
+msgid "the ``identity_hint`` parameter is not sent to the client."
 msgstr "هنگام استفاده از TLS 1.3، پارامتر ``identity_hint`` به کلاینت ارسال نمی‌شود."
+
+msgid "a zero length PSK, or an exception raised by the callback, only declines the client's PSK.  If a certificate was loaded with :meth:`~SSLContext.load_cert_chain`, the handshake continues with certificate authentication instead of failing, so a server relying on the PSK to authenticate clients should not load one, or should check :attr:`SSLSocket.session_reused`, which is true if the PSK was used."
+msgstr ""
+
+msgid "the PSK can only be accepted with a cipher suite that uses SHA-256. When a certificate is loaded, OpenSSL's default TLS 1.3 cipher suite order selects a SHA-384 suite instead, so the PSK is declined even if it matches."
+msgstr ""
 
 msgid ""
 "context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)\n"
@@ -1764,8 +1833,29 @@ msgstr ""
 msgid "Now the SSL channel is established and the certificate verified, you can proceed to talk with the server::"
 msgstr "اکنون که کانال SSL برقرار شد و گواهی تأیید شد، می‌توانید ارتباط با سرور را آغاز کنید::"
 
+#, fuzzy
+#| msgid ""
+#| ">>> conn.sendall(b\"HEAD / HTTP/1.0\\r\\nHost: linuxfr.org\\r\\n\\r\\n\")\n"
+#| ">>> pprint.pprint(conn.recv(1024).split(b\"\\r\\n\"))\n"
+#| "[b'HTTP/1.1 200 OK',\n"
+#| " b'Date: Sat, 18 Oct 2014 18:27:20 GMT',\n"
+#| " b'Server: nginx',\n"
+#| " b'Content-Type: text/html; charset=utf-8',\n"
+#| " b'X-Frame-Options: SAMEORIGIN',\n"
+#| " b'Content-Length: 45679',\n"
+#| " b'Accept-Ranges: bytes',\n"
+#| " b'Via: 1.1 varnish',\n"
+#| " b'Age: 2188',\n"
+#| " b'X-Served-By: cache-lcy1134-LCY',\n"
+#| " b'X-Cache: HIT',\n"
+#| " b'X-Cache-Hits: 11',\n"
+#| " b'Vary: Cookie',\n"
+#| " b'Strict-Transport-Security: max-age=63072000; includeSubDomains',\n"
+#| " b'Connection: close',\n"
+#| " b'',\n"
+#| " b'']"
 msgid ""
-">>> conn.sendall(b\"HEAD / HTTP/1.0\\r\\nHost: linuxfr.org\\r\\n\\r\\n\")\n"
+">>> conn.sendall(b\"HEAD / HTTP/1.0\\r\\nHost: www.python.org\\r\\n\\r\\n\")\n"
 ">>> pprint.pprint(conn.recv(1024).split(b\"\\r\\n\"))\n"
 "[b'HTTP/1.1 200 OK',\n"
 " b'Date: Sat, 18 Oct 2014 18:27:20 GMT',\n"
@@ -2023,7 +2113,9 @@ msgstr ":meth:`~SSLSocket.version`"
 msgid "When compared to :class:`SSLSocket`, this object lacks the following features:"
 msgstr "در مقایسه با :class:`SSLSocket`، این شیء فاقد ویژگی‌های زیر است:"
 
-msgid "Any form of network IO; ``recv()`` and ``send()`` read and write only to the underlying :class:`MemoryBIO` buffers."
+#, fuzzy
+#| msgid "Any form of network IO; ``recv()`` and ``send()`` read and write only to the underlying :class:`MemoryBIO` buffers."
+msgid "Any form of network IO; ``read()`` and ``write()`` read and write only to the underlying :class:`MemoryBIO` buffers."
 msgstr "هر شکلی از ورودی/خروجی شبکه؛ ``recv()`` و ``send()`` فقط از بافرهای زیربنایی :class:`MemoryBIO` می‌خوانند و در آن‌ها می‌نویسند."
 
 msgid "There is no *do_handshake_on_connect* machinery. You must always manually call :meth:`~SSLSocket.do_handshake` to start the handshake."

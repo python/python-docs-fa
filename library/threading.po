@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 12:56+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-13 16:31+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -41,7 +41,9 @@ msgstr "این ماژول روی WebAssembly کار نمی‌کند یا در د
 msgid "Introduction"
 msgstr "مقدمه"
 
-msgid "The :mod:`!threading` module provides a way to run multiple `threads <https://en.wikipedia.org/wiki/Thread_(computing)>`_ (smaller units of a process) concurrently within a single process. It allows for the creation and management of threads, making it possible to execute tasks in parallel, sharing memory space. Threads are particularly useful when tasks are I/O bound, such as file operations or making network requests, where much of the time is spent waiting for external resources."
+#, fuzzy
+#| msgid "The :mod:`!threading` module provides a way to run multiple `threads <https://en.wikipedia.org/wiki/Thread_(computing)>`_ (smaller units of a process) concurrently within a single process. It allows for the creation and management of threads, making it possible to execute tasks in parallel, sharing memory space. Threads are particularly useful when tasks are I/O bound, such as file operations or making network requests, where much of the time is spent waiting for external resources."
+msgid "The :mod:`!threading` module provides a way to run multiple `threads <https://en.wikipedia.org/wiki/Thread_(computing)>`_ (smaller units of a process) concurrently within a single process. It allows for the creation and management of threads, making it possible to execute tasks in parallel, sharing memory space. Threads are particularly useful when tasks are :term:`I/O-bound`, such as file operations or making network requests, where much of the time is spent waiting for external resources."
 msgstr "ماژول :mod:`!threading` راهی برای اجرای همزمان چندین `نخ <https://fa.wikipedia.org/wiki/ریسمان_(رایانش)>`_ (واحدهای کوچک‌تری از یک فرآیند) در یک فرآیند واحد فراهم می‌کند. این ماژول امکان ایجاد و مدیریت نخ‌ها را فراهم می‌کند و اجرای وظایف را به‌صورت موازی، با اشتراک‌گذاری فضای حافظه، ممکن می‌سازد. نخ‌ها به‌ویژه زمانی مفید هستند که وظایف محدود به I/O باشند، مانند عملیات پرونده یا ارسال درخواست‌های شبکه، که بخش زیادی از زمان صرف انتظار برای منابع خارجی می‌شود."
 
 msgid "A typical use case for :mod:`!threading` includes managing a pool of worker threads that can process multiple tasks concurrently.  Here's a basic example of creating and starting threads using :class:`~threading.Thread`::"
@@ -127,7 +129,9 @@ msgstr "در CPython، به دلیل :term:`قفل مفسر سراسری <global
 msgid "GIL and performance considerations"
 msgstr "ملاحظات GIL و کارایی"
 
-msgid "Unlike the :mod:`multiprocessing` module, which uses separate processes to bypass the :term:`global interpreter lock` (GIL), the threading module operates within a single process, meaning that all threads share the same memory space. However, the GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. Despite this, threads remain a useful tool for achieving concurrency in many scenarios."
+#, fuzzy
+#| msgid "Unlike the :mod:`multiprocessing` module, which uses separate processes to bypass the :term:`global interpreter lock` (GIL), the threading module operates within a single process, meaning that all threads share the same memory space. However, the GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. Despite this, threads remain a useful tool for achieving concurrency in many scenarios."
+msgid "Unlike the :mod:`multiprocessing` module, which uses separate processes to bypass the :term:`global interpreter lock` (GIL), the threading module operates within a single process, meaning that all threads share the same memory space. However, the GIL limits the performance gains of threading when it comes to :term:`CPU-bound` tasks, as only one thread can execute Python bytecode at a time. Despite this, threads remain a useful tool for achieving concurrency in many scenarios."
 msgstr "برخلاف ماژول :mod:`multiprocessing`، که از فرآیندهای جداگانه برای دور زدن :term:`global interpreter lock` (GIL) استفاده می‌کند، ماژول threading در یک فرآیند واحد کار می‌کند، به این معنا که همه نخ‌ها فضای حافظه یکسانی را به اشتراک می‌گذارند. با این حال، GIL بهبود عملکرد حاصل از نخ‌بندی را در وظایف محدود به CPU محدود می‌کند، زیرا در هر لحظه تنها یک نخ می‌تواند بایت‌کد پایتون را اجرا کند. با وجود این، نخ‌ها همچنان ابزاری مفید برای دستیابی به هم‌روندی در بسیاری از سناریوها هستند."
 
 msgid "As of Python 3.13, :term:`free-threaded <free threading>` builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see :pep:`703`)."
@@ -707,13 +711,17 @@ msgstr "اشیای RLock"
 msgid "A reentrant lock is a synchronization primitive that may be acquired multiple times by the same thread.  Internally, it uses the concepts of \"owning thread\" and \"recursion level\" in addition to the locked/unlocked state used by primitive locks.  In the locked state, some thread owns the lock; in the unlocked state, no thread owns it."
 msgstr "قفل بازورودپذیر (reentrant lock) یک سازوکار اولیه‌ی همگام‌سازی است که یک نخ یکسان می‌تواند آن را چندین بار کسب کند. از نظر داخلی، این قفل علاوه بر وضعیت قفل‌شده/قفل‌نشده‌ی استفاده‌شده در قفل‌های اولیه، از مفاهیم «نخ مالک» و «سطح بازگشت» استفاده می‌کند. در وضعیت قفل‌شده، نخی مالک قفل است؛ در وضعیت قفل‌نشده، هیچ نخی مالک آن نیست."
 
-msgid "Threads call a lock's :meth:`~RLock.acquire` method to lock it, and its :meth:`~Lock.release` method to unlock it."
+#, fuzzy
+#| msgid "Threads call a lock's :meth:`~RLock.acquire` method to lock it, and its :meth:`~Lock.release` method to unlock it."
+msgid "Threads call a lock's :meth:`~RLock.acquire` method to lock it, and its :meth:`~RLock.release` method to unlock it."
 msgstr "نخ‌ها برای قفل کردن یک قفل، متد :meth:`~RLock.acquire` آن و برای باز کردن قفل آن، متد :meth:`~Lock.release` آن را فراخوانی می‌کنند."
 
 msgid "Reentrant locks support the :ref:`context management protocol <with-locks>`, so it is recommended to use :keyword:`with` instead of manually calling :meth:`~RLock.acquire` and :meth:`~RLock.release` to handle acquiring and releasing the lock for a block of code."
 msgstr "قفل‌های بازورودپذیر از :ref:`پروتکل مدیریت زمینه <with-locks>` پشتیبانی می‌کنند، بنابراین توصیه می‌شود به‌جای فراخوانی دستی :meth:`~RLock.acquire` و :meth:`~RLock.release` برای مدیریت کسب و آزادسازی قفل در یک بلوک کد، از :keyword:`with` استفاده کنید."
 
-msgid "RLock's :meth:`~RLock.acquire`/:meth:`~RLock.release` call pairs may be nested, unlike Lock's :meth:`~Lock.acquire`/:meth:`~Lock.release`. Only the final :meth:`~RLock.release` (the :meth:`~Lock.release` of the outermost pair) resets the lock to an unlocked state and allows another thread blocked in :meth:`~RLock.acquire` to proceed."
+#, fuzzy
+#| msgid "RLock's :meth:`~RLock.acquire`/:meth:`~RLock.release` call pairs may be nested, unlike Lock's :meth:`~Lock.acquire`/:meth:`~Lock.release`. Only the final :meth:`~RLock.release` (the :meth:`~Lock.release` of the outermost pair) resets the lock to an unlocked state and allows another thread blocked in :meth:`~RLock.acquire` to proceed."
+msgid "RLock's :meth:`~RLock.acquire`/:meth:`~RLock.release` call pairs may be nested, unlike Lock's :meth:`~Lock.acquire`/:meth:`~Lock.release`. Only the final :meth:`~RLock.release` (the :meth:`~RLock.release` of the outermost pair) resets the lock to an unlocked state and allows another thread blocked in :meth:`~RLock.acquire` to proceed."
 msgstr "جفت‌های فراخوانی :meth:`~RLock.acquire`/:meth:`~RLock.release` در RLock می‌توانند تودرتو باشند، برخلاف :meth:`~Lock.acquire`/:meth:`~Lock.release` در Lock. تنها آخرین :meth:`~RLock.release` (یعنی :meth:`~Lock.release` از بیرونی‌ترین جفت) قفل را به وضعیت قفل‌نشده بازنشانی می‌کند و به نخ دیگری که در :meth:`~RLock.acquire` مسدود شده است اجازه می‌دهد ادامه دهد."
 
 msgid ":meth:`~RLock.acquire`/:meth:`~RLock.release` must be used in pairs: each acquire must have a release in the thread that has acquired the lock. Failing to call release as many times the lock has been acquired can lead to deadlock."

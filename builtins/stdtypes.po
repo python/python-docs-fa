@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 11:59+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-21 13:27+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: none\n"
@@ -378,7 +378,9 @@ msgstr "برای فهرست کامل نقطه‌های کد دارای ویژگ�
 msgid "All :class:`numbers.Real` types (:class:`int` and :class:`float`) also include the following operations:"
 msgstr "همه‌ی انواع :class:`numbers.Real` (:class:`int` و :class:`float`) همچنین عملیات زیر را نیز شامل می‌شوند:"
 
-msgid ":func:`math.trunc(\\ x) <math.trunc>`"
+#, fuzzy
+#| msgid ":func:`math.trunc(\\ x) <math.trunc>`"
+msgid ":func:`math.trunc( x) <math.trunc>`"
 msgstr ":func:`math.trunc(\\ x) <math.trunc>`"
 
 msgid "*x* truncated to :class:`~numbers.Integral`"
@@ -390,7 +392,9 @@ msgstr ":func:`round(x[, n]) <round>`"
 msgid "*x* rounded to *n* digits, rounding half to even. If *n* is omitted, it defaults to 0."
 msgstr "*x* گرد شده به *n* رقم، با گرد کردن نیم به زوج. اگر *n* حذف شود، به طور پیش‌فرض ۰ است."
 
-msgid ":func:`math.floor(\\ x) <math.floor>`"
+#, fuzzy
+#| msgid ":func:`math.floor(\\ x) <math.floor>`"
+msgid ":func:`math.floor( x) <math.floor>`"
 msgstr ":func:`math.floor(\\ x) <math.floor>`"
 
 msgid "the greatest :class:`~numbers.Integral` <= *x*"
@@ -1776,8 +1780,20 @@ msgstr "رشته‌ها همچنین از دو سبک قالب‌بندی رشت
 msgid "The :ref:`textservices` section of the standard library covers a number of other modules that provide various text related utilities (including regular expression support in the :mod:`re` module)."
 msgstr "بخش :ref:`textservices` کتابخانه استاندارد، تعدادی ماژول دیگر را پوشش می‌دهد که ابزارهای گوناگون مرتبط با متن را فراهم می‌کنند (از جمله پشتیبانی از عبارت‌های باقاعده در ماژول :mod:`re`)."
 
-msgid "Return a copy of the string with its first character capitalized and the rest lowercased."
+#, fuzzy
+#| msgid "Return a copy of the string with its first character capitalized and the rest lowercased."
+msgid "Return a copy of the string with its first character capitalized and the rest lowercased. For example:"
 msgstr "یک نسخه از رشته را برمی‌گرداند که در آن نویسه نخست به حرف بزرگ و بقیه نویسه‌ها به حروف کوچک تبدیل شده‌اند."
+
+msgid ""
+">>> 'PYTHON IS AMAZING'.capitalize()\n"
+"'Python is amazing'\n"
+">>> 'ǋemačka starts With a non-ASCII digraph'.capitalize()\n"
+"'ǋemačka starts with a non-ascii digraph'"
+msgstr ""
+
+msgid "See also :meth:`title`."
+msgstr "همچنین ببینید :meth:`title`."
 
 msgid "The first character is now put into titlecase rather than uppercase. This means that characters like digraphs will only have their first letter capitalized, instead of the full character."
 msgstr "اکنون نویسه‌ی نخست به‌جای حالت بزرگ (uppercase)، در حالت نگارش عنوان‌نویسی (titlecase) قرار می‌گیرد. این بدان معناست که نویسه‌هایی مانند دیگراف‌ها (digraphs) تنها حرف نخست آن‌ها بزرگ‌نویسی می‌شود، نه تمام نویسه."
@@ -1952,16 +1968,26 @@ msgstr ""
 ">>> 'Py' in 'Python'\n"
 "True"
 
-msgid "Perform a string formatting operation.  The string on which this method is called can contain literal text or replacement fields delimited by braces ``{}``.  Each replacement field contains either the numeric index of a positional argument, or the name of a keyword argument.  Returns a copy of the string where each replacement field is replaced with the string value of the corresponding argument. For example:"
+#, fuzzy
+#| msgid "Perform a string formatting operation.  The string on which this method is called can contain literal text or replacement fields delimited by braces ``{}``.  Each replacement field contains either the numeric index of a positional argument, or the name of a keyword argument.  Returns a copy of the string where each replacement field is replaced with the string value of the corresponding argument. For example:"
+msgid "Perform a string formatting operation.  The string on which this method is called can contain literal text or replacement fields delimited by braces ``{}``.  Each replacement field refers to a positional argument (numbered explicitly or automatically) or a keyword argument.  Returns a copy of the string where each replacement field is replaced with the string value of the corresponding argument. For example:"
 msgstr "عملیات قالب‌بندی رشته را انجام می‌دهد. رشته‌ای که این متد روی آن فراخوانی می‌شود می‌تواند شامل متن لفظی یا فیلدهای جایگزینی باشد که با آکولادها ``{}`` محصور شده‌اند. هر فیلد جایگزینی یا شامل اندیس عددی یک آرگومان جایگاهی است، یا نام یک آرگومان کلیدواژه‌ای. نسخه‌ای از رشته را بازمی‌گرداند که در آن هر فیلد جایگزینی با مقدار رشته‌ای آرگومان متناظر جایگزین شده است. برای مثال:"
 
+#, fuzzy
+#| msgid ""
+#| ">>> \"The sum of 1 + 2 is {0}\".format(1+2)\n"
+#| "'The sum of 1 + 2 is 3'\n"
+#| ">>> \"The sum of {a} + {b} is {answer}\".format(answer=1+2, a=1, b=2)\n"
+#| "'The sum of 1 + 2 is 3'\n"
+#| ">>> \"{1} expects the {0} Inquisition!\".format(\"Spanish\", \"Nobody\")\n"
+#| "'Nobody expects the Spanish Inquisition!'"
 msgid ""
-">>> \"The sum of 1 + 2 is {0}\".format(1+2)\n"
-"'The sum of 1 + 2 is 3'\n"
-">>> \"The sum of {a} + {b} is {answer}\".format(answer=1+2, a=1, b=2)\n"
+">>> \"The sum of {} + {} is {}\".format(1, 2, 1+2)\n"
 "'The sum of 1 + 2 is 3'\n"
 ">>> \"{1} expects the {0} Inquisition!\".format(\"Spanish\", \"Nobody\")\n"
-"'Nobody expects the Spanish Inquisition!'"
+"'Nobody expects the Spanish Inquisition!'\n"
+">>> \"The sum of {a} + {b} is {answer}\".format(answer=1+2, a=1, b=2)\n"
+"'The sum of 1 + 2 is 3'"
 msgstr ""
 ">>> \"The sum of 1 + 2 is {0}\".format(1+2)\n"
 "'The sum of 1 + 2 is 3'\n"
@@ -2137,6 +2163,42 @@ msgstr ""
 msgid "Return ``True`` if all cased characters [4]_ in the string are lowercase and there is at least one cased character, ``False`` otherwise."
 msgstr "اگر همه‌ی نویسه‌های دارای حالت [4]_ درون رشته کوچک باشند و دست‌کم یک نویسه‌ی دارای حالت وجود داشته باشد، ``True`` بازگردانده می‌شود؛ در غیر این صورت ``False``."
 
+#, fuzzy
+#| msgid ""
+#| ">>> 'abc123'.isalnum()\n"
+#| "True\n"
+#| ">>> 'abc123!@#'.isalnum()\n"
+#| "False\n"
+#| ">>> ''.isalnum()\n"
+#| "False\n"
+#| ">>> ' '.isalnum()\n"
+#| "False"
+msgid ""
+">>> 'banana'.islower()\n"
+"True\n"
+">>> 'BANANA'.islower()\n"
+"False\n"
+">>> 'baNana'.islower()\n"
+"False\n"
+">>> ' '.islower()\n"
+"False\n"
+">>> ''.islower()\n"
+"False"
+msgstr ""
+">>> 'abc123'.isalnum()\n"
+"True\n"
+">>> 'abc123!@#'.isalnum()\n"
+"False\n"
+">>> ''.isalnum()\n"
+"False\n"
+">>> ' '.isalnum()\n"
+"False"
+
+#, fuzzy
+#| msgid "See also :meth:`index` and :meth:`find`."
+msgid "See also :meth:`isupper` and :meth:`lower`."
+msgstr "همچنین ببینید :meth:`index` و :meth:`find`."
+
 msgid "Return ``True`` if all characters in the string are numeric characters, and there is at least one character, ``False`` otherwise. Numeric characters include digit characters, and all characters that have the Unicode numeric value property, e.g. U+2155, VULGAR FRACTION ONE FIFTH.  Formally, numeric characters are those with the property value Numeric_Type=Digit, Numeric_Type=Decimal or Numeric_Type=Numeric. For example:"
 msgstr "اگر همه‌ی نویسه‌های رشته نویسه‌های عددی باشند و حداقل یک نویسه وجود داشته باشد، ``True`` و در غیر این صورت ``False`` بازگردانده می‌شود. نویسه‌های عددی شامل نویسه‌های رقم و همه‌ی نویسه‌هایی هستند که ویژگی مقدار عددی یونیکد را دارند، مانند U+2155، VULGAR FRACTION ONE FIFTH. به‌طور رسمی، نویسه‌های عددی نویسه‌هایی هستند که مقدار ویژگی آن‌ها Numeric_Type=Digit، Numeric_Type=Decimal یا Numeric_Type=Numeric باشد. برای مثال:"
 
@@ -2231,11 +2293,44 @@ msgstr ""
 ">>> 'SPAM, SPAM, SPAM'.istitle()\n"
 "False"
 
-msgid "See also :meth:`title`."
-msgstr "همچنین ببینید :meth:`title`."
-
 msgid "Return ``True`` if all cased characters [4]_ in the string are uppercase and there is at least one cased character, ``False`` otherwise."
 msgstr "اگر همه‌ی نویسه‌های دارای حالت (cased) [4]_ درون رشته به شکل حروف بزرگ باشند و دست‌کم یک نویسه‌ی دارای حالت وجود داشته باشد، ``True`` و در غیر این صورت ``False`` برمی‌گرداند."
+
+#, fuzzy
+#| msgid ""
+#| ">>> 'abc123'.isalnum()\n"
+#| "True\n"
+#| ">>> 'abc123!@#'.isalnum()\n"
+#| "False\n"
+#| ">>> ''.isalnum()\n"
+#| "False\n"
+#| ">>> ' '.isalnum()\n"
+#| "False"
+msgid ""
+">>> 'BANANA'.isupper()\n"
+"True\n"
+">>> 'banana'.isupper()\n"
+"False\n"
+">>> 'baNana'.isupper()\n"
+"False\n"
+">>> ' '.isupper()\n"
+"False\n"
+">>> ''.isupper()\n"
+"False"
+msgstr ""
+">>> 'abc123'.isalnum()\n"
+"True\n"
+">>> 'abc123!@#'.isalnum()\n"
+"False\n"
+">>> ''.isalnum()\n"
+"False\n"
+">>> ' '.isalnum()\n"
+"False"
+
+#, fuzzy
+#| msgid "See also :meth:`str.lower` and :meth:`str.upper`."
+msgid "See also :meth:`islower` and :meth:`upper`."
+msgstr "همچنین :meth:`str.lower` و :meth:`str.upper` را ببینید."
 
 msgid "Return a string which is the concatenation of the strings in *iterable*. A :exc:`TypeError` will be raised if there are any non-string values in *iterable*, including :class:`bytes` objects.  The separator between elements is the string providing this method. For example:"
 msgstr "رشته‌ای را بازمی‌گرداند که حاصل الحاق رشته‌های موجود در *iterable* است. اگر در *iterable* مقدارهای غیر رشته‌ای وجود داشته باشد، از جمله شیءهای :class:`bytes`، استثنای :exc:`TypeError` پرتاب می‌شود. جداکننده‌ی میان المان‌ها، رشته‌ای است که این متد را فراهم می‌کند. برای مثال:"
@@ -2284,6 +2379,19 @@ msgid ""
 msgstr ""
 ">>> 'Lower Method Example'.lower()\n"
 "'lower method example'"
+
+#, fuzzy
+#| msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase.  Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains uncased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but e.g. \"Lt\" (Letter, titlecase)."
+msgid "Note that ``s.lower().islower()`` might be ``False`` if ``s`` contains uncased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but for instance \"Lt\" (Letter, titlecase)."
+msgstr "یک کپی از رشته را برمی‌گرداند که در آن تمام نویسه‌های دارای حالت [4]_ به حروف بزرگ تبدیل شده‌اند. توجه داشته باشید که ``s.upper().isupper()`` ممکن است ``False`` باشد اگر ``s`` حاوی نویسه‌های بدون حالت باشد یا اگر دسته یونیکد نویسه‌های حاصل \"Lu\" (حرف، بزرگ) نباشد، بلکه برای مثال \"Lt\" (حرف، حالت عنوان) باشد."
+
+msgid "For example, see the word \"Python\" written in Punjabi:"
+msgstr ""
+
+msgid ""
+">>> 'ازگر'.lower().islower()\n"
+"False"
+msgstr ""
 
 msgid "The lowercasing algorithm used is `described in section 3.13 'Default Case Folding' of the Unicode Standard <https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/#G33992>`__."
 msgstr "الگوریتم حروف‌کوچک‌سازی استفاده‌شده، `در بخش ۳٫۱۳ با عنوان «تاشدگی پیش‌فرض» (Default Case Folding) از استاندارد یونیکد توصیف شده است <https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/#G33992>`__."
@@ -2823,8 +2931,10 @@ msgstr ""
 ">>> titlecase(\"they're bill's friends.\")\n"
 "\"They're Bill's Friends.\""
 
-msgid "See also :meth:`istitle`."
-msgstr "همچنین ببینید :meth:`istitle`."
+#, fuzzy
+#| msgid "See also :meth:`ljust` and :meth:`zfill`."
+msgid "See also :meth:`istitle` and :meth:`capitalize`."
+msgstr "همچنین ببینید :meth:`ljust` و :meth:`zfill`."
 
 msgid "Return a copy of the string in which each character has been mapped through the given translation table.  The table must be an object that implements indexing via :meth:`~object.__getitem__`, typically a :term:`mapping` or :term:`sequence`.  When indexed by a Unicode ordinal (an integer), the table object can do any of the following: return a Unicode ordinal or a string, to map the character to one or more other characters; return ``None``, to delete the character from the return string; or raise a :exc:`LookupError` exception, to map the character to itself."
 msgstr "نسخه‌ای از رشته را برمی‌گرداند که در آن هر نویسه از طریق جدول ترجمه‌ی داده‌شده نگاشت شده است. جدول باید یک شیء باشد که اندیس‌دهی از طریق :meth:`~object.__getitem__` را پیاده‌سازی می‌کند، معمولاً یک :term:`نگاشت <mapping>` یا :term:`دنباله <sequence>`. هنگامی که شیء جدول با یک عدد ترتیبی یونیکد (یک عدد صحیح) اندیس‌دهی شود، می‌تواند هر یک از کارهای زیر را انجام دهد: برگرداندن یک عدد ترتیبی یونیکد یا یک رشته، برای نگاشت نویسه به یک یا چند نویسه دیگر؛ برگرداندن ``None``، برای حذف نویسه از رشته برگشتی؛ یا پرتاب استثنای :exc:`LookupError`، برای نگاشت نویسه به خودش."
@@ -2835,8 +2945,25 @@ msgstr "می‌توانید از :meth:`str.maketrans` برای ایجاد یک 
 msgid "See also the :mod:`codecs` module for a more flexible approach to custom character mappings."
 msgstr "برای رویکردی انعطاف‌پذیرتر به نگاشت‌های سفارشی نویسه‌ها، ماژول :mod:`codecs` را نیز ببینید."
 
-msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase.  Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains uncased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but e.g. \"Lt\" (Letter, titlecase)."
+#, fuzzy
+#| msgid "Return a copy of the string with all the cased characters [4]_ converted to lowercase. For example:"
+msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase."
+msgstr "یک نسخه از رشته را برمی‌گرداند که تمام نویسه‌های دارای حالت (cased) [4]_ آن به حروف کوچک تبدیل شده‌اند. برای مثال:"
+
+msgid ""
+">>> 'Upper Method Example'.upper()\n"
+"'UPPER METHOD EXAMPLE'"
+msgstr ""
+
+#, fuzzy
+#| msgid "Return a copy of the string with all the cased characters [4]_ converted to uppercase.  Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains uncased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but e.g. \"Lt\" (Letter, titlecase)."
+msgid "Note that ``s.upper().isupper()`` might be ``False`` if ``s`` contains no cased characters or if the Unicode category of the resulting character(s) is not \"Lu\" (Letter, uppercase), but for instance \"Lt\" (Letter, titlecase)."
 msgstr "یک کپی از رشته را برمی‌گرداند که در آن تمام نویسه‌های دارای حالت [4]_ به حروف بزرگ تبدیل شده‌اند. توجه داشته باشید که ``s.upper().isupper()`` ممکن است ``False`` باشد اگر ``s`` حاوی نویسه‌های بدون حالت باشد یا اگر دسته یونیکد نویسه‌های حاصل \"Lu\" (حرف، بزرگ) نباشد، بلکه برای مثال \"Lt\" (حرف، حالت عنوان) باشد."
+
+msgid ""
+">>> 'ازگر'.upper().isupper()\n"
+"False"
+msgstr ""
 
 msgid "The uppercasing algorithm used is `described in section 3.13 'Default Case Folding' of the Unicode Standard <https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/#G33992>`__."
 msgstr "الگوریتم تبدیل به حروف بزرگ استفاده‌شده `در بخش ۳.۱۳ «Default Case Folding» از استاندارد یونیکد توضیح داده شده است <https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/#G33992>`__."
@@ -3220,7 +3347,9 @@ msgstr "``'%'``"
 msgid "No argument is converted, results in a ``'%'`` character in the result."
 msgstr "هیچ آرگومانی تبدیل نمی‌شود و یک نویسه ``'%'`` در نتیجه ایجاد می‌شود."
 
-msgid "For floating-point formats, the result should be correctly rounded to a given precision ``p`` of digits after the decimal point.  The rounding mode matches that of the :func:`round` builtin."
+#, fuzzy
+#| msgid "For floating-point formats, the result should be correctly rounded to a given precision ``p`` of digits after the decimal point.  The rounding mode matches that of the :func:`round` builtin."
+msgid "For floating-point formats, the result should be correctly rounded to the specified precision.  The rounding mode matches that of the :func:`round` builtin."
 msgstr "برای قالب‌های ممیز شناور، نتیجه باید به‌درستی تا دقت ``p`` رقم پس از نقطه اعشار گرد شود. حالت گرد کردن مطابق با تابع توکار :func:`round` است."
 
 msgid "The alternate form causes a leading octal specifier (``'0o'``) to be inserted before the first digit."
@@ -3385,7 +3514,9 @@ msgstr "اندازه‌ی :class:`bytearray` را تغییر دهید تا حا�
 msgid "If the :class:`bytearray` needs to shrink, bytes beyond *size* are truncated."
 msgstr "اگر :class:`bytearray` نیاز به کوچک‌شدن داشته باشد، بایت‌های فراتر از *size* بریده می‌شوند."
 
-msgid "If the :class:`bytearray` needs to grow, all new bytes, those beyond *size*, will be set to null bytes."
+#, fuzzy
+#| msgid "If the :class:`bytearray` needs to grow, all new bytes, those beyond *size*, will be set to null bytes."
+msgid "If the :class:`bytearray` needs to grow, all new bytes will be set to null bytes."
 msgstr "اگر نیاز باشد :class:`bytearray` بزرگ‌تر شود، تمام بایت‌های جدید، یعنی آن‌هایی که فراتر از *size* هستند، به بایت‌های null تنظیم خواهند شد."
 
 msgid "This is equivalent to:"
@@ -4768,7 +4899,9 @@ msgstr "تمام عناصر را از مجموعه حذف می‌کند."
 msgid "Note, the non-operator versions of the :meth:`~set.update`, :meth:`~set.intersection_update`, :meth:`~set.difference_update`, and :meth:`~set.symmetric_difference_update` methods will accept any iterable as an argument."
 msgstr "توجه داشته باشید که نسخه‌های غیرعملگری متدهای :meth:`~set.update`، :meth:`~set.intersection_update`، :meth:`~set.difference_update` و :meth:`~set.symmetric_difference_update` هر پیمایش‌پذیری را به‌عنوان آرگومان می‌پذیرند."
 
-msgid "Note, the *elem* argument to the :meth:`~object.__contains__`, :meth:`~set.remove`, and :meth:`~set.discard` methods may be a set.  To support searching for an equivalent frozenset, a temporary one is created from *elem*."
+#, fuzzy
+#| msgid "Note, the *elem* argument to the :meth:`~object.__contains__`, :meth:`~set.remove`, and :meth:`~set.discard` methods may be a set.  To support searching for an equivalent frozenset, a temporary one is created from *elem*."
+msgid "Note, the *elem* argument to the :meth:`~object.__contains__`, :meth:`~set.remove`, and :meth:`~set.discard` methods may be a set.  In this case, an equivalent frozenset is searched for."
 msgstr "توجه داشته باشید که آرگومان *elem* در متدهای :meth:`~object.__contains__`، :meth:`~set.remove` و :meth:`~set.discard` می‌تواند یک مجموعه باشد. برای پشتیبانی از جست‌وجوی یک frozenset معادل، یک frozenset موقت از *elem* ایجاد می‌شود."
 
 msgid "For detailed information on thread-safety guarantees for :class:`set` objects, see :ref:`thread-safety-set`."
@@ -4795,7 +4928,9 @@ msgstr "دیکشنری‌ها را می‌توان به چند روش ایجاد
 msgid "Use a comma-separated list of ``key: value`` pairs within braces: ``{'jack': 4098, 'sjoerd': 4127}`` or ``{4098: 'jack', 4127: 'sjoerd'}``"
 msgstr "از یک فهرست جداشده با کاما از جفت‌های ``key: value`` درون آکولاد استفاده کنید: ``{'jack': 4098, 'sjoerd': 4127}`` یا ``{4098: 'jack', 4127: 'sjoerd'}``"
 
-msgid "Use a dict comprehension: ``{}``, ``{x: x ** 2 for x in range(10)}``"
+#, fuzzy
+#| msgid "Use a dict comprehension: ``{}``, ``{x: x ** 2 for x in range(10)}``"
+msgid "Use a dict comprehension: ``{x: x ** 2 for x in range(10)}``"
 msgstr "از یک درک دیکشنری استفاده کنید: ``{}``، ``{x: x ** 2 for x in range(10)}``"
 
 msgid "Use the type constructor: ``dict()``, ``dict([('foo', 100), ('bar', 200)])``, ``dict(foo=100, bar=200)``"
@@ -4976,7 +5111,9 @@ msgstr ":meth:`update` یا شیء دیگری با متد ``keys()`` را می�
 msgid "Return a new view of the dictionary's values.  See the :ref:`documentation of view objects <dict-views>`."
 msgstr "یک نمای جدید (view) از مقادیر دیکشنری برمی‌گرداند. به :ref:`مستندات اشیای view <dict-views>` مراجعه کنید."
 
-msgid "An equality comparison between one ``dict.values()`` view and another will always return ``False``. This also applies when comparing ``dict.values()`` to itself::"
+#, fuzzy
+#| msgid "An equality comparison between one ``dict.values()`` view and another will always return ``False``. This also applies when comparing ``dict.values()`` to itself::"
+msgid "An equality comparison between two distinct ``dict.values()`` views will always return ``False``, even for views of the same dictionary::"
 msgstr "مقایسه‌ی برابری میان یک نمای ``dict.values()`` و نمای دیگر، همیشه ``False`` را برمی‌گرداند. این موضوع هنگام مقایسه‌ی ``dict.values()`` با خودش نیز صدق می‌کند::"
 
 msgid ""
@@ -5684,7 +5821,9 @@ msgstr ""
 "  File \"<stdin>\", line 1, in <module>\n"
 "TypeError: cannot create 'typing.Union' instances"
 
-msgid "The :meth:`!__or__` method for type objects was added to support the syntax ``X | Y``.  If a metaclass implements :meth:`!__or__`, the Union may override it:"
+#, fuzzy
+#| msgid "The :meth:`!__or__` method for type objects was added to support the syntax ``X | Y``.  If a metaclass implements :meth:`!__or__`, the Union may override it:"
+msgid "The :meth:`!__or__` method for type objects was added to support the syntax ``X | Y``.  If a metaclass implements :meth:`!__or__`, it may override the default behavior of creating a union:"
 msgstr "متد :meth:`!__or__` برای اشیای نوع افزوده شد تا از سینتکس ``X | Y`` پشتیبانی کند. اگر یک فراکلاس :meth:`!__or__` را پیاده‌سازی کند، ممکن است Union آن را بازنویسی کند:"
 
 msgid ""
@@ -5901,10 +6040,14 @@ msgstr ":ref:`پارامترهای نوع <type-params>` کلاس‌ها، تو�
 msgid "Integer string conversion length limitation"
 msgstr "محدودیت طول تبدیل عدد صحیح به رشته"
 
-msgid "CPython has a global limit for converting between :class:`int` and :class:`str` to mitigate denial of service attacks. This limit *only* applies to decimal or other non-power-of-two number bases. Hexadecimal, octal, and binary conversions are unlimited. The limit can be configured."
+#, fuzzy
+#| msgid "CPython has a global limit for converting between :class:`int` and :class:`str` to mitigate denial of service attacks. This limit *only* applies to decimal or other non-power-of-two number bases. Hexadecimal, octal, and binary conversions are unlimited. The limit can be configured."
+msgid "Python has a global limit for converting between :class:`int` and :class:`str` to mitigate denial of service attacks. This limit *only* applies to decimal or other non-power-of-two number bases. Hexadecimal, octal, and binary conversions are unlimited. The limit :ref:`can be configured <configuring-the-intlen-limit>`."
 msgstr "CPython یک محدودیت سراسری برای تبدیل بین :class:`int` و :class:`str` برای کاهش اثر حملات منع سرویس دارد. این محدودیت *فقط* در مورد مبنای ده یا سایر مبناهای عددی غیر از توان ۲ اعمال می‌شود. تبدیل‌های مبنای شانزده، مبنای هشت و مبنای دو نامحدود هستند. این محدودیت قابل پیکربندی است."
 
-msgid "The :class:`int` type in CPython is an arbitrary length number stored in binary form (commonly known as a \"bignum\"). There exists no algorithm that can convert a string to a binary integer or a binary integer to a string in linear time, *unless* the base is a power of 2. Even the best known algorithms for base 10 have sub-quadratic complexity. Converting a large value such as ``int('1' * 500_000)`` can take over a second on a fast CPU."
+#, fuzzy
+#| msgid "The :class:`int` type in CPython is an arbitrary length number stored in binary form (commonly known as a \"bignum\"). There exists no algorithm that can convert a string to a binary integer or a binary integer to a string in linear time, *unless* the base is a power of 2. Even the best known algorithms for base 10 have sub-quadratic complexity. Converting a large value such as ``int('1' * 500_000)`` can take over a second on a fast CPU."
+msgid "The :class:`int` type in CPython is an arbitrary length number stored in binary form (commonly known as a \"bignum\").  CPython's algorithms can't convert a string to a binary integer or a binary integer to a string in quasilinear time, *unless* the base is a power of 2."
 msgstr "نوع :class:`int` در CPython عددی با طول دلخواه است که به صورت دودویی ذخیره می‌شود (و معمولاً با نام «bignum» شناخته می‌شود). هیچ الگوریتمی وجود ندارد که بتواند یک رشته را به یک عدد صحیح دودویی یا یک عدد صحیح دودویی را به یک رشته در زمان خطی تبدیل کند، *مگر اینکه* پایه توانی از ۲ باشد. حتی بهترین الگوریتم‌های شناخته‌شده برای پایه‌ی ۱۰ نیز پیچیدگی کمتر از درجه‌ی دو دارند. تبدیل یک مقدار بزرگ مانند ``int('1' * 500_000)`` می‌تواند بیش از یک ثانیه روی یک پردازنده سریع زمان ببرد."
 
 msgid "Limiting conversion size offers a practical way to avoid :cve:`2020-10735`."
@@ -5913,12 +6056,34 @@ msgstr "محدود کردن اندازه‌ی تبدیل، راهی عملی ب�
 msgid "The limit is applied to the number of digit characters in the input or output string when a non-linear conversion algorithm would be involved.  Underscores and the sign are not counted towards the limit."
 msgstr "این محدودیت زمانی به تعداد نویسه‌های رقمی در رشته ورودی یا خروجی اعمال می‌شود که یک الگوریتم تبدیل غیرخطی دخیل باشد. زیرسطرها و علامت، در این محدودیت به‌حساب نمی‌آیند."
 
+msgid "For integer to string conversions, the check is based on a lower bound of the result size, so the result may slightly exceed the limit."
+msgstr ""
+
 msgid "When an operation would exceed the limit, a :exc:`ValueError` is raised:"
 msgstr "هنگامی که یک عملیات از حد مجاز فراتر رود، :exc:`ValueError` پرتاب می‌شود:"
 
+#, fuzzy
+#| msgid ""
+#| ">>> import sys\n"
+#| ">>> sys.set_int_max_str_digits(4300)  # Illustrative, this is the default.\n"
+#| ">>> _ = int('2' * 5432)\n"
+#| "Traceback (most recent call last):\n"
+#| "...\n"
+#| "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5432 digits; use sys.set_int_max_str_digits() to increase the limit\n"
+#| ">>> i = int('2' * 4300)\n"
+#| ">>> len(str(i))\n"
+#| "4300\n"
+#| ">>> i_squared = i*i\n"
+#| ">>> len(str(i_squared))\n"
+#| "Traceback (most recent call last):\n"
+#| "...\n"
+#| "ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit\n"
+#| ">>> len(hex(i_squared))\n"
+#| "7144\n"
+#| ">>> assert int(hex(i_squared), base=16) == i*i  # Hexadecimal is unlimited."
 msgid ""
 ">>> import sys\n"
-">>> sys.set_int_max_str_digits(4300)  # Illustrative, this is the default.\n"
+">>> sys.set_int_max_str_digits(4300)  # Illustrative, the default for CPython.\n"
 ">>> _ = int('2' * 5432)\n"
 "Traceback (most recent call last):\n"
 "...\n"
@@ -5956,26 +6121,6 @@ msgstr ""
 msgid "The default limit is 4300 digits as provided in :data:`sys.int_info.default_max_str_digits <sys.int_info>`. The lowest limit that can be configured is 640 digits as provided in :data:`sys.int_info.str_digits_check_threshold <sys.int_info>`."
 msgstr "محدودیت پیش‌فرض ۴۳۰۰ رقم است، همان‌طور که در :data:`sys.int_info.default_max_str_digits <sys.int_info>` ارائه شده است. کمترین محدودیتی که می‌توان آن را پیکربندی کرد، ۶۴۰ رقم است، همان‌طور که در :data:`sys.int_info.str_digits_check_threshold <sys.int_info>` ارائه شده است."
 
-msgid "Verification:"
-msgstr "تأیید:"
-
-msgid ""
-">>> import sys\n"
-">>> assert sys.int_info.default_max_str_digits == 4300, sys.int_info\n"
-">>> assert sys.int_info.str_digits_check_threshold == 640, sys.int_info\n"
-">>> msg = int('578966293710682886880994035146873798396722250538762761564'\n"
-"...           '9252925514383915483333812743580549779436104706260696366600'\n"
-"...           '571186405732').to_bytes(53, 'big')\n"
-"..."
-msgstr ""
-">>> import sys\n"
-">>> assert sys.int_info.default_max_str_digits == 4300, sys.int_info\n"
-">>> assert sys.int_info.str_digits_check_threshold == 640, sys.int_info\n"
-">>> msg = int('578966293710682886880994035146873798396722250538762761564'\n"
-"...           '9252925514383915483333812743580549779436104706260696366600'\n"
-"...           '571186405732').to_bytes(53, 'big')\n"
-"..."
-
 msgid "Affected APIs"
 msgstr "APIهای تحت‌تأثیر"
 
@@ -5996,6 +6141,9 @@ msgstr "``repr(integer)``."
 
 msgid "any other string conversion to base 10, for example ``f\"{integer}\"``, ``\"{}\".format(integer)``, or ``b\"%d\" % integer``."
 msgstr "هر تبدیل دیگری به رشته در مبنای ۱۰، برای مثال ``f\"{integer}\"``، ``\"{}\".format(integer)`` یا ``b\"%d\" % integer``."
+
+msgid ":func:`exec`, :func:`eval` and :func:`compile`, where it limits the length of decimal integer literals."
+msgstr ""
 
 msgid "The limitations do not apply to functions with a linear algorithm:"
 msgstr "این محدودیت‌ها شامل توابعی با الگوریتم خطی نمی‌شوند:"
@@ -6644,3 +6792,26 @@ msgstr "..."
 
 msgid "ellipsis literal"
 msgstr "لفظی سه‌نقطه"
+
+#~ msgid "See also :meth:`istitle`."
+#~ msgstr "همچنین ببینید :meth:`istitle`."
+
+#~ msgid "Verification:"
+#~ msgstr "تأیید:"
+
+#~ msgid ""
+#~ ">>> import sys\n"
+#~ ">>> assert sys.int_info.default_max_str_digits == 4300, sys.int_info\n"
+#~ ">>> assert sys.int_info.str_digits_check_threshold == 640, sys.int_info\n"
+#~ ">>> msg = int('578966293710682886880994035146873798396722250538762761564'\n"
+#~ "...           '9252925514383915483333812743580549779436104706260696366600'\n"
+#~ "...           '571186405732').to_bytes(53, 'big')\n"
+#~ "..."
+#~ msgstr ""
+#~ ">>> import sys\n"
+#~ ">>> assert sys.int_info.default_max_str_digits == 4300, sys.int_info\n"
+#~ ">>> assert sys.int_info.str_digits_check_threshold == 640, sys.int_info\n"
+#~ ">>> msg = int('578966293710682886880994035146873798396722250538762761564'\n"
+#~ "...           '9252925514383915483333812743580549779436104706260696366600'\n"
+#~ "...           '571186405732').to_bytes(53, 'big')\n"
+#~ "..."

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 12:56+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-13 07:29+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -229,7 +229,9 @@ msgstr "در حالت UTF-8، سی‌پایتون تنظیمات locale را ن�
 msgid "The forced UTF-8 mode can be used to change the text handling behavior in an embedded Python interpreter without changing the locale settings of an embedding application."
 msgstr "از حالت اجباری UTF-8 می‌توان برای تغییر رفتار مدیریت متن در یک مفسر پایتون تعبیه‌شده، بدون تغییر تنظیمات locale برنامه‌ی تعبیه‌کننده استفاده کرد."
 
-msgid "While :pep:`540`'s UTF-8 mode has the benefit of working regardless of which locales are available on the running system, it has the downside of having no effect on extension modules (such as GNU ``readline``), child processes running non-Python applications, and child processes running older versions of Python. To reduce the risk of corrupting text data when communicating with such components, Python 3.7 also implements :ref:`whatsnew37-pep540`)."
+#, fuzzy
+#| msgid "While :pep:`540`'s UTF-8 mode has the benefit of working regardless of which locales are available on the running system, it has the downside of having no effect on extension modules (such as GNU ``readline``), child processes running non-Python applications, and child processes running older versions of Python. To reduce the risk of corrupting text data when communicating with such components, Python 3.7 also implements :ref:`whatsnew37-pep540`)."
+msgid "While :pep:`540`'s UTF-8 mode has the benefit of working regardless of which locales are available on the running system, it has the downside of having no effect on extension modules (such as GNU ``readline``), child processes running non-Python applications, and child processes running older versions of Python. To reduce the risk of corrupting text data when communicating with such components, Python 3.7 also implements :ref:`whatsnew37-pep538`."
 msgstr "اگرچه حالت UTF-8 :pep:`540` این مزیت را دارد که فارغ از اینکه کدام locale‌ها روی سیستم در حال اجرا در دسترس هستند، کار می‌کند، اما این عیب را دارد که هیچ تأثیری بر ماژول‌های توسعه‌ای (مانند GNU ``readline``)، فرایندهای فرزندی که برنامه‌های غیرپایتونی را اجرا می‌کنند و فرایندهای فرزندی که نسخه‌های قدیمی‌تر پایتون را اجرا می‌کنند، ندارد. برای کاهش خطر خرابی داده‌های متنی هنگام برقراری ارتباط با چنین کامپوننت‌هایی، پایتون 3.7 همچنین :ref:`whatsnew37-pep540` را پیاده‌سازی می‌کند)."
 
 msgid "The UTF-8 mode is enabled by default when the locale is ``C`` or ``POSIX``, and the :pep:`538` locale coercion feature fails to change it to a UTF-8 based alternative (whether that failure is due to ``PYTHONCOERCECLOCALE=0`` being set, ``LC_ALL`` being set, or the lack of a suitable target locale)."
@@ -578,7 +580,9 @@ msgstr "(مشارکت‌شده توسط Yury Selivanov در :issue:`32662`.)"
 msgid "Callback objects returned by :func:`loop.call_later() <asyncio.loop.call_later>` gained the new :meth:`when() <asyncio.TimerHandle.when>` method which returns an absolute scheduled callback timestamp. (Contributed by Andrew Svetlov in :issue:`32741`.)"
 msgstr "شیءهای کال‌بکِ بازگردانده‌شده توسط :func:`loop.call_later() <asyncio.loop.call_later>` متد جدید :meth:`when() <asyncio.TimerHandle.when>` را به دست آوردند که یک مهر زمانی مطلق برای کال‌بکِ زمان‌بندی‌شده برمی‌گرداند. (مشارکت داده‌شده توسط Andrew Svetlov در :issue:`32741`.)"
 
-msgid "The :meth:`loop.create_datagram_endpoint() \\ <asyncio.loop.create_datagram_endpoint>` method gained support for Unix sockets. (Contributed by Quentin Dawans in :issue:`31245`.)"
+#, fuzzy
+#| msgid "The :meth:`loop.create_datagram_endpoint() \\ <asyncio.loop.create_datagram_endpoint>` method gained support for Unix sockets. (Contributed by Quentin Dawans in :issue:`31245`.)"
+msgid "The :meth:`loop.create_datagram_endpoint() <asyncio.loop.create_datagram_endpoint>` method gained support for Unix sockets. (Contributed by Quentin Dawans in :issue:`31245`.)"
 msgstr "به متد :meth:`loop.create_datagram_endpoint() \\ <asyncio.loop.create_datagram_endpoint>` پشتیبانی از سوکت‌های Unix اضافه شد. (مشارکت‌شده توسط Quentin Dawans در :issue:`31245`.)"
 
 msgid "The :func:`asyncio.open_connection`, :func:`asyncio.start_server` functions, :meth:`loop.create_connection() <asyncio.loop.create_connection>`, :meth:`loop.create_server() <asyncio.loop.create_server>`, :meth:`loop.create_accepted_socket() <asyncio.loop.connect_accepted_socket>` methods and their corresponding UNIX socket variants now accept the *ssl_handshake_timeout* keyword argument. (Contributed by Neil Aspinall in :issue:`29970`.)"
@@ -818,7 +822,9 @@ msgstr "می‌توان از متدهای جدید ``subnet_of()`` و ``supernet
 msgid "itertools"
 msgstr "itertools"
 
-msgid ":func:`itertools.islice` now accepts :meth:`integer-like objects <object.__index__>` as start, stop, and slice arguments. (Contributed by Will Roberts in :issue:`30537`.)"
+#, fuzzy
+#| msgid ":func:`itertools.islice` now accepts :meth:`integer-like objects <object.__index__>` as start, stop, and slice arguments. (Contributed by Will Roberts in :issue:`30537`.)"
+msgid ":func:`itertools.islice` now accepts :meth:`integer-like objects <object.__index__>` as start, stop, and step arguments. (Contributed by Will Roberts in :issue:`30537`.)"
 msgstr ":func:`itertools.islice` اکنون :meth:`شیءهای شبه‌عدد صحیح <object.__index__>` را به‌عنوان آرگومان‌های start، stop و slice می‌پذیرد. (مشارکت‌شده توسط Will Roberts در :issue:`30537`.)"
 
 msgid "locale"

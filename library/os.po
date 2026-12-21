@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 14:54+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-12 15:04+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -645,10 +645,14 @@ msgstr ":const:`SEEK_CUR` یا ``1`` -- مقدار *pos* را نسبت به مو
 msgid ":const:`SEEK_END` or ``2`` -- set *pos* relative to the end of the file"
 msgstr ":const:`SEEK_END` یا ``2`` -- *pos* را نسبت به پایان پرونده تنظیم می‌کند"
 
-msgid ":const:`SEEK_HOLE` -- set *pos* to the next data location, relative to *pos*"
+#, fuzzy
+#| msgid ":const:`SEEK_HOLE` -- set *pos* to the next data location, relative to *pos*"
+msgid ":const:`SEEK_DATA` -- set *pos* to the next data location, relative to *pos*"
 msgstr ":const:`SEEK_HOLE` -- *pos* را به مکان بعدی داده، نسبت به *pos* تنظیم می‌کند"
 
-msgid ":const:`SEEK_DATA` -- set *pos* to the next data hole, relative to *pos*"
+#, fuzzy
+#| msgid ":const:`SEEK_DATA` -- set *pos* to the next data hole, relative to *pos*"
+msgid ":const:`SEEK_HOLE` -- set *pos* to the next data hole, relative to *pos*"
 msgstr ":const:`SEEK_DATA` -- *pos* را به حفره‌ی داده‌ی بعدی، نسبت به *pos* تنظیم می‌کند"
 
 msgid "Add support for :const:`!SEEK_HOLE` and :const:`!SEEK_DATA`."
@@ -1774,7 +1778,9 @@ msgstr "زمان آخرین تغییر محتوا، بیان‌شده بر حس�
 msgid "Time of most recent metadata change expressed in nanoseconds as an integer."
 msgstr "زمان آخرین تغییر فراداده، بیان‌شده بر حسب نانوثانیه به‌صورت عدد صحیح."
 
-msgid "``st_ctime_ns`` is deprecated on Windows. Use ``st_birthtime_ns`` for the file creation time. In the future, ``st_ctime`` will contain the time of the most recent metadata change, as for other platforms."
+#, fuzzy
+#| msgid "``st_ctime_ns`` is deprecated on Windows. Use ``st_birthtime_ns`` for the file creation time. In the future, ``st_ctime`` will contain the time of the most recent metadata change, as for other platforms."
+msgid "``st_ctime_ns`` is deprecated on Windows. Use ``st_birthtime_ns`` for the file creation time. In the future, ``st_ctime_ns`` will contain the time of the most recent metadata change, as for other platforms."
 msgstr "``st_ctime_ns`` در ویندوز منسوخ شده است. برای زمان ایجاد پرونده از ``st_birthtime_ns`` استفاده کنید. در آینده، ``st_ctime`` حاوی زمان آخرین تغییر فراداده خواهد بود، همان‌گونه که برای سایر پلتفرم‌ها است."
 
 msgid "Time of file creation expressed in seconds. This attribute is not always available, and may raise :exc:`AttributeError`."
@@ -1818,18 +1824,6 @@ msgstr "در Solaris و مشتقات آن، ممکن است ویژگی‌های 
 
 msgid "String that uniquely identifies the type of the filesystem that contains the file."
 msgstr "رشته‌ای که به‌طور یکتا نوع سامانه فایل‌بندیِ حاوی پرونده را شناسایی می‌کند."
-
-msgid "On macOS systems, the following attributes may also be available:"
-msgstr "در سیستم‌های macOS، ممکن است ویژگی‌های زیر نیز در دسترس باشند:"
-
-msgid "Real size of the file."
-msgstr "اندازه واقعی پرونده."
-
-msgid "Creator of the file."
-msgstr "ایجادکننده‌ی پرونده."
-
-msgid "File type."
-msgstr "نوع پرونده."
 
 msgid "On Windows systems, the following attributes are also available:"
 msgstr "در سیستم‌های ویندوزی، ویژگی‌های زیر نیز در دسترس هستند:"
@@ -2740,7 +2734,9 @@ msgstr "اگر آرگومان *setsid* برابر ``True`` باشد، یک شن�
 msgid "The *setsigmask* argument will set the signal mask to the signal set specified. If the parameter is not used, then the child inherits the parent's signal mask. This argument corresponds to the C library :c:macro:`!POSIX_SPAWN_SETSIGMASK` flag."
 msgstr "آرگومان *setsigmask*، نقاب سیگنال را روی مجموعه سیگنال مشخص‌شده تنظیم می‌کند. اگر از این پارامتر استفاده نشود، فرزند نقاب سیگنال والد را به ارث می‌برد. این آرگومان متناظر با پرچم :c:macro:`!POSIX_SPAWN_SETSIGMASK` در کتابخانه C است."
 
-msgid "The *sigdef* argument will reset the disposition of all signals in the set specified. This argument corresponds to the C library :c:macro:`!POSIX_SPAWN_SETSIGDEF` flag."
+#, fuzzy
+#| msgid "The *sigdef* argument will reset the disposition of all signals in the set specified. This argument corresponds to the C library :c:macro:`!POSIX_SPAWN_SETSIGDEF` flag."
+msgid "The *setsigdef* argument will reset the disposition of all signals in the set specified. This argument corresponds to the C library :c:macro:`!POSIX_SPAWN_SETSIGDEF` flag."
 msgstr "آرگومان *sigdef* رفتار همه سیگنال‌های موجود در مجموعه‌ی مشخص‌شده را بازنشانی می‌کند. این آرگومان متناظر با پرچم :c:macro:`!POSIX_SPAWN_SETSIGDEF` در کتابخانه C است."
 
 msgid "The *scheduler* argument must be a tuple containing the (optional) scheduler policy and an instance of :class:`sched_param` with the scheduler parameters. A value of ``None`` in the place of the scheduler policy indicates that is not being provided. This argument is a combination of the C library :c:macro:`!POSIX_SPAWN_SETSCHEDPARAM` and :c:macro:`!POSIX_SPAWN_SETSCHEDULER` flags."
@@ -2785,7 +2781,9 @@ msgstr "توجه داشته باشید که کد C شخص ثالثی که :c:fun
 msgid "There is no way to unregister a function."
 msgstr "هیچ راهی برای لغو ثبت یک تابع وجود ندارد."
 
-msgid "Execute the program *path* in a new process."
+#, fuzzy
+#| msgid "Execute the program *path* in a new process."
+msgid "Execute the program *file* in a new process."
 msgstr "برنامه‌ی *path* را در یک فرایند جدید اجرا کنید."
 
 msgid "(Note that the :mod:`subprocess` module provides more powerful facilities for spawning new processes and retrieving their results; using that module is preferable to using these functions.  Check especially the :ref:`subprocess-replacements` section.)"
@@ -2800,7 +2798,9 @@ msgstr "توجه داشته باشید که در VxWorks، این تابع هن�
 msgid "The \"l\" and \"v\" variants of the :func:`spawn\\* <spawnl>` functions differ in how command-line arguments are passed.  The \"l\" variants are perhaps the easiest to work with if the number of parameters is fixed when the code is written; the individual parameters simply become additional parameters to the :func:`!spawnl\\*` functions.  The \"v\" variants are good when the number of parameters is variable, with the arguments being passed in a list or tuple as the *args* parameter.  In either case, the arguments to the child process must start with the name of the command being run."
 msgstr "انواع «l» و «v» توابع :func:`spawn\\* <spawnl>` در چگونگی ارسال آرگومان‌های خط فرمان تفاوت دارند. اگر تعداد پارامترها هنگام نوشتن کد ثابت باشد، شاید کار با انواع «l» آسان‌ترین باشد؛ پارامترهای جداگانه صرفاً به پارامترهای اضافی برای توابع :func:`!spawnl\\*` تبدیل می‌شوند. انواع «v» زمانی مناسب هستند که تعداد پارامترها متغیر باشد و آرگومان‌ها در قالب یک فهرست یا تاپلبه‌عنوان پارامتر *args* ارسال می‌شوند. در هر دو حالت، آرگومان‌های فرایند فرزند باید با نام فرمانی که اجرا می‌شود شروع شوند."
 
-msgid "The variants which include a second \"p\" near the end (:func:`spawnlp`, :func:`spawnlpe`, :func:`spawnvp`, and :func:`spawnvpe`) will use the :envvar:`PATH` environment variable to locate the program *file*.  When the environment is being replaced (using one of the :func:`spawn\\*e <spawnl>` variants, discussed in the next paragraph), the new environment is used as the source of the :envvar:`PATH` variable.  The other variants, :func:`spawnl`, :func:`spawnle`, :func:`spawnv`, and :func:`spawnve`, will not use the :envvar:`PATH` variable to locate the executable; *path* must contain an appropriate absolute or relative path."
+#, fuzzy
+#| msgid "The variants which include a second \"p\" near the end (:func:`spawnlp`, :func:`spawnlpe`, :func:`spawnvp`, and :func:`spawnvpe`) will use the :envvar:`PATH` environment variable to locate the program *file*.  When the environment is being replaced (using one of the :func:`spawn\\*e <spawnl>` variants, discussed in the next paragraph), the new environment is used as the source of the :envvar:`PATH` variable.  The other variants, :func:`spawnl`, :func:`spawnle`, :func:`spawnv`, and :func:`spawnve`, will not use the :envvar:`PATH` variable to locate the executable; *path* must contain an appropriate absolute or relative path."
+msgid "The variants which include a second \"p\" near the end (:func:`spawnlp`, :func:`spawnlpe`, :func:`spawnvp`, and :func:`spawnvpe`) will use the :envvar:`PATH` environment variable to locate the program *file*.  When the environment is being replaced (using one of the :func:`spawn\\*e <spawnl>` variants, discussed in the next paragraph), the new environment is used as the source of the :envvar:`PATH` variable.  The other variants, :func:`spawnl`, :func:`spawnle`, :func:`spawnv`, and :func:`spawnve`, will not use the :envvar:`PATH` variable to locate the executable; *file* must contain an appropriate absolute or relative path."
 msgstr "گونه‌هایی که یک «p» دوم نزدیک به انتها دارند (:func:`spawnlp`، :func:`spawnlpe`، :func:`spawnvp` و :func:`spawnvpe`)، از متغیر محیطی :envvar:`PATH` برای یافتن پرونده برنامه‌ی *file* استفاده می‌کنند. هنگامی که محیط جایگزین می‌شود (با استفاده از یکی از گونه‌های :func:`spawn\\*e <spawnl>`، که در پاراگراف بعدی توضیح داده شده است)، محیط جدید به‌عنوان منبع متغیر :envvar:`PATH` استفاده می‌شود. سایر گونه‌ها، :func:`spawnl`، :func:`spawnle`، :func:`spawnv` و :func:`spawnve`، از متغیر :envvar:`PATH` برای یافتن پرونده اجرایی استفاده نمی‌کنند؛ *path* باید حاوی مسیر مطلق یا نسبی مناسب باشد."
 
 msgid "For :func:`spawnle`, :func:`spawnlpe`, :func:`spawnve`, and :func:`spawnvpe` (note that these all end in \"e\"), the *env* parameter must be a mapping which is used to define the environment variables for the new process (they are used instead of the current process' environment); the functions :func:`spawnl`, :func:`spawnlp`, :func:`spawnv`, and :func:`spawnvp` all cause the new process to inherit the environment of the current process.  Note that keys and values in the *env* dictionary must be strings; invalid keys or values will cause the function to fail, with a return value of ``127``."
@@ -2822,7 +2822,9 @@ msgstr ""
 "L = ['cp', 'index.html', '/dev/null']\n"
 "os.spawnvpe(os.P_WAIT, 'cp', L, os.environ)"
 
-msgid "Raises an :ref:`auditing event <auditing>` ``os.spawn`` with arguments ``mode``, ``path``, ``args``, ``env``."
+#, fuzzy
+#| msgid "Raises an :ref:`auditing event <auditing>` ``os.spawn`` with arguments ``mode``, ``path``, ``args``, ``env``."
+msgid "Raises an :ref:`auditing event <auditing>` ``os.spawn`` with arguments ``mode``, ``file``, ``args``, ``env``."
 msgstr "یک :ref:`رویداد حسابرسی <auditing>` ``os.spawn`` را با آرگومان‌های ``mode``، ``path``، ``args`` و ``env`` پرتاب می‌کند."
 
 msgid ":func:`spawnlp`, :func:`spawnlpe`, :func:`spawnvp` and :func:`spawnvpe` are not available on Windows.  :func:`spawnle` and :func:`spawnve` are not thread-safe on Windows; we advise you to use the :mod:`subprocess` module instead."
@@ -2878,6 +2880,9 @@ msgstr "در یونیکس، مقدار بازگشتی، وضعیت خروج فر
 
 msgid "On Windows, the return value is that returned by the system shell after running *command*.  The shell is given by the Windows environment variable :envvar:`COMSPEC`: it is usually :program:`cmd.exe`, which returns the exit status of the command run; on systems using a non-native shell, consult your shell documentation."
 msgstr "در ویندوز، مقدار برگشتی همان مقداری است که پوسته‌ی سیستم پس از اجرای *command* برمی‌گرداند. پوسته از طریق متغیر محیطی ویندوز :envvar:`COMSPEC` تعیین می‌شود: این پوسته معمولاً :program:`cmd.exe` است که وضعیت خروجی دستور اجراشده را برمی‌گرداند؛ در سیستم‌هایی که از پوسته‌ی غیربومی استفاده می‌کنند، به مستندات پوسته‌ی خود مراجعه کنید."
+
+msgid "The executed command inherits file descriptors according to their inheritable flag, as described in :ref:`fd_inheritance`."
+msgstr ""
 
 msgid "The :mod:`subprocess` module provides more powerful facilities for spawning new processes and retrieving their results; using that module is recommended to using this function.  See the :ref:`subprocess-replacements` section in the :mod:`subprocess` documentation for some helpful recipes."
 msgstr "ماژول :mod:`subprocess` امکانات قدرتمندتری برای ایجاد فرایندهای جدید و بازیابی نتایج آن‌ها فراهم می‌کند؛ استفاده از آن ماژول به‌جای استفاده از این تابع توصیه می‌شود. برای دیدن برخی راهکارهای مفید، بخش :ref:`subprocess-replacements` را در مستندات :mod:`subprocess` ببینید."
@@ -3293,7 +3298,12 @@ msgstr "این تابع بایت‌های تصادفی را از یک منبع �
 msgid "On Linux, if the ``getrandom()`` syscall is available, it is used in blocking mode: block until the system urandom entropy pool is initialized (128 bits of entropy are collected by the kernel). See the :pep:`524` for the rationale. On Linux, the :func:`getrandom` function can be used to get random bytes in non-blocking mode (using the :data:`GRND_NONBLOCK` flag) or to poll until the system urandom entropy pool is initialized."
 msgstr "در لینوکس، اگر فراخوانی سیستمی ``getrandom()`` در دسترس باشد، در حالت مسدودکننده استفاده می‌شود: تا زمانی مسدود می‌ماند که استخر آنتروپی urandom سیستم مقداردهی اولیه شده باشد (۱۲۸ بیت آنتروپی توسط کرنل جمع‌آوری شده باشد). برای دیدن دلایل، :pep:`524` را ببینید. در لینوکس، می‌توان از تابع :func:`getrandom` برای دریافت بایت‌های تصادفی در حالت غیرمسدودکننده (با استفاده از پرچم :data:`GRND_NONBLOCK`) یا برای پایش تا زمان مقداردهی اولیه‌ی استخر آنتروپی urandom سیستم استفاده کرد."
 
-msgid "On a Unix-like system, random bytes are read from the ``/dev/urandom`` device. If the ``/dev/urandom`` device is not available or not readable, the :exc:`NotImplementedError` exception is raised."
+msgid "On other Unix-like systems, the C ``getrandom()`` function is used if it is available, otherwise the C ``getentropy()`` function."
+msgstr ""
+
+#, fuzzy
+#| msgid "On a Unix-like system, random bytes are read from the ``/dev/urandom`` device. If the ``/dev/urandom`` device is not available or not readable, the :exc:`NotImplementedError` exception is raised."
+msgid "If none of these functions can be used, random bytes are read from the ``/dev/urandom`` device. If the ``/dev/urandom`` device is not available or not readable, the :exc:`NotImplementedError` exception is raised."
 msgstr "در سیستم‌های شبه‌یونیکس، بایت‌های تصادفی از دستگاه ``/dev/urandom`` خوانده می‌شوند. اگر دستگاه ``/dev/urandom`` در دسترس نباشد یا قابل خواندن نباشد، استثنای :exc:`NotImplementedError` پرتاب می‌شود."
 
 msgid "On Windows, it will use ``BCryptGenRandom()``."
@@ -3424,3 +3434,15 @@ msgstr "جداکننده‌ی مسیر (POSIX)"
 
 msgid "; (semicolon)"
 msgstr "; (نقطه‌ویرگول)"
+
+#~ msgid "On macOS systems, the following attributes may also be available:"
+#~ msgstr "در سیستم‌های macOS، ممکن است ویژگی‌های زیر نیز در دسترس باشند:"
+
+#~ msgid "Real size of the file."
+#~ msgstr "اندازه واقعی پرونده."
+
+#~ msgid "Creator of the file."
+#~ msgstr "ایجادکننده‌ی پرونده."
+
+#~ msgid "File type."
+#~ msgstr "نوع پرونده."

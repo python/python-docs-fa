@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 11:59+0000\n"
+"POT-Creation-Date: 2026-12-21 13:46+0000\n"
 "PO-Revision-Date: 2026-09-14 12:36+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -66,7 +66,9 @@ msgstr "آرگومان‌های نشان‌داده‌شده در بالا صر�
 msgid "If *capture_output* is true, stdout and stderr will be captured. When used, the internal :class:`Popen` object is automatically created with *stdout* and *stderr* both set to :data:`~subprocess.PIPE`. The *stdout* and *stderr* arguments may not be supplied at the same time as *capture_output*. If you wish to capture and combine both streams into one, set *stdout* to :data:`~subprocess.PIPE` and *stderr* to :data:`~subprocess.STDOUT`, instead of using *capture_output*."
 msgstr "اگر *capture_output* مقدار true داشته باشد، stdout و stderr گرفته می‌شوند. در صورت استفاده، شیء داخلی :class:`Popen` به‌طور خودکار در حالی ایجاد می‌شود که *stdout* و *stderr* هر دو روی :data:`~subprocess.PIPE` تنظیم شده‌اند. آرگومان‌های *stdout* و *stderr* نمی‌توانند همزمان با *capture_output* ارائه شوند. اگر می‌خواهید هر دو جریان را بگیرید و در یک جریان ادغام کنید، به‌جای استفاده از *capture_output*، *stdout* را روی :data:`~subprocess.PIPE` و *stderr* را روی :data:`~subprocess.STDOUT` تنظیم کنید."
 
-msgid "A *timeout* may be specified in seconds, it is internally passed on to :meth:`Popen.communicate`. If the timeout expires, the child process will be killed and waited for. The :exc:`TimeoutExpired` exception will be re-raised after the child process has terminated. The initial process creation itself cannot be interrupted on many platform APIs so you are not guaranteed to see a timeout exception until at least after however long process creation takes."
+#, fuzzy
+#| msgid "A *timeout* may be specified in seconds, it is internally passed on to :meth:`Popen.communicate`. If the timeout expires, the child process will be killed and waited for. The :exc:`TimeoutExpired` exception will be re-raised after the child process has terminated. The initial process creation itself cannot be interrupted on many platform APIs so you are not guaranteed to see a timeout exception until at least after however long process creation takes."
+msgid "A *timeout* may be specified in seconds, it is internally passed on to :meth:`Popen.communicate`. If the timeout expires, the child process will be killed and waited for. The :exc:`TimeoutExpired` exception will be re-raised after the child process has terminated. On many platform APIs, the initial creation of the process cannot be interrupted; therefore, there is no guarantee that a timeout exception will be raised before the process creation is completed, regardless of how long it takes."
 msgstr "ممکن است یک *مهلت* بر حسب ثانیه مشخص شود، این مقدار به‌صورت داخلی به :meth:`Popen.communicate` ارسال می‌شود. اگر مهلت منقضی شود، فرایند فرزند کشته خواهد شد و برای آن انتظار کشیده خواهد شد. استثنای :exc:`TimeoutExpired` پس از خاتمه فرایند فرزند دوباره پرتاب خواهد شد. خودِ ایجاد اولیه‌ی فرایند در بسیاری از APIهای پلتفرم قابل وقفه نیست، بنابراین تضمینی وجود ندارد که استثنای مهلت را حداقل تا پس از پایان ایجاد فرایند، هر چقدر هم که طول بکشد، مشاهده کنید."
 
 msgid "The *input* argument is passed to :meth:`Popen.communicate` and thus to the subprocess's stdin.  If used it must be a byte sequence, or a string if *encoding* or *errors* is specified or *text* is true.  When used, the internal :class:`Popen` object is automatically created with *stdin* set to :data:`~subprocess.PIPE`, and the *stdin* argument may not be used as well."
@@ -75,10 +77,14 @@ msgstr "آرگومان *input* به :meth:`Popen.communicate` و در نتیجه
 msgid "If *check* is true, and the process exits with a non-zero exit code, a :exc:`CalledProcessError` exception will be raised. Attributes of that exception hold the arguments, the exit code, and stdout and stderr if they were captured."
 msgstr "اگر *check* درست باشد و فرایند با کد خروجی غیرصفر خارج شود، استثنای :exc:`CalledProcessError` پرتاب خواهد شد. ویژگی‌های آن استثنا شامل آرگومان‌ها، کد خروجی، و stdout و stderr هستند، اگر این‌ها گرفته‌شده باشند."
 
-msgid "If *encoding* or *errors* are specified, or *text* is true, file objects for stdin, stdout and stderr are opened in text mode using the specified *encoding* and *errors* or the :class:`io.TextIOWrapper` default. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
+#, fuzzy
+#| msgid "If *encoding* or *errors* are specified, or *text* is true, file objects for stdin, stdout and stderr are opened in text mode using the specified *encoding* and *errors* or the :class:`io.TextIOWrapper` default. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
+msgid "If *encoding* or *errors* are specified, or *text* is true, file objects for stdin, stdout and stderr pipes are opened in text mode using the specified *encoding* and *errors* or the :class:`io.TextIOWrapper` default. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
 msgstr "اگر *encoding* یا *errors* مشخص شده باشند، یا مقدار *text* درست باشد، اشیای پرونده برای stdin، stdout و stderr در حالت متنی با استفاده از *encoding* و *errors* مشخص‌شده یا پیش‌فرض :class:`io.TextIOWrapper` باز می‌شوند. آرگومان *universal_newlines* معادل *text* است و برای سازگاری با نسخه‌های پیشین ارائه شده است. به‌طور پیش‌فرض، اشیای پرونده در حالت دودویی باز می‌شوند."
 
-msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. It is passed directly to :class:`Popen`. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+#, fuzzy
+#| msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. It is passed directly to :class:`Popen`. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. It is passed directly to :class:`Popen`. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`. It should provide all variables needed by the program; on Windows, many programs need :envvar:`!SystemRoot` and :envvar:`!SystemDrive`. To change only some variables, it is simpler to start from a copy of :data:`os.environ`."
 msgstr "اگر *env* ``None`` نباشد، باید نگاشتی باشد که متغیرهای محیطی فرایند جدید را تعریف می‌کند؛ این متغیرها به جای رفتار پیش‌فرضِ به ارث بردن محیط فرایند جاری استفاده می‌شوند. این نگاشت مستقیماً به :class:`Popen` داده می‌شود. این نگاشت می‌تواند در هر پلتفرمی از str به str یا در پلتفرم‌های POSIX از bytes به bytes باشد، درست مانند :data:`os.environ` یا :data:`os.environb`."
 
 msgid "Examples::"
@@ -193,7 +199,9 @@ msgstr "آرگومان‌های پرکاربرد"
 msgid "To support a wide variety of use cases, the :class:`Popen` constructor (and the convenience functions) accept a large number of optional arguments. For most typical use cases, many of these arguments can be safely left at their default values. The arguments that are most commonly needed are:"
 msgstr "برای پشتیبانی از طیف گسترده‌ای از موارد استفاده، سازنده‌ی :class:`Popen` (و توابع کمکی) تعداد زیادی آرگومان اختیاری می‌پذیرند. در بیشتر موارد استفاده‌ی معمول، می‌توان بسیاری از این آرگومان‌ها را با اطمینان روی مقادیر پیش‌فرض خود باقی گذاشت. آرگومان‌هایی که معمولاً بیش از همه مورد نیاز هستند:"
 
-msgid "*args* is required for all calls and should be a string, or a sequence of program arguments. Providing a sequence of arguments is generally preferred, as it allows the module to take care of any required escaping and quoting of arguments (e.g. to permit spaces in file names). If passing a single string, either *shell* must be :const:`True` (see below) or else the string must simply name the program to be executed without specifying any arguments."
+#, fuzzy
+#| msgid "*args* is required for all calls and should be a string, or a sequence of program arguments. Providing a sequence of arguments is generally preferred, as it allows the module to take care of any required escaping and quoting of arguments (e.g. to permit spaces in file names). If passing a single string, either *shell* must be :const:`True` (see below) or else the string must simply name the program to be executed without specifying any arguments."
+msgid "*args* is required for all calls and should be a string, or a sequence of program arguments. Providing a sequence of arguments is generally preferred, as it allows the module to take care of any required escaping and quoting of arguments (e.g. to permit spaces in file names). If passing a single string, either *shell* must be :const:`True` (see below) or else the string must simply name the program to be executed without specifying any arguments (on POSIX). If *shell* is :const:`True`, *args* should be a string. On POSIX, if it is a sequence, only its first item is the command run by the shell, and the other items become arguments of the shell itself (see :class:`Popen` for details)."
 msgstr "*args* برای همه فراخوانی‌ها لازم است و باید یک رشته یا دنباله‌ای از آرگومان‌های برنامه باشد. ارائه یک دنباله از آرگومان‌ها عموماً ترجیح داده می‌شود، زیرا به ماژول اجازه می‌دهد هرگونه خنثی‌سازی و قرار دادن علامت نقل‌قول لازم برای آرگومان‌ها را انجام دهد (برای مثال، برای مجاز بودن فاصله‌ها در نام پرونده‌ها). اگر یک رشته واحد ارسال می‌کنید، یا *shell* باید :const:`True` باشد (در زیر ببینید) یا در غیر این صورت رشته باید صرفاً نام برنامه‌ای را که باید اجرا شود بدون مشخص کردن هیچ آرگومانی بیان کند."
 
 msgid "*stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are ``None``, :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), and an existing :term:`file object` with a valid file descriptor.  With the default settings of ``None``, no redirection will occur.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the child process should be captured into the same file handle as for *stdout*."
@@ -207,6 +215,9 @@ msgstr "برای *stdin*، نویسه‌های پایان خط ``'\\n'`` در و
 
 msgid "If text mode is not used, *stdin*, *stdout* and *stderr* will be opened as binary streams. No encoding or line ending conversion is performed."
 msgstr "اگر از حالت متنی استفاده نشود، *stdin*، *stdout* و *stderr* به‌عنوان جریان‌های دودویی باز خواهند شد. هیچ‌گونه کدگذاری یا تبدیل پایان خط انجام نمی‌شود."
+
+msgid "These options only affect the streams created for :data:`PIPE`. An existing file object or file descriptor is used by the child process directly, without any conversion."
+msgstr ""
 
 msgid "Added the *encoding* and *errors* parameters."
 msgstr "پارامترهای *encoding* و *errors* افزوده شدند."
@@ -318,7 +329,9 @@ msgstr "منفی بودن bufsize (حالت پیش‌فرض) به این معن�
 msgid "*bufsize* now defaults to -1 to enable buffering by default to match the behavior that most code expects.  In versions prior to Python 3.2.4 and 3.3.1 it incorrectly defaulted to ``0`` which was unbuffered and allowed short reads.  This was unintentional and did not match the behavior of Python 2 as most code expected."
 msgstr "مقدار پیش‌فرض *bufsize* اکنون -1 است تا بافرینگ (buffering) به‌صورت پیش‌فرض فعال شود و با رفتاری که بیشتر کدها انتظار دارند مطابقت داشته باشد. در نسخه‌های پیش از پایتون 3.2.4 و 3.3.1، مقدار پیش‌فرض آن به‌اشتباه ``0`` بود که بدون بافرینگ بود و امکان خواندن‌های کوتاه (short reads) را فراهم می‌کرد. این موضوع غیرعمدی بود و با رفتار پایتون 2، آن‌گونه که بیشتر کدها انتظار داشتند، مطابقت نداشت."
 
-msgid "The *executable* argument specifies a replacement program to execute.   It is very seldom needed.  When ``shell=False``, *executable* replaces the program to execute specified by *args*.  However, the original *args* is still passed to the program.  Most programs treat the program specified by *args* as the command name, which can then be different from the program actually executed.  On POSIX, the *args* name becomes the display name for the executable in utilities such as :program:`ps`.  If ``shell=True``, on POSIX the *executable* argument specifies a replacement shell for the default :file:`/bin/sh`."
+#, fuzzy
+#| msgid "The *executable* argument specifies a replacement program to execute.   It is very seldom needed.  When ``shell=False``, *executable* replaces the program to execute specified by *args*.  However, the original *args* is still passed to the program.  Most programs treat the program specified by *args* as the command name, which can then be different from the program actually executed.  On POSIX, the *args* name becomes the display name for the executable in utilities such as :program:`ps`.  If ``shell=True``, on POSIX the *executable* argument specifies a replacement shell for the default :file:`/bin/sh`."
+msgid "The *executable* argument specifies a replacement program to execute.   It is very seldom needed.  When ``shell=False``, *executable* replaces the program to execute specified by *args*.  However, the original *args* is still passed to the program.  Most programs treat the program specified by *args* as the command name, which can then be different from the program actually executed.  On POSIX, the *args* name becomes the display name for the executable in utilities such as :program:`ps`.  If ``shell=True``, on POSIX the *executable* argument specifies a replacement shell for the default :file:`/bin/sh`. On Windows, it replaces the shell specified by :envvar:`COMSPEC` and is run with the ``/c`` option, so it must accept the same command line as :program:`cmd.exe`. To run a command with a different shell, such as :program:`bash`, pass ``[shell, '-c', command]`` with ``shell=False``."
 msgstr "آرگومان *executable* برنامه جایگزینی را برای اجرا مشخص می‌کند. به‌ندرت به آن نیاز است. هنگامی که ``shell=False`` باشد، *executable* جایگزین برنامه‌ای می‌شود که توسط *args* برای اجرا مشخص شده است. با این حال، *args* اصلی همچنان به برنامه ارسال می‌شود. بیشتر برنامه‌ها برنامه مشخص‌شده توسط *args* را به‌عنوان نام فرمان تلقی می‌کنند، که در این صورت می‌تواند با برنامه‌ای که واقعاً اجرا می‌شود متفاوت باشد. در POSIX، نام *args* به نام نمایشی برنامه اجرایی در ابزارهایی مانند :program:`ps` تبدیل می‌شود. اگر ``shell=True`` باشد، در POSIX آرگومان *executable* پوسته جایگزینی را به‌جای پوسته پیش‌فرض :file:`/bin/sh` مشخص می‌کند."
 
 msgid "*executable* parameter accepts a :term:`path-like object` on POSIX."
@@ -327,7 +340,9 @@ msgstr "در POSIX، پارامتر *executable* یک :term:`path-like object` �
 msgid "*executable* parameter accepts a bytes and :term:`path-like object` on Windows."
 msgstr "در ویندوز، پارامتر *executable* یک bytes و یک :term:`path-like object` را می‌پذیرد."
 
-msgid "*stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are ``None``, :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), and an existing :term:`file object` with a valid file descriptor.  With the default settings of ``None``, no redirection will occur.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the applications should be captured into the same file handle as for *stdout*."
+#, fuzzy
+#| msgid "*stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are ``None``, :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), and an existing :term:`file object` with a valid file descriptor.  With the default settings of ``None``, no redirection will occur.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the applications should be captured into the same file handle as for *stdout*."
+msgid "*stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are ``None``, :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), and an existing :term:`file object` with a valid file descriptor. The child process uses only the file descriptor, bypassing the buffering, encoding or compression of the file object. With the default settings of ``None``, no redirection will occur.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the applications should be captured into the same file handle as for *stdout*."
 msgstr "*stdin*، *stdout* و *stderr* به‌ترتیب دسته‌های پرونده ورودی استاندارد، خروجی استاندارد و خطای استاندارد برنامه‌ی اجراشده را تعیین می‌کنند. مقادیر معتبر عبارت‌اند از ``None``، :data:`PIPE`، :data:`DEVNULL`، یک توصیف‌گر پرونده موجود (یک عدد صحیح مثبت)، و یک :term:`file object` موجود با یک توصیف‌گر پرونده معتبر. با تنظیمات پیش‌فرض ``None``، هیچ تغییر مسیری رخ نخواهد داد. :data:`PIPE` نشان می‌دهد که باید یک پایپ جدید به فرزند ایجاد شود. :data:`DEVNULL` نشان می‌دهد که از پرونده ویژه‌ی :data:`os.devnull` استفاده خواهد شد. علاوه بر این، *stderr* می‌تواند :data:`STDOUT` باشد، که نشان می‌دهد داده‌های stderr برنامه‌ها باید در همان دسته پرونده مربوط به *stdout* دریافت شوند."
 
 msgid "If *preexec_fn* is set to a callable object, this object will be called in the child process just before the child is executed. (POSIX only)"
@@ -360,7 +375,9 @@ msgstr "*pass_fds* دنباله‌ای اختیاری از توصیف‌گرها
 msgid "The *pass_fds* parameter was added."
 msgstr "پارامتر *pass_fds* اضافه شد."
 
-msgid "If *cwd* is not ``None``, the function changes the working directory to *cwd* before executing the child.  *cwd* can be a string, bytes or :term:`path-like <path-like object>` object.  On POSIX, the function looks for *executable* (or for the first item in *args*) relative to *cwd* if the executable path is a relative path."
+#, fuzzy
+#| msgid "If *cwd* is not ``None``, the function changes the working directory to *cwd* before executing the child.  *cwd* can be a string, bytes or :term:`path-like <path-like object>` object.  On POSIX, the function looks for *executable* (or for the first item in *args*) relative to *cwd* if the executable path is a relative path."
+msgid "If *cwd* is not ``None``, the function changes the working directory to *cwd* before executing the child.  *cwd* can be a string, bytes or :term:`path-like <path-like object>` object.  On POSIX, the function looks for *executable* (or for the first item in *args*) relative to *cwd* if the executable path is a relative path. With ``shell=False``, the ``PWD`` environment variable is not updated; if the program needs it, set it in *env*."
 msgstr "اگر *cwd* برابر ``None`` نباشد، تابع پیش از اجرای فرزند، پوشه کاری را به *cwd* تغییر می‌دهد. *cwd* می‌تواند یک رشته، bytes یا شیء :term:`path-like <path-like object>` باشد. در POSIX، اگر مسیر اجرایی یک مسیر نسبی باشد، تابع *executable* (یا اولین آیتم در *args*) را نسبت به *cwd* جست‌وجو می‌کند."
 
 msgid "*cwd* parameter accepts a :term:`path-like object` on POSIX."
@@ -372,7 +389,9 @@ msgstr "در ویندوز، پارامتر *cwd* یک :term:`path-like object` �
 msgid "*cwd* parameter accepts a bytes object on Windows."
 msgstr "پارامتر *cwd* در ویندوز یک شیء bytes را می‌پذیرد."
 
-msgid "If *restore_signals* is true (the default) all signals that Python has set to SIG_IGN are restored to SIG_DFL in the child process before the exec. Currently this includes the SIGPIPE, SIGXFZ and SIGXFSZ signals. (POSIX only)"
+#, fuzzy
+#| msgid "If *restore_signals* is true (the default) all signals that Python has set to SIG_IGN are restored to SIG_DFL in the child process before the exec. Currently this includes the SIGPIPE, SIGXFZ and SIGXFSZ signals. (POSIX only)"
+msgid "If *restore_signals* is true (the default) the signals that the Python interpreter itself sets to SIG_IGN at startup are restored to SIG_DFL in the child process before the exec. Currently this includes the SIGPIPE, SIGXFZ and SIGXFSZ signals. Other signals that the program has set to SIG_IGN stay ignored in the child. (POSIX only)"
 msgstr "اگر *restore_signals* صحیح باشد (پیش‌فرض)، همه سیگنال‌هایی که پایتون آن‌ها را روی SIG_IGN تنظیم کرده است، در فرایند فرزند پیش از exec به SIG_DFL بازنشانی می‌شوند. در حال حاضر این شامل سیگنال‌های SIGPIPE، SIGXFZ و SIGXFSZ می‌شود. (فقط POSIX)"
 
 msgid "*restore_signals* was added."
@@ -405,11 +424,10 @@ msgstr "تعیین *user*، عضویت‌های گروه تکمیلی موجود
 msgid "If *umask* is not negative, the umask() system call will be made in the child process prior to the execution of the subprocess."
 msgstr "اگر *umask* منفی نباشد، فراخوانی سیستمی umask() پیش از اجرای زیرفرایند، در فرایند فرزند انجام می‌شود."
 
-msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+#, fuzzy
+#| msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`."
+msgid "If *env* is not ``None``, it must be a mapping that defines the environment variables for the new process; these are used instead of the default behavior of inheriting the current process' environment. This mapping can be str to str on any platform or bytes to bytes on POSIX platforms much like :data:`os.environ` or :data:`os.environb`. It should provide all variables needed by the program; on Windows, many programs need :envvar:`!SystemRoot` and :envvar:`!SystemDrive`. To change only some variables, it is simpler to start from a copy of :data:`os.environ`."
 msgstr "اگر *env* برابر ``None`` نباشد، باید یک نگاشت باشد که متغیرهای محیطی فرایند جدید را تعریف می‌کند؛ این متغیرها به جای رفتار پیش‌فرضِ به ارث بردن محیط فرایند جاری استفاده می‌شوند. این نگاشت می‌تواند در هر پلتفرمی از str به str یا در پلتفرم‌های POSIX از bytes به bytes باشد، درست مانند :data:`os.environ` یا :data:`os.environb`."
-
-msgid "If specified, *env* must provide any variables required for the program to execute.  On Windows, in order to run a `side-by-side assembly`_ the specified *env* **must** include a valid ``%SystemRoot%``."
-msgstr "اگر مشخص شده باشد، *env* باید هر متغیر مورد نیاز برای اجرای برنامه را فراهم کند. در ویندوز، برای اجرای یک `side-by-side assembly`_، *env* مشخص‌شده **باید** شامل یک ``%SystemRoot%`` معتبر باشد."
 
 msgid "If *encoding* or *errors* are specified, or *text* is true, the file objects *stdin*, *stdout* and *stderr* are opened in text mode with the specified *encoding* and *errors*, as described above in :ref:`frequently-used-arguments`. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
 msgstr "اگر *encoding* یا *errors* مشخص شده باشند، یا *text* true باشد، اشیای پرونده *stdin*، *stdout* و *stderr* در حالت متنی با *encoding* و *errors* مشخص‌شده باز می‌شوند، همان‌طور که در بالا در :ref:`frequently-used-arguments` توضیح داده شده است. آرگومان *universal_newlines* معادل *text* است و برای سازگاری با نسخه‌های پیشین ارائه شده است. به‌طور پیش‌فرض، اشیای پرونده در حالت دودویی باز می‌شوند."
@@ -544,6 +562,9 @@ msgstr "هنگام استفاده از ``stdout=PIPE`` یا ``stderr=PIPE``، ا
 msgid "When the ``timeout`` parameter is not ``None``, then (on POSIX) the function is implemented using a busy loop (non-blocking call and short sleeps). Use the :mod:`asyncio` module for an asynchronous wait: see :class:`asyncio.create_subprocess_exec`."
 msgstr "هنگامی که پارامتر ``timeout`` برابر ``None`` نباشد، در این صورت (در POSIX) این تابع با استفاده از یک حلقه‌ی مشغول (busy loop) پیاده‌سازی می‌شود (فراخوانی غیرمسدودکننده و توقف‌های کوتاه). برای انتظار ناهمگام، از ماژول :mod:`asyncio` استفاده کنید: :class:`asyncio.create_subprocess_exec` را ببینید."
 
+msgid "On POSIX, if the exit status of the child process has already been collected by other code (for example, by :func:`os.wait` or :func:`os.waitpid`, or because :data:`~signal.SIGCHLD` is ignored), it is lost and :attr:`~Popen.returncode` is set to ``0``."
+msgstr ""
+
 msgid "*timeout* was added."
 msgstr "*timeout* افزوده شد."
 
@@ -589,7 +610,9 @@ msgstr "سیگنال *signal* را به فرزند ارسال می‌کند."
 msgid "Do nothing if the process completed."
 msgstr "اگر فرایند تکمیل شد، هیچ کاری انجام ندهید."
 
-msgid "On Windows, SIGTERM is an alias for :meth:`terminate`. CTRL_C_EVENT and CTRL_BREAK_EVENT can be sent to processes started with a *creationflags* parameter which includes ``CREATE_NEW_PROCESS_GROUP``."
+#, fuzzy
+#| msgid "On Windows, SIGTERM is an alias for :meth:`terminate`. CTRL_C_EVENT and CTRL_BREAK_EVENT can be sent to processes started with a *creationflags* parameter which includes ``CREATE_NEW_PROCESS_GROUP``."
+msgid "On Windows, SIGTERM is an alias for :meth:`terminate`. CTRL_C_EVENT and CTRL_BREAK_EVENT can be sent to processes started with a *creationflags* parameter which includes ``CREATE_NEW_PROCESS_GROUP``. But a new process group ignores CTRL_C_EVENT, unless the process re-enables it with the Win32 function :c:func:`!SetConsoleCtrlHandler`, so CTRL_BREAK_EVENT is more reliable."
 msgstr "در ویندوز، SIGTERM نام مستعاری برای :meth:`terminate` است. می‌توان CTRL_C_EVENT و CTRL_BREAK_EVENT را به فرایندهایی که با پارامتر *creationflags* شامل ``CREATE_NEW_PROCESS_GROUP`` آغاز شده‌اند، ارسال کرد."
 
 msgid "Stop the child. On POSIX OSs the method sends :py:const:`~signal.SIGTERM` to the child. On Windows the Win32 API function :c:func:`!TerminateProcess` is called to stop the child."
@@ -809,12 +832,19 @@ msgstr "این رفتار را می‌توان با تنظیم *text*، *encodin
 msgid "To also capture standard error in the result, use ``stderr=subprocess.STDOUT``::"
 msgstr "برای اینکه خطای استاندارد نیز در نتیجه گرفته شود، از ``stderr=subprocess.STDOUT`` استفاده کنید::"
 
+#, fuzzy
+#| msgid ""
+#| ">>> subprocess.check_output(\n"
+#| "...     \"ls non_existent_file; exit 0\",\n"
+#| "...     stderr=subprocess.STDOUT,\n"
+#| "...     shell=True)\n"
+#| "'ls: non_existent_file: No such file or directory\\n'"
 msgid ""
 ">>> subprocess.check_output(\n"
 "...     \"ls non_existent_file; exit 0\",\n"
 "...     stderr=subprocess.STDOUT,\n"
 "...     shell=True)\n"
-"'ls: non_existent_file: No such file or directory\\n'"
+"b'ls: non_existent_file: No such file or directory\\n'"
 msgstr ""
 ">>> subprocess.check_output(\n"
 "...     \"ls non_existent_file; exit 0\",\n"
@@ -1130,3 +1160,6 @@ msgstr "سطرهای جدید همگانی"
 
 msgid "subprocess module"
 msgstr "ماژول subprocess"
+
+#~ msgid "If specified, *env* must provide any variables required for the program to execute.  On Windows, in order to run a `side-by-side assembly`_ the specified *env* **must** include a valid ``%SystemRoot%``."
+#~ msgstr "اگر مشخص شده باشد، *env* باید هر متغیر مورد نیاز برای اجرای برنامه را فراهم کند. در ویندوز، برای اجرای یک `side-by-side assembly`_، *env* مشخص‌شده **باید** شامل یک ``%SystemRoot%`` معتبر باشد."
