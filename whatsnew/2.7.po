@@ -69,10 +69,8 @@ msgstr "همان‌طور که کتابخانه استاندارد پایتون 
 msgid "While the preferred approach to enhancing Python 2 is now the publication of new packages on the Python Package Index, this approach doesn't necessarily work in all cases, especially those related to network security. In exceptional cases that cannot be handled adequately by publishing new or updated packages on PyPI, the Python Enhancement Proposal process may be used to make the case for adding new features directly to the Python 2 standard library. Any such additions, and the maintenance releases where they were added, will be noted in the :ref:`py27-maintenance-enhancements` section below."
 msgstr "در حالی که رویکرد ترجیحی برای بهبود پایتون 2 اکنون انتشار بسته‌های جدید در فهرست بسته‌های پایتون (Python Package Index) است، این رویکرد لزوماً در همه موارد کارساز نیست، به‌ویژه موارد مربوط به امنیت شبکه. در مواردی استثنایی که نمی‌توان با انتشار بسته‌های جدید یا به‌روزرسانی‌شده در PyPI به‌طور کافی از پس آن‌ها برآمد، می‌توان از فرایند پیشنهاد بهبود پایتون (PEP) برای استدلال در حمایت از افزودن قابلیت‌های جدید مستقیماً به کتابخانه استاندارد پایتون 2 استفاده کرد. هرگونه افزودنی از این دست، و نسخه‌های نگهداری که در آن‌ها افزوده شده‌اند، در بخش :ref:`py27-maintenance-enhancements` که در ادامه آمده است، ذکر خواهند شد."
 
-#, fuzzy
-#| msgid "For projects wishing to migrate from Python 2 to Python 3, or for library and framework developers wishing to support users on both Python 2 and Python 3, there are a variety of tools and guides available to help decide on a suitable approach and manage some of the technical details involved. The recommended starting point is the :ref:`pyporting-howto` HOWTO guide."
 msgid "For projects wishing to migrate from Python 2 to Python 3, or for library and framework developers wishing to support users on both Python 2 and Python 3, there are a variety of tools and guides available to help decide on a suitable approach and manage some of the technical details involved. The recommended starting point is the :ref:`pyporting-howto` guide."
-msgstr "برای پروژه‌هایی که مایل به مهاجرت از پایتون 2 به پایتون 3 هستند، یا برای توسعه‌دهندگان کتابخانه‌ها و چارچوب‌ها که می‌خواهند از کاربران هر دو نسخه‌ی پایتون 2 و پایتون 3 پشتیبانی کنند، ابزارها و راهنماهای گوناگونی در دسترس است که به تصمیم‌گیری درباره‌ی رویکردی مناسب و مدیریت برخی از جزئیات فنی مربوط کمک می‌کنند. نقطه‌ی شروع پیشنهادی، راهنمای عملی :ref:`pyporting-howto` است."
+msgstr "برای پروژه‌هایی که مایل به مهاجرت از پایتون 2 به پایتون 3 هستند، یا برای توسعه‌دهندگان کتابخانه‌ها و چارچوب‌ها که می‌خواهند از کاربران هر دو نسخه‌ی پایتون 2 و پایتون 3 پشتیبانی کنند، ابزارها و راهنماهای گوناگونی در دسترس است که به تصمیم‌گیری درباره‌ی رویکردی مناسب و مدیریت برخی از جزئیات فنی مربوط کمک می‌کنند. نقطه‌ی شروع پیشنهادی، راهنمای :ref:`pyporting-howto` است."
 
 msgid "Changes to the Handling of Deprecation Warnings"
 msgstr "تغییرات در مدیریت هشدارهای منسوخ‌شدگی"
@@ -1875,16 +1873,6 @@ msgstr "پایتون 3.1 یک نوع داده‌ی جدید در C به نام :
 msgid "There is an existing data type already used for this, :c:type:`!PyCObject`, but it doesn't provide type safety.  Evil code written in pure Python could cause a segmentation fault by taking a :c:type:`!PyCObject` from module A and somehow substituting it for the :c:type:`!PyCObject` in module B.   Capsules know their own name, and getting the pointer requires providing the name:"
 msgstr "یک نوع داده‌ی موجود از قبل برای این کار استفاده می‌شود، :c:type:`!PyCObject`، اما ایمنی نوع فراهم نمی‌کند. کد مخرب نوشته‌شده به پایتون خالص می‌تواند با گرفتن یک :c:type:`!PyCObject` از ماژول A و جایگزین کردن آن به‌نحوی به‌جای :c:type:`!PyCObject` در ماژول B، خطای قطعه‌بندی (segmentation fault) ایجاد کند. کپسول‌ها نام خود را می‌دانند و به‌دست‌آوردن اشاره‌گر مستلزم ارائه‌ی نام است:"
 
-#, fuzzy
-#| msgid ""
-#| "void *vtable;\n"
-#| "\n"
-#| "if (!PyCapsule_IsValid(capsule, \"mymodule.CAPI\") {\n"
-#| "        PyErr_SetString(PyExc_ValueError, \"argument type invalid\");\n"
-#| "        return NULL;\n"
-#| "}\n"
-#| "\n"
-#| "vtable = PyCapsule_GetPointer(capsule, \"mymodule.CAPI\");"
 msgid ""
 "void *vtable;\n"
 "\n"
@@ -1897,7 +1885,7 @@ msgid ""
 msgstr ""
 "void *vtable;\n"
 "\n"
-"if (!PyCapsule_IsValid(capsule, \"mymodule.CAPI\") {\n"
+"if (!PyCapsule_IsValid(capsule, \"mymodule.CAPI\")) {\n"
 "        PyErr_SetString(PyExc_ValueError, \"argument type invalid\");\n"
 "        return NULL;\n"
 "}\n"

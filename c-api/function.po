@@ -33,7 +33,7 @@ msgid "The C structure used for functions."
 msgstr "ساختار C استفاده‌شده برای توابع."
 
 msgid "In the free-threaded build, direct access to mutable fields requires synchronization if another thread may modify the function. See :ref:`freethreading-extensions-howto`."
-msgstr ""
+msgstr "در ساخت نخ‌آزاد، دسترسی مستقیم به فیلدهای تغییرپذیر در صورتی که نخ دیگری ممکن است تابع را تغییر دهد، نیازمند همگام‌سازی است. :ref:`freethreading-extensions-howto` را ببینید."
 
 msgid "This is an instance of :c:type:`PyTypeObject` and represents the Python function type.  It is exposed to Python programmers as ``types.FunctionType``."
 msgstr "این نمونه‌ای از :c:type:`PyTypeObject` است و نوع تابع پایتون را نمایندگی می‌کند. این نوع به برنامه‌نویسان پایتون به صورت ``types.FunctionType`` در دسترس قرار گرفته است."
@@ -63,7 +63,7 @@ msgid "This is normally a :class:`string <str>` containing the module name, but 
 msgstr "این به‌طور معمول یک :class:`رشته <str>` حاوی نام ماژول است، اما می‌تواند توسط کد پایتون به هر شیء دیگری تنظیم شود."
 
 msgid "In the free-threaded build, if the attribute may be modified concurrently, convert the borrowed reference to a strong reference with :c:func:`Py_XNewRef` immediately, before calling any other Python API. The same applies to :c:func:`PyFunction_GET_MODULE`."
-msgstr ""
+msgstr "در ساخت نخ‌آزاد، اگر ویژگی ممکن است به‌طور هم‌زمان تغییر کند، پیش از فراخوانی هر API دیگر پایتون، فوراً ارجاع امانتی را با :c:func:`Py_XNewRef` به یک ارجاع قوی تبدیل کنید. همین امر درباره‌ی :c:func:`PyFunction_GET_MODULE` نیز صدق می‌کند."
 
 msgid "Return the argument default values of the function object *op*. This can be a tuple of arguments or ``NULL``."
 msgstr "مقادیر پیش‌فرض آرگومان‌های شیء تابع *op* را برمی‌گرداند. این می‌تواند یک تاپل از آرگومان‌ها یا ``NULL`` باشد."
@@ -128,10 +128,8 @@ msgstr "``PyFunction_EVENT_MODIFY_DEFAULTS``"
 msgid "``PyFunction_EVENT_MODIFY_KWDEFAULTS``"
 msgstr "``PyFunction_EVENT_MODIFY_KWDEFAULTS``"
 
-#, fuzzy
-#| msgid "``PyFunction_PYFUNC_EVENT_MODIFY_QUALNAME``"
 msgid "``PyFunction_EVENT_MODIFY_QUALNAME``"
-msgstr "``PyFunction_PYFUNC_EVENT_MODIFY_QUALNAME``"
+msgstr "``PyFunction_EVENT_MODIFY_QUALNAME``"
 
 msgid "Apply the macro *V* to each suffix of :c:type:`PyFunction_WatchEvent` constants. Currently expands to ``V(CREATE) V(DESTROY) V(MODIFY_CODE) V(MODIFY_DEFAULTS) V(MODIFY_KWDEFAULTS) V(MODIFY_QUALNAME)``. The macro *V* must accept one event name and supply any punctuation needed between expansions."
 msgstr "کلان‌دستور *V* را روی هر پسوند از ثابت‌های :c:type:`PyFunction_WatchEvent` اعمال کنید. در حال حاضر به ``V(CREATE) V(DESTROY) V(MODIFY_CODE) V(MODIFY_DEFAULTS) V(MODIFY_KWDEFAULTS) V(MODIFY_QUALNAME)`` گسترش می‌یابد. کلان‌دستور *V* باید یک نام رویداد را بپذیرد و هرگونه علائم نگارشی مورد نیاز بین گسترش‌ها را فراهم کند."

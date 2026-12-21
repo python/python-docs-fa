@@ -1613,7 +1613,7 @@ msgid "Imports"
 msgstr "ایمپورت‌ها"
 
 msgid "An import statement. ``names`` is a list of :class:`alias` nodes. ``is_lazy`` is ``1`` for ``lazy import`` and ``0`` for ``import``. The field records the source syntax and does not reflect runtime controls."
-msgstr ""
+msgstr "یک دستور ایمپورت. ``names`` فهرستی از گره‌های :class:`alias` است. ``is_lazy`` برای ``lazy import`` برابر ``1`` و برای ``import`` برابر ``0`` است. این فیلد نحو مبدأ را ثبت می‌کند و کنترل‌های ران‌تایم را بازتاب نمی‌دهد."
 
 msgid ""
 ">>> print(ast.dump(ast.parse('import x,y,z'), indent=4))\n"
@@ -1637,15 +1637,13 @@ msgstr ""
 "            is_lazy=0)])"
 
 msgid "Added ``is_lazy`` for :ref:`lazy imports <lazy-imports>`."
-msgstr ""
+msgstr "``is_lazy`` برای :ref:`ایمپورت‌های تنبل <lazy-imports>` اضافه شد."
 
-#, fuzzy
-#| msgid "Represents ``from x import y``. ``module`` is a raw string of the 'from' name, without any leading dots, or ``None`` for statements such as ``from . import foo``. ``level`` is an integer holding the level of the relative import (0 means absolute import)."
 msgid "Represents ``from x import y``. ``module`` is a raw string of the 'from' name, without any leading dots, or ``None`` for statements such as ``from . import foo``. ``level`` is an integer holding the level of the relative import (0 means absolute import). ``is_lazy`` is ``1`` for ``lazy from ... import`` and ``0`` for ``from ... import``."
-msgstr "نشان‌دهنده‌ی ``from x import y`` است. ``module`` یک رشته خام از نام 'from'، بدون هیچ نقطه‌ی ابتدایی، یا ``None`` برای دستورهایی مانند ``from . import foo`` است. ``level`` یک عدد صحیح است که سطح ایمپورت نسبی را نگه می‌دارد (۰ به معنای ایمپورت مطلق است)."
+msgstr "نشان‌دهنده‌ی ``from x import y`` است. ``module`` یک رشته‌ی خام از نام 'from'، بدون هیچ نقطه‌ی ابتدایی، یا ``None`` برای دستورهایی مانند ``from . import foo`` است. ``level`` یک عدد صحیح است که سطح ایمپورت نسبی را نگه می‌دارد (۰ به معنای ایمپورت مطلق است). ``is_lazy`` برای ``lazy from ... import`` برابر ``1`` و برای ``from ... import`` برابر ``0`` است."
 
 msgid "The ``is_lazy`` field records the source syntax. It does not reflect runtime controls such as :func:`sys.set_lazy_imports` or :attr:`module.__lazy_modules__`."
-msgstr ""
+msgstr "فیلد ``is_lazy`` نحو مبدأ را ثبت می‌کند. این فیلد کنترل‌های ران‌تایم مانند :func:`sys.set_lazy_imports` یا :attr:`module.__lazy_modules__` را بازتاب نمی‌دهد."
 
 msgid ""
 ">>> print(ast.dump(ast.parse('from y import x,y,z'), indent=4))\n"

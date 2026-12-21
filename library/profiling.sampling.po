@@ -34,7 +34,7 @@ msgid "The :mod:`!profiling.sampling` module, named **Tachyon**, provides statis
 msgstr "ماژول :mod:`!profiling.sampling` که **Tachyon** نام دارد، پروفایل‌گیری آماری برنامه‌های پایتون را از طریق نمونه‌برداری دوره‌ای پشته فراهم می‌کند. تاکیون می‌تواند اسکریپت‌ها را مستقیماً اجرا کند یا بدون نیاز به تغییرات کد یا راه‌اندازی مجدد، به هر فرایند در حال اجرای پایتون متصل شود. از آنجا که نمونه‌برداری خارج از فرایند هدف انجام می‌شود، سربار عملاً صفر است و این امر تاکیون را هم برای محیط‌های توسعه و هم برای محیط‌های تولید مناسب می‌سازد."
 
 msgid "Tachyon follows earlier work on external sampling profilers such as `Austin <https://github.com/P403n1x87/austin>`__, `py-spy <https://github.com/benfred/py-spy>`__, `Pyflame <https://github.com/uber-archive/pyflame>`__, and `rbspy <https://github.com/rbspy/rbspy>`__. We thank their authors and the wider profiling community for their work and ideas."
-msgstr ""
+msgstr "Tachyon از کارهای پیشین روی پروفایل‌گیرهای نمونه‌برداری خارجی مانند `Austin <https://github.com/P403n1x87/austin>`__، `py-spy <https://github.com/benfred/py-spy>`__، `Pyflame <https://github.com/uber-archive/pyflame>`__ و `rbspy <https://github.com/rbspy/rbspy>`__ پیروی می‌کند. ما از نویسندگان آن‌ها و کامیونیتی گسترده‌تر پروفایل‌گیری برای کارها و ایده‌هایشان سپاسگزاریم."
 
 msgid "What is statistical profiling?"
 msgstr "پروفایل‌گیری آماری چیست؟"
@@ -740,10 +740,8 @@ msgstr "اجرای پروفایل‌های حالت ساعت دیواری و پ�
 msgid "If a function appears prominently in both profiles, it is a true computational hotspot---actively using the CPU. Optimization should focus on algorithmic improvements or more efficient code."
 msgstr "اگر یک تابع در هر دو پروفایل به طور برجسته ظاهر شود، این یعنی با یک نقطه‌ی داغ محاسباتی واقعی روبه‌رو هستید که به طور فعال از پردازنده (CPU) استفاده می‌کند. بهینه‌سازی باید روی بهبودهای الگوریتمی یا کد کارآمدتر متمرکز شود."
 
-#, fuzzy
-#| msgid "If a function is high in wall-clock mode but low or absent in CPU mode, it is I/O-bound or waiting. The function spends most of its time waiting for network, disk, locks, or sleep. CPU optimization won't help here; consider async I/O, connection pooling, or reducing wait time instead."
 msgid "If a function is high in wall-clock mode but low or absent in CPU mode, it is :term:`I/O-bound` or waiting. The function spends most of its time waiting for network, disk, locks, or sleep. CPU optimization won't help here; consider async I/O, connection pooling, or reducing wait time instead."
-msgstr "اگر یک تابع در حالت زمان دیواری (wall-clock) بالا اما در حالت پردازنده پایین یا غایب باشد، یعنی وابسته به ورودی/خروجی (I/O-bound) است یا در حال انتظار به سر می‌برد. این تابع بیشتر وقت خود را صرف انتظار برای شبکه، دیسک، قفل‌ها یا توقف (sleep) می‌کند. بهینه‌سازی پردازنده در اینجا کمکی نمی‌کند؛ به جای آن، ورودی/خروجی ناهمگام (async I/O)، استخر اتصال (connection pooling) یا کاهش زمان انتظار را در نظر بگیرید."
+msgstr "اگر یک تابع در حالت زمان دیواری بالا اما در حالت پردازنده پایین یا غایب باشد، یعنی :term:`وابسته به ورودی/خروجی <I/O-bound>` است یا در حال انتظار به سر می‌برد. این تابع بیشتر وقت خود را صرف انتظار برای شبکه، دیسک، قفل‌ها یا توقف می‌کند. بهینه‌سازی پردازنده در اینجا کمکی نمی‌کند؛ به جای آن، ورودی/خروجی ناهمگام، استخر اتصال یا کاهش زمان انتظار را در نظر بگیرید."
 
 msgid ""
 "import time\n"
@@ -1060,10 +1058,8 @@ msgstr "نمایش نمودار شعله، پشته‌های فراخوانی ر
 msgid "`Try the interactive example <../_static/tachyon-example-flamegraph.html>`__!"
 msgstr "`Try the interactive example <../_static/tachyon-example-flamegraph.html>`__!"
 
-#, fuzzy
-#| msgid "If no output file is specified, the profiler generates a filename based on the process ID (for example, ``flamegraph.12345.html``)."
 msgid "If no output file is specified, the profiler generates a filename based on the process ID (for example, ``flamegraph_12345.html``)."
-msgstr "اگر هیچ پرونده‌ی خروجی‌ای مشخص نشده باشد، پروفایل‌گیر نام پرونده‌ای را بر اساس شناسه‌ی فرایند تولید می‌کند (برای مثال، ``flamegraph.12345.html``)."
+msgstr "اگر هیچ پرونده‌ی خروجی‌ای مشخص نشده باشد، پروفایل‌گیر نام پرونده‌ای را بر اساس شناسه‌ی فرایند تولید می‌کند (برای مثال، ``flamegraph_12345.html``)."
 
 msgid "The generated HTML file requires no external dependencies and can be opened directly in a web browser. The visualization displays call stacks as nested rectangles, with width proportional to time spent. Hovering over a rectangle shows details about that function including source code context, and clicking zooms into that portion of the call tree."
 msgstr "پرونده‌ی تولیدشده‌ی HTML نیازی به وابستگی‌های خارجی ندارد و می‌توانید آن را مستقیماً در یک مرورگر وب باز کنید. این تصویرسازی پشته‌های فراخوانی را به شکل مستطیل‌های تو در تو نمایش می‌دهد که عرض آن‌ها متناسب با زمان صرف‌شده است. نگه داشتن ماوس روی یک مستطیل جزئیاتی درباره‌ی آن تابع از جمله زمینه‌ی کد منبع را نشان می‌دهد و با کلیک کردن روی آن می‌توانید روی آن بخش از درخت فراخوانی زوم کنید."

@@ -367,13 +367,6 @@ msgstr "برای انتخاب رفتار کنترل تراکنش به سبک ق�
 msgid "Pass this flag value to the *detect_types* parameter of :func:`connect` to look up a converter function using the declared types for each column. The types are declared when the database table is created. :mod:`!sqlite3` will look up a converter function using the first word of the declared type as the converter dictionary key. For example:"
 msgstr "مقدار این پرچم را به پارامتر *detect_types* در :func:`connect` بدهید تا با استفاده از انواع اعلام‌شده برای هر ستون، یک تابع تبدیل‌کننده جست‌وجو شود. این انواع هنگام ایجاد جدول پایگاه داده اعلام می‌شوند. :mod:`!sqlite3` یک تابع تبدیل‌کننده را با استفاده از نخستین واژه‌ی نوع اعلام‌شده به‌عنوان کلید دیکشنری مبدل جست‌وجو می‌کند. برای مثال:"
 
-#, fuzzy
-#| msgid ""
-#| "CREATE TABLE test(\n"
-#| "   i integer primary key,  ! will look up a converter named \"integer\"\n"
-#| "   p point,                ! will look up a converter named \"point\"\n"
-#| "   n number(10)            ! will look up a converter named \"number\"\n"
-#| " )"
 msgid ""
 "CREATE TABLE test(\n"
 "   i integer primary key,  -- will look up a converter named \"integer\"\n"
@@ -382,24 +375,22 @@ msgid ""
 " )"
 msgstr ""
 "CREATE TABLE test(\n"
-"   i integer primary key,  ! will look up a converter named \"integer\"\n"
-"   p point,                ! will look up a converter named \"point\"\n"
-"   n number(10)            ! will look up a converter named \"number\"\n"
+"   i integer primary key,  -- will look up a converter named \"integer\"\n"
+"   p point,                -- will look up a converter named \"point\"\n"
+"   n number(10)            -- will look up a converter named \"number\"\n"
 " )"
 
 msgid "This flag may be combined with :const:`PARSE_COLNAMES` using the ``|`` (bitwise or) operator."
 msgstr "این پرچم را می‌توان با استفاده از عملگر ``|`` (یا بیت‌به‌بیت) با :const:`PARSE_COLNAMES` ترکیب کرد."
 
 msgid "Expressions such as ``MAX(p)`` have no declared type, so their results use the :ref:`default type conversions <sqlite3-types>`. Use :const:`!PARSE_COLNAMES` to specify a converter for such expressions."
-msgstr ""
+msgstr "عبارت‌هایی مانند ``MAX(p)`` نوع اعلام‌شده‌ای ندارند، بنابراین نتایج آن‌ها از :ref:`تبدیل‌های نوع پیش‌فرض <sqlite3-types>` استفاده می‌کنند. برای تعیین مبدلی برای چنین عبارت‌هایی از :const:`!PARSE_COLNAMES` استفاده کنید."
 
 msgid "Pass this flag value to the *detect_types* parameter of :func:`connect` to look up a converter function by using the type name, parsed from the query column name, as the converter dictionary key. The query column name must be wrapped in double quotes (``\"``) and the type name must be wrapped in square brackets (``[]``)."
 msgstr "این مقدار پرچم را به پارامتر *detect_types* از :func:`connect` بدهید تا با استفاده از نام نوع، که از نام ستون پرس‌وجو تجزیه می‌شود، به‌عنوان کلید دیکشنری مبدل، یک تابع مبدل را جستجو کنید. نام ستون پرس‌وجو باید داخل علامت نقل‌قول دوتایی (``\"``) و نام نوع باید داخل کروشه (``[]``) قرار گیرد."
 
-#, fuzzy
-#| msgid "SELECT MAX(p) as \"p [point]\" FROM test;  ! will look up converter \"point\""
 msgid "SELECT MAX(p) as \"p [point]\" FROM test;  -- will look up converter \"point\""
-msgstr "SELECT MAX(p) as \"p [point]\" FROM test;  ! will look up converter \"point\""
+msgstr "SELECT MAX(p) as \"p [point]\" FROM test;  -- will look up converter \"point\""
 
 msgid "This flag may be combined with :const:`PARSE_DECLTYPES` using the ``|`` (bitwise or) operator."
 msgstr "می‌توان این پرچم را با :const:`PARSE_DECLTYPES` با استفاده از عملگر ``|`` (یای بیتی) ترکیب کرد."
@@ -700,10 +691,8 @@ msgstr "نام تابع پنجره‌ای تجمیعی SQL برای ایجاد �
 msgid "The number of arguments the SQL aggregate window function can accept. If ``-1``, it may take any number of arguments."
 msgstr "تعداد آرگومان‌هایی که تابع تجمیعی پنجره‌ای SQL می‌تواند بپذیرد. اگر ``-1`` باشد، می‌تواند هر تعداد آرگومان بگیرد."
 
-#, fuzzy
-#| msgid "A class that must implement the following methods:  * ``step()``: Add a row to the current window. * ``value()``: Return the current value of the aggregate. * ``inverse()``: Remove a row from the current window. * ``finalize()``: Return the final result of the aggregate as   :ref:`a type natively supported by SQLite <sqlite3-types>`.  The number of arguments that the ``step()`` and ``value()`` methods must accept is controlled by *num_params*.  Set to ``None`` to remove an existing SQL aggregate window function."
 msgid "A class that must implement the following methods:  * ``step()``: Add a row to the current window. * ``value()``: Return the current value of the aggregate. * ``inverse()``: Remove a row from the current window. * ``finalize()``: Return the final result of the aggregate as   :ref:`a type natively supported by SQLite <sqlite3-types>`.  The number of arguments that the ``step()`` and ``inverse()`` methods must accept is controlled by *num_params*.  Set to ``None`` to remove an existing SQL aggregate window function."
-msgstr "کلاسی که باید متدهای زیر را پیاده‌سازی کند:  * ``step()``: افزودن یک ردیف به پنجره جاری. * ``value()``: برگرداندن مقدار فعلی تجمیع. * ``inverse()``: حذف یک ردیف از پنجره جاری. * ``finalize()``: برگرداندن نتیجه نهایی تجمیع به‌عنوان :ref:`نوعی که SQLite به‌صورت بومی از آن پشتیبانی می‌کند <sqlite3-types>`.  تعداد آرگومان‌هایی که متدهای ``step()`` و ``value()`` باید بپذیرند، با *num_params* کنترل می‌شود.  برای حذف یک تابع پنجره‌ای تجمیعی SQL موجود، آن را روی ``None`` تنظیم کنید."
+msgstr "کلاسی که باید متدهای زیر را پیاده‌سازی کند:  * ``step()``: افزودن یک ردیف به پنجره جاری. * ``value()``: برگرداندن مقدار فعلی تجمیع. * ``inverse()``: حذف یک ردیف از پنجره جاری. * ``finalize()``: برگرداندن نتیجه نهایی تجمیع به‌عنوان :ref:`نوعی که SQLite به‌صورت بومی از آن پشتیبانی می‌کند <sqlite3-types>`.  تعداد آرگومان‌هایی که متدهای ``step()`` و ``inverse()`` باید بپذیرند، با *num_params* کنترل می‌شود.  برای حذف یک تابع پنجره‌ای تجمیعی SQL موجود، آن را روی ``None`` تنظیم کنید."
 
 msgid "A class that must implement the following methods:"
 msgstr "کلاسی که باید متدهای زیر را پیاده‌سازی کند:"
@@ -717,10 +706,8 @@ msgstr "``value()``: مقدار جاری تجمعی (aggregate) را برمی‌
 msgid "``inverse()``: Remove a row from the current window."
 msgstr "``inverse()``: یک ردیف را از پنجره‌ی جاری حذف می‌کند."
 
-#, fuzzy
-#| msgid "The number of arguments that the ``step()`` and ``value()`` methods must accept is controlled by *num_params*."
 msgid "The number of arguments that the ``step()`` and ``inverse()`` methods must accept is controlled by *num_params*."
-msgstr "تعداد آرگومان‌هایی که متدهای ``step()`` و ``value()`` باید بپذیرند، توسط *num_params* کنترل می‌شود."
+msgstr "تعداد آرگومان‌هایی که متدهای ``step()`` و ``inverse()`` باید بپذیرند، توسط *num_params* کنترل می‌شود."
 
 msgid "Set to ``None`` to remove an existing SQL aggregate window function."
 msgstr "برای حذف یک تابع پنجره‌ای تجمیعی SQL موجود، آن را روی ``None`` تنظیم کنید."
@@ -1043,7 +1030,7 @@ msgid "The name of the database to back up. Either ``\"main\"`` (the default) fo
 msgstr "نام پایگاه داده‌ای که از آن پشتیبان‌گیری می‌شود. یا ``\"main\"`` (پیش‌فرض) برای پایگاه داده اصلی، ``\"temp\"`` برای پایگاه داده موقت، یا نام یک پایگاه داده سفارشی که با دستور SQL ``ATTACH DATABASE`` متصل شده است."
 
 msgid "The number of seconds to wait before retrying a backup step when the database is busy or locked."
-msgstr ""
+msgstr "تعداد ثانیه‌هایی که باید پیش از تلاش مجدد برای یک گام پشتیبان‌گیری صبر کرد، هنگامی که پایگاه داده مشغول یا قفل است."
 
 msgid "Example 1, copy an existing database into another:"
 msgstr "مثال ۱، کپی کردن یک پایگاه داده‌ی موجود به پایگاه داده‌ای دیگر:"
@@ -1199,10 +1186,8 @@ msgstr "ویژگی :attr:`isolation_level` تأثیری ندارد، مگر ای
 msgid "This read-only attribute corresponds to the low-level SQLite `autocommit mode`_."
 msgstr "این ویژگی فقط‌خواندنی، متناظر با حالت `autocommit mode`_ سطح پایین در SQLite است."
 
-#, fuzzy
-#| msgid "``True`` if a transaction is active (there are uncommitted changes), ``False`` otherwise."
 msgid "``True`` if a transaction is active, ``False`` otherwise."
-msgstr "اگر یک تراکنش فعال باشد (تغییرات ثبت‌نشده‌ای وجود داشته باشد)، ``True`` و در غیر این صورت ``False`` است."
+msgstr "اگر یک تراکنش فعال باشد، ``True`` و در غیر این صورت ``False`` است."
 
 msgid "Controls the :ref:`legacy transaction handling mode <sqlite3-transaction-control-isolation-level>` of :mod:`!sqlite3`. If set to ``None``, transactions are never implicitly opened. If set to one of ``\"DEFERRED\"``, ``\"IMMEDIATE\"``, or ``\"EXCLUSIVE\"``, corresponding to the underlying `SQLite transaction behaviour`_, :ref:`implicit transaction management <sqlite3-transaction-control-isolation-level>` is performed."
 msgstr ":ref:`حالت مدیریت تراکنش قدیمی <sqlite3-transaction-control-isolation-level>` در :mod:`!sqlite3` را کنترل می‌کند. اگر روی ``None`` تنظیم شود، تراکنش‌ها هرگز به‌صورت ضمنی باز نمی‌شوند. اگر روی یکی از ``\"DEFERRED\"``، ``\"IMMEDIATE\"`` یا ``\"EXCLUSIVE\"`` تنظیم شود، مطابق با `SQLite transaction behaviour`_ زیربنایی، :ref:`مدیریت ضمنی تراکنش <sqlite3-transaction-control-isolation-level>` انجام می‌شود."
@@ -1720,10 +1705,8 @@ msgstr "دو روش برای تطبیق اشیای پایتون با انواع 
 msgid "How to write adaptable objects"
 msgstr "چگونه اشیای سازگارپذیر بنویسیم"
 
-#, fuzzy
-#| msgid "Suppose we have a :class:`!Point` class that represents a pair of coordinates, ``x`` and ``y``, in a Cartesian coordinate system. The coordinate pair will be stored as a text string in the database, using a semicolon to separate the coordinates. This can be implemented by adding a ``__conform__(self, protocol)`` method which returns the adapted value. The object passed to *protocol* will be of type :class:`PrepareProtocol`."
 msgid "Suppose we have a :class:`!Point` class that represents a pair of coordinates, ``x`` and ``y``, in a Cartesian coordinate system. The coordinate pair will be stored as a text string in the database, using a semicolon to separate the coordinates. This can be implemented by adding a ``__conform__(self, protocol)`` method which returns the adapted value. The parameter *protocol* will be :class:`PrepareProtocol`."
-msgstr "فرض کنید یک کلاس :class:`!Point` داریم که یک جفت مختصات، ``x`` و ``y``، را در یک دستگاه مختصات دکارتی نشان می‌دهد. جفت مختصات به‌صورت یک رشته متنی در پایگاه داده ذخیره خواهد شد و برای جداسازی مختصات از نقطه‌ویرگول استفاده می‌شود. این کار را می‌توان با افزودن یک متد ``__conform__(self, protocol)`` پیاده‌سازی کرد که مقدار تطبیق‌یافته را برمی‌گرداند. شیء منتقل‌شده به *protocol* از نوع :class:`PrepareProtocol` خواهد بود."
+msgstr "فرض کنید یک کلاس :class:`!Point` داریم که یک جفت مختصات، ``x`` و ``y``، را در یک دستگاه مختصات دکارتی نشان می‌دهد. جفت مختصات به‌صورت یک رشته متنی در پایگاه داده ذخیره خواهد شد و برای جداسازی مختصات از نقطه‌ویرگول استفاده می‌شود. این کار را می‌توان با افزودن یک متد ``__conform__(self, protocol)`` پیاده‌سازی کرد که مقدار تطبیق‌یافته را برمی‌گرداند. پارامتر *protocol* از نوع :class:`PrepareProtocol` خواهد بود."
 
 msgid ""
 "class Point:\n"
@@ -2044,10 +2027,8 @@ msgstr "یک شیء :class:`Connection` می‌تواند به‌عنوان یک
 msgid "If there is no open transaction upon leaving the body of the ``with`` statement, or if :attr:`~Connection.autocommit` is ``True``, the context manager does nothing."
 msgstr "اگر هنگام خروج از بدنه‌ی دستور ``with`` هیچ تراکنش بازی وجود نداشته باشد، یا اگر :attr:`~Connection.autocommit` برابر ``True`` باشد، مدیر زمینه هیچ کاری انجام نمی‌دهد."
 
-#, fuzzy
-#| msgid "The context manager neither implicitly opens a new transaction nor closes the connection. If you need a closing context manager, consider using :meth:`contextlib.closing`."
 msgid "The context manager neither implicitly opens a new transaction on entry nor closes the connection. If you need a closing context manager, consider using :meth:`contextlib.closing`."
-msgstr "این مدیر زمینه نه به‌طور ضمنی تراکنش جدیدی را باز می‌کند و نه اتصال را می‌بندد. اگر به یک مدیر زمینه برای بستن نیاز دارید، استفاده از :meth:`contextlib.closing` را در نظر بگیرید."
+msgstr "این مدیر زمینه نه هنگام ورود به‌طور ضمنی تراکنش جدیدی را باز می‌کند و نه اتصال را می‌بندد. اگر به یک مدیر زمینه برای بستن نیاز دارید، استفاده از :meth:`contextlib.closing` را در نظر بگیرید."
 
 msgid ""
 "con = sqlite3.connect(\":memory:\")\n"
@@ -2111,7 +2092,7 @@ msgstr ""
 ">>> con.close()"
 
 msgid "Open an existing database in read/write mode. If the file does not exist, :func:`connect` raises :exc:`OperationalError`:"
-msgstr ""
+msgstr "باز کردن یک پایگاه داده‌ی موجود در حالت خواندن/نوشتن. اگر پرونده وجود نداشته باشد، :func:`connect` :exc:`OperationalError` را بالا می‌برد:"
 
 msgid ""
 ">>> con = sqlite3.connect(\"file:nosuchdb.db?mode=rw\", uri=True)\n"

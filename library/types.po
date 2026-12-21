@@ -290,10 +290,10 @@ msgid ":pep:`667`"
 msgstr ":pep:`667`"
 
 msgid "The type of :ref:`lazy import proxies <lazy-imports>`. A proxy represents a module or an imported attribute until resolution. You cannot create instances of this type directly."
-msgstr ""
+msgstr "نوع :ref:`پراکسی‌های ایمپورت تأخیری <lazy-imports>`. یک پراکسی تا زمان حل شدن، نمایانگر یک ماژول یا یک ویژگی ایمپورت‌شده است. شما نمی‌توانید به‌طور مستقیم نمونه‌ای از این نوع ایجاد کنید."
 
 msgid "A direct read of an imported global name resolves its proxy. Access through :func:`globals` or :attr:`module.__dict__` returns the proxy itself::"
-msgstr ""
+msgstr "خواندن مستقیم یک نام سراسری ایمپورت‌شده، پراکسی آن را حل می‌کند. دسترسی از طریق :func:`globals` یا :attr:`module.__dict__` خودِ پراکسی را برمی‌گرداند::"
 
 msgid ""
 "import types\n"
@@ -303,20 +303,28 @@ msgid ""
 "json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
 "isinstance(globals()[\"json\"], types.LazyImportType)  # False"
 msgstr ""
+"import types\n"
+"lazy import json\n"
+"\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # True\n"
+"json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # False"
 
 msgid ":ref:`lazy-imports`"
-msgstr ""
+msgstr ":ref:`lazy-imports`"
 
 msgid "Resolve the lazy import and return the imported module or attribute. This method can leave the proxy in its namespace. To replace the proxy explicitly, assign the result to the imported name::"
-msgstr ""
+msgstr "ایمپورت تأخیری را حل کرده و ماژول یا ویژگی ایمپورت‌شده را برمی‌گرداند. این متد می‌تواند پراکسی را در فضای نام خود باقی بگذارد. برای جایگزینی صریح پراکسی، نتیجه را به نام ایمپورت‌شده نسبت دهید::"
 
 msgid ""
 "lazy import json\n"
 "json = globals()[\"json\"].resolve()"
 msgstr ""
+"lazy import json\n"
+"json = globals()[\"json\"].resolve()"
 
 msgid "Each call to :func:`!resolve` call does a fresh import. The proxy itself does not store :func:`!resolve`'s result, relying on the import mechanism to use :attr:`sys.modules` to reuse modules that have already been imported."
-msgstr ""
+msgstr "هر فراخوانی :func:`!resolve` یک ایمپورت تازه انجام می‌دهد. خود پراکسی نتیجه‌ی :func:`!resolve` را ذخیره نمی‌کند و به سازوکار ایمپورت تکیه می‌کند تا با استفاده از :attr:`sys.modules`، ماژول‌هایی را که قبلاً ایمپورت شده‌اند دوباره استفاده کند."
 
 msgid "The type of objects defined in extension modules with ``PyGetSetDef``, such as :attr:`FrameType.f_locals <frame.f_locals>` or ``array.array.typecode``. This type is used as descriptor for object attributes; it has the same purpose as the :class:`property` type, but for classes defined in extension modules."
 msgstr "نوع اشیاء تعریف‌شده در ماژول‌های توسعه با ``PyGetSetDef``، مانند :attr:`FrameType.f_locals <frame.f_locals>` یا ``array.array.typecode``. این نوع به‌عنوان توصیف‌گر برای ویژگی‌های شیء استفاده می‌شود؛ همان هدفی را دارد که نوع :class:`property` دارد، اما برای کلاس‌های تعریف‌شده در ماژول‌های توسعه."
@@ -431,15 +439,11 @@ msgstr "ترتیب ویژگی‌ها در repr از الفبایی به ترتی
 msgid "Added support for an optional positional argument."
 msgstr "پشتیبانی از یک آرگومان جایگاهی اختیاری افزوده شد."
 
-#, fuzzy
-#| msgid "Route attribute access on a class to __getattr__."
 msgid "Route attribute access on a class to :meth:`~object.__getattr__`."
-msgstr "دسترسی به ویژگی‌های یک کلاس را به __getattr__ هدایت کنید."
+msgstr "دسترسی به ویژگی‌ها روی یک کلاس را به :meth:`~object.__getattr__` هدایت می‌کند."
 
-#, fuzzy
-#| msgid "This is a descriptor, used to define attributes that act differently when accessed through an instance and through a class.  Instance access remains normal, but access to an attribute through a class will be routed to the class's __getattr__ method; this is done by raising AttributeError."
 msgid "This is a descriptor, used to define attributes that act differently when accessed through an instance and through a class.  Instance access remains normal, but access to an attribute through a class will be routed to the class's ``__getattr__`` method; this is done by raising :exc:`AttributeError`."
-msgstr "این یک توصیف‌گر است که برای تعریف ویژگی‌هایی استفاده می‌شود که هنگام دسترسی از طریق یک نمونه و از طریق یک کلاس، رفتار متفاوتی دارند. دسترسی از طریق نمونه عادی باقی می‌ماند، اما دسترسی به یک ویژگی از طریق کلاس به متد __getattr__ کلاس هدایت می‌شود؛ این کار با پرتاب AttributeError انجام می‌شود."
+msgstr "این یک توصیف‌گر است که برای تعریف ویژگی‌هایی به کار می‌رود که هنگام دسترسی از طریق یک نمونه و از طریق یک کلاس رفتار متفاوتی دارند. دسترسی از طریق نمونه عادی باقی می‌ماند، اما دسترسی به یک ویژگی از طریق کلاس به متد ``__getattr__`` کلاس هدایت می‌شود؛ این کار با برافراشتن :exc:`AttributeError` انجام می‌شود."
 
 msgid "This allows one to have properties active on an instance, and have virtual attributes on the class with the same name (see :class:`enum.Enum` for an example)."
 msgstr "این به شما امکان می‌دهد که پراپرتی‌ها روی یک نمونه فعال باشند و ویژگی‌های مجازی با همان نام روی کلاس وجود داشته باشند (برای مثال :class:`enum.Enum` را ببینید)."

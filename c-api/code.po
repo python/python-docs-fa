@@ -77,15 +77,11 @@ msgstr "به ``PyUnstable_Code_NewWithPosOnlyArgs`` تغییر نام یافت. 
 msgid "Return a new empty code object with the specified filename, function name, and first line number. The resulting code object will raise an ``Exception`` if executed."
 msgstr "یک شیء کد خالی جدید با نام پرونده، نام تابع و شماره سطر اول مشخص‌شده برمی‌گرداند. شیء کد حاصل در صورت اجرا یک ``Exception`` پرتاب می‌کند."
 
-#, fuzzy
-#| msgid "Return the line number of the instruction that occurs on or before ``byte_offset`` and ends after it. If you just need the line number of a frame, use :c:func:`PyFrame_GetLineNumber` instead."
 msgid "Return the line number of the instruction that occurs on or before ``byte_offset`` and ends after it.  This may be ``O(N)`` in the number of instructions in the code object, so it is not performant for iterating over all the line numbers in a code object."
-msgstr "شماره سطر دستوری را برمی‌گرداند که در ``byte_offset`` یا پیش از آن قرار دارد و پس از آن پایان می‌یابد. اگر فقط به شماره سطر یک فریم نیاز دارید، به‌جای آن از :c:func:`PyFrame_GetLineNumber` استفاده کنید."
+msgstr "شماره‌ی سطر دستوری را برمی‌گرداند که در ``byte_offset`` یا پیش از آن رخ می‌دهد و پس از آن پایان می‌یابد. این کار ممکن است در تعداد دستورهای شیء کد ``O(N)`` باشد، بنابراین برای پیمایش روی تمام شماره‌های سطر در یک شیء کد کارآمد نیست."
 
-#, fuzzy
-#| msgid "Return the line number of the instruction that occurs on or before ``byte_offset`` and ends after it. If you just need the line number of a frame, use :c:func:`PyFrame_GetLineNumber` instead."
 msgid "If you just need the line number of a frame, use :c:func:`PyFrame_GetLineNumber` instead."
-msgstr "شماره سطر دستوری را برمی‌گرداند که در ``byte_offset`` یا پیش از آن قرار دارد و پس از آن پایان می‌یابد. اگر فقط به شماره سطر یک فریم نیاز دارید، به‌جای آن از :c:func:`PyFrame_GetLineNumber` استفاده کنید."
+msgstr "اگر فقط به شماره‌ی سطر یک فریم نیاز دارید، به‌جای آن از :c:func:`PyFrame_GetLineNumber` استفاده کنید."
 
 msgid "Sets the passed ``int`` pointers to the source code line and column numbers for the instruction at ``byte_offset``. Sets the value to ``0`` when information is not available for any particular element."
 msgstr "اشاره‌گرهای ``int`` ارسال‌شده را برابر شماره سطر و ستون کد منبع برای دستورالعمل در ``byte_offset`` قرار می‌دهد. وقتی اطلاعات برای هیچ عنصر خاصی در دسترس نباشد، مقدار را ``0`` قرار می‌دهد."
@@ -231,10 +227,8 @@ msgstr "این توابع بخشی از سطح نا‌پایدار C API هست�
 msgid "Return a new opaque index value used to adding data to code objects."
 msgstr "یک مقدار اندیس مات جدید برمی‌گرداند که برای افزودن داده به اشیاء کد استفاده می‌شود."
 
-#, fuzzy
-#| msgid "You generally call this function once (per interpreter) and use the result with ``PyCode_GetExtra`` and ``PyCode_SetExtra`` to manipulate data on individual code objects."
 msgid "You generally call this function once (per interpreter). Use the result with :c:func:`PyUnstable_Code_GetExtra` and :c:func:`PyUnstable_Code_SetExtra` to manipulate data on individual code objects."
-msgstr "معمولاً این تابع را یک‌بار (به ازای هر مفسر) فراخوانی می‌کنید و از نتیجه‌ی آن به همراه ``PyCode_GetExtra`` و ``PyCode_SetExtra`` برای دستکاری داده‌ها روی هر یک از اشیاء کد استفاده می‌کنید."
+msgstr "شما معمولاً این تابع را یک‌بار (به ازای هر مفسر) فراخوانی می‌کنید. از نتیجه همراه با :c:func:`PyUnstable_Code_GetExtra` و :c:func:`PyUnstable_Code_SetExtra` برای دستکاری داده‌ها روی اشیای کد منفرد استفاده کنید."
 
 msgid "If *free* is not ``NULL``: when a code object is deallocated, *free* will be called on non-``NULL`` data stored under the new index. Use :c:func:`Py_DecRef` when storing :c:type:`PyObject`."
 msgstr "اگر *free* برابر ``NULL`` نباشد: هنگامی که یک شیء کد تخصیص‌زدایی شود، *free* روی داده‌های غیر ``NULL`` ذخیره‌شده تحت اندیس جدید فراخوانی خواهد شد. هنگام ذخیره‌سازی :c:type:`PyObject` از :c:func:`Py_DecRef` استفاده کنید."

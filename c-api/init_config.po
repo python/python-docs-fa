@@ -200,7 +200,7 @@ msgid "Get a string configuration option as a null-terminated UTF-8 encoded stri
 msgstr "یک گزینه پیکربندی رشته‌ای را به‌صورت رشته‌ای کدگذاری‌شده با UTF-8 و پایان‌یافته با تهی دریافت می‌کند."
 
 msgid "*\\*value* can be set to ``NULL`` if the option is unset or if the option is an optional string. Optional strings are documented with the type ``str | None`` in the :ref:`Configuration Options <pyinitconfig-opts>` table."
-msgstr ""
+msgstr "*\\*مقدار* را می‌توان در صورت تنظیم‌نشده بودن گزینه یا در صورت اختیاری بودن رشته‌ی گزینه، روی ``NULL`` تنظیم کرد. رشته‌های اختیاری در جدول :ref:`گزینه‌های پیکربندی <pyinitconfig-opts>` با نوع ``str | None`` مستند شده‌اند."
 
 msgid "On success, the string must be released with ``free(value)`` if it's not ``NULL``."
 msgstr "در صورت موفقیت، اگر رشته ``NULL`` نباشد، باید با ``free(value)`` آزاد شود."
@@ -208,10 +208,8 @@ msgstr "در صورت موفقیت، اگر رشته ``NULL`` نباشد، با�
 msgid "Get a string list configuration option as an array of null-terminated UTF-8 encoded strings."
 msgstr "یک گزینه پیکربندی فهرست رشته‌ها را به‌صورت آرایه‌ای از رشته‌های کدگذاری‌شده با UTF-8 و خاتمه‌یافته با تهی دریافت می‌کند."
 
-#, fuzzy
-#| msgid "Set *\\*length* and *\\*value*, and return ``0`` on success."
 msgid "Set *\\*length* and *\\*items*, and return ``0`` on success."
-msgstr "مقدار *\\*length* و *\\*value* را تنظیم می‌کند و در صورت موفقیت ``0`` را برمی‌گرداند."
+msgstr "مقدار *\\*length* و *\\*items* را تنظیم می‌کند و در صورت موفقیت ``0`` را برمی‌گرداند."
 
 msgid "On success, the string list must be released with ``PyInitConfig_FreeStrList(length, items)``."
 msgstr "در صورت موفقیت، فهرست رشته‌ها باید با ``PyInitConfig_FreeStrList(length, items)`` آزاد شود."
@@ -235,7 +233,7 @@ msgid "Set a string configuration option from a null-terminated UTF-8 encoded st
 msgstr "یک گزینه پیکربندی رشته‌ای را از یک رشته‌ی کدگذاری‌شده با UTF-8 و خاتمه‌یافته با نویسه تهی تنظیم می‌کند. رشته کپی می‌شود."
 
 msgid "Options documented with the type ``str | None`` in the :ref:`Configuration Options <pyinitconfig-opts>` table can be set to ``NULL``."
-msgstr ""
+msgstr "گزینه‌هایی که در جدول :ref:`گزینه‌های پیکربندی <pyinitconfig-opts>` با نوع ``str | None`` مستند شده‌اند، می‌توانند روی ``NULL`` تنظیم شوند."
 
 msgid "Set a string list configuration option from an array of null-terminated UTF-8 encoded strings. The string list is copied."
 msgstr "یک گزینه پیکربندی فهرست رشته‌ای را از آرایه‌ای از رشته‌های کدگذاری‌شده با UTF-8 و پایان‌یافته با نویسه تهی تنظیم می‌کند. فهرست رشته‌ها کپی می‌شود."
@@ -312,10 +310,8 @@ msgstr "``\"base_exec_prefix\"``"
 msgid ":c:member:`base_exec_prefix <PyConfig.base_exec_prefix>`"
 msgstr ":c:member:`base_exec_prefix <PyConfig.base_exec_prefix>`"
 
-#, fuzzy
-#| msgid "``str``"
 msgid "``str | None``"
-msgstr "``str``"
+msgstr "``str | None``"
 
 msgid "``\"base_executable\"``"
 msgstr "``\"base_executable\"``"
@@ -485,15 +481,11 @@ msgstr "``\"isolated\"``"
 msgid ":c:member:`isolated <PyConfig.isolated>`"
 msgstr ":c:member:`isolated <PyConfig.isolated>`"
 
-#, fuzzy
-#| msgid "``\"site_import\"``"
 msgid "``\"lazy_imports\"``"
-msgstr "``\"site_import\"``"
+msgstr "``\"lazy_imports\"``"
 
-#, fuzzy
-#| msgid ":c:member:`site_import <PyConfig.site_import>`"
 msgid ":c:member:`lazy_imports <PyConfig.lazy_imports>`"
-msgstr ":c:member:`site_import <PyConfig.site_import>`"
+msgstr ":c:member:`lazy_imports <PyConfig.lazy_imports>`"
 
 msgid "``\"legacy_windows_fs_encoding\"``"
 msgstr "``\"legacy_windows_fs_encoding\"``"
@@ -735,7 +727,7 @@ msgid ":c:member:`_pystats <PyConfig._pystats>`"
 msgstr ":c:member:`_pystats <PyConfig._pystats>`"
 
 msgid "The type ``str | None`` means that the option is an optional string which can be set to ``NULL``."
-msgstr ""
+msgstr "نوع ``str | None`` به این معناست که گزینه یک رشته‌ی اختیاری است که می‌توان آن را روی ``NULL`` تنظیم کرد."
 
 msgid "Visibility:"
 msgstr "پدیداری:"
@@ -981,27 +973,6 @@ msgstr "به‌طور داخلی، پایتون از ماکروهایی استف
 msgid "Example::"
 msgstr "مثال::"
 
-#, fuzzy
-#| msgid ""
-#| "PyStatus alloc(void **ptr, size_t size)\n"
-#| "{\n"
-#| "    *ptr = PyMem_RawMalloc(size);\n"
-#| "    if (*ptr == NULL) {\n"
-#| "        return PyStatus_NoMemory();\n"
-#| "    }\n"
-#| "    return PyStatus_Ok();\n"
-#| "}\n"
-#| "\n"
-#| "int main(int argc, char **argv)\n"
-#| "{\n"
-#| "    void *ptr;\n"
-#| "    PyStatus status = alloc(&ptr, 16);\n"
-#| "    if (PyStatus_Exception(status)) {\n"
-#| "        Py_ExitStatusException(status);\n"
-#| "    }\n"
-#| "    PyMem_Free(ptr);\n"
-#| "    return 0;\n"
-#| "}"
 msgid ""
 "PyStatus alloc(void **ptr, size_t size)\n"
 "{\n"
@@ -1039,7 +1010,7 @@ msgstr ""
 "    if (PyStatus_Exception(status)) {\n"
 "        Py_ExitStatusException(status);\n"
 "    }\n"
-"    PyMem_Free(ptr);\n"
+"    PyMem_RawFree(ptr);\n"
 "    return 0;\n"
 "}"
 
@@ -1082,15 +1053,11 @@ msgstr "``PYMEM_ALLOCATOR_PYMALLOC`` (``5``): :ref:`تخصیص‌دهنده حا
 msgid "``PYMEM_ALLOCATOR_PYMALLOC_DEBUG`` (``6``): :ref:`Python pymalloc memory allocator <pymalloc>` with :ref:`debug hooks <pymem-debug-hooks>`."
 msgstr "``PYMEM_ALLOCATOR_PYMALLOC_DEBUG`` (``6``): :ref:`تخصیص‌دهنده حافظه pymalloc پایتون <pymalloc>` به همراه :ref:`قلاب‌های اشکال‌زدایی <pymem-debug-hooks>`."
 
-#, fuzzy
-#| msgid "``PYMEM_ALLOCATOR_MIMALLOC`` (``6``): use ``mimalloc``, a fast malloc replacement."
 msgid "``PYMEM_ALLOCATOR_MIMALLOC`` (``7``): use ``mimalloc``, a fast malloc replacement."
-msgstr "``PYMEM_ALLOCATOR_MIMALLOC`` (``6``): استفاده از ``mimalloc``، جایگزین سریعی برای malloc."
+msgstr "``PYMEM_ALLOCATOR_MIMALLOC`` (``7``): استفاده از ``mimalloc``، جایگزین سریعی برای malloc."
 
-#, fuzzy
-#| msgid "``PYMEM_ALLOCATOR_MIMALLOC_DEBUG`` (``7``): use ``mimalloc``, a fast malloc replacement with :ref:`debug hooks <pymem-debug-hooks>`."
 msgid "``PYMEM_ALLOCATOR_MIMALLOC_DEBUG`` (``8``): use ``mimalloc``, a fast malloc replacement with :ref:`debug hooks <pymem-debug-hooks>`."
-msgstr "``PYMEM_ALLOCATOR_MIMALLOC_DEBUG`` (``7``): استفاده از ``mimalloc``، جایگزین سریعی برای malloc با :ref:`قلاب‌های اشکال‌زدایی <pymem-debug-hooks>`."
+msgstr "``PYMEM_ALLOCATOR_MIMALLOC_DEBUG`` (``8``): استفاده از ``mimalloc``، جایگزین سریعی برای malloc با :ref:`قلاب‌های اشکال‌زدایی <pymem-debug-hooks>`."
 
 msgid "``PYMEM_ALLOCATOR_PYMALLOC`` and ``PYMEM_ALLOCATOR_PYMALLOC_DEBUG`` are not supported if Python is :option:`configured using --without-pymalloc <--without-pymalloc>`."
 msgstr "``PYMEM_ALLOCATOR_PYMALLOC`` و ``PYMEM_ALLOCATOR_PYMALLOC_DEBUG`` در صورتی که پایتون با :option:`--without-pymalloc <--without-pymalloc>` پیکربندی شده باشد، پشتیبانی نمی‌شوند."
@@ -1355,10 +1322,8 @@ msgstr "پیش‌فرض: ``NULL``."
 msgid "See also the :c:member:`~PyConfig.orig_argv` member."
 msgstr "همچنین عضو :c:member:`~PyConfig.orig_argv` را ببینید."
 
-#, fuzzy
-#| msgid "If equals to zero, ``Py_RunMain()`` prepends a potentially unsafe path to :data:`sys.path` at startup:"
 msgid "If equals to zero, ``Py_RunMain()`` prepends a potentially unsafe :data:`sys._path0` to :data:`sys.path` at startup:"
-msgstr "اگر برابر با صفر باشد، ``Py_RunMain()`` هنگام راه‌اندازی یک مسیر بالقوه ناامن را به ابتدای :data:`sys.path` اضافه می‌کند:"
+msgstr "اگر برابر با صفر باشد، ``Py_RunMain()`` هنگام راه‌اندازی یک :data:`sys._path0` بالقوه ناامن را به ابتدای :data:`sys.path` اضافه می‌کند:"
 
 msgid "If :c:member:`argv[0] <PyConfig.argv>` is equal to ``L\"-m\"`` (``python -m module``), prepend the current working directory."
 msgstr "اگر :c:member:`argv[0] <PyConfig.argv>` برابر با ``L\"-m\"`` (``python -m module``) باشد، پوشه‌ی کاری جاری به ابتدا افزوده می‌شود."
@@ -1627,18 +1592,14 @@ msgstr "اگر بزرگ‌تر از ``0`` باشد، حالت تعاملی (REPL
 msgid "Incremented by the :option:`-i` command line option."
 msgstr "توسط گزینه‌ی خط فرمان :option:`-i` افزایش می‌یابد."
 
-#, fuzzy
-#| msgid "Configures the :ref:`integer string conversion length limitation <int_max_str_digits>`.  An initial value of ``-1`` means the value will be taken from the command line or environment or otherwise default to 4300 (:data:`sys.int_info.default_max_str_digits`).  A value of ``0`` disables the limitation.  Values greater than zero but less than 640 (:data:`sys.int_info.str_digits_check_threshold`) are unsupported and will produce an error."
 msgid "Configures the :ref:`integer string conversion length limitation <int_max_str_digits>`.  An initial value of ``-1`` means the value will be taken from the command line or environment or otherwise default to :data:`sys.int_info.default_max_str_digits`.  A value of ``0`` disables the limitation.  Values greater than zero but less than :data:`sys.int_info.str_digits_check_threshold` are unsupported and will produce an error."
-msgstr ":ref:`محدودیت طول تبدیل رشته به عدد صحیح <int_max_str_digits>` را پیکربندی می‌کند. مقدار اولیه‌ی ``-1`` به این معناست که مقدار از خط فرمان یا محیط گرفته می‌شود و در غیر این صورت مقدار پیش‌فرض ۴۳۰۰ (:data:`sys.int_info.default_max_str_digits`) خواهد بود. مقدار ``0`` این محدودیت را غیرفعال می‌کند. مقادیر بزرگ‌تر از صفر اما کوچک‌تر از ۶۴۰ (:data:`sys.int_info.str_digits_check_threshold`) پشتیبانی نمی‌شوند و منجر به خطا می‌شوند."
+msgstr ":ref:`محدودیت طول تبدیل رشته به عدد صحیح <int_max_str_digits>` را پیکربندی می‌کند. مقدار اولیه‌ی ``-1`` به این معناست که مقدار از خط فرمان یا محیط گرفته می‌شود و در غیر این صورت به‌طور پیش‌فرض :data:`sys.int_info.default_max_str_digits` خواهد بود. مقدار ``0`` این محدودیت را غیرفعال می‌کند. مقادیر بزرگ‌تر از صفر اما کوچک‌تر از :data:`sys.int_info.str_digits_check_threshold` پشتیبانی نمی‌شوند و منجر به خطا می‌شوند."
 
 msgid "Configured by the :option:`-X int_max_str_digits <-X>` command line flag or the :envvar:`PYTHONINTMAXSTRDIGITS` environment variable."
 msgstr "با پرچم خط فرمان :option:`-X int_max_str_digits <-X>` یا متغیر محیطی :envvar:`PYTHONINTMAXSTRDIGITS` پیکربندی می‌شود."
 
-#, fuzzy
-#| msgid "Default: ``-1`` in Python mode.  4300 (:data:`sys.int_info.default_max_str_digits`) in isolated mode."
 msgid "Default: ``-1`` in Python mode. :data:`sys.int_info.default_max_str_digits` in isolated mode."
-msgstr "پیش‌فرض: ``-1`` در حالت پایتون.  ۴۳۰۰ (:data:`sys.int_info.default_max_str_digits`) در حالت ایزوله."
+msgstr "پیش‌فرض: ``-1`` در حالت پایتون. :data:`sys.int_info.default_max_str_digits` در حالت ایزوله."
 
 msgid "If the value of :c:member:`~PyConfig.cpu_count` is not ``-1`` then it will override the return values of :func:`os.cpu_count`, :func:`os.process_cpu_count`, and :func:`multiprocessing.cpu_count`."
 msgstr "اگر مقدار :c:member:`~PyConfig.cpu_count` برابر ``-1`` نباشد، مقادیر بازگشتی :func:`os.cpu_count`، :func:`os.process_cpu_count` و :func:`multiprocessing.cpu_count` را بازنویسی می‌کند."
@@ -1671,15 +1632,13 @@ msgid "See also the :ref:`Isolated Configuration <init-isolated-conf>` and :c:me
 msgstr "همچنین :ref:`پیکربندی ایزوله <init-isolated-conf>` و :c:member:`PyPreConfig.isolated` را ببینید."
 
 msgid "Control :ref:`lazy imports <lazy-imports>`."
-msgstr ""
+msgstr ":ref:`ایمپورت‌های تنبل <lazy-imports>` را کنترل می‌کند."
 
 msgid "A value of ``-1`` selects the default behavior, which respects :keyword:`lazy` and :attr:`module.__lazy_modules__`. A value of ``1`` makes eligible module-scope imports lazy by default. The :ref:`lazy import restrictions <lazy-imports>` apply in both modes. A value of ``0`` is invalid."
-msgstr ""
+msgstr "مقدار ``-1`` رفتار پیش‌فرض را انتخاب می‌کند که :keyword:`lazy` و :attr:`module.__lazy_modules__` را رعایت می‌کند. مقدار ``1`` ایمپورت‌های واجد شرایط در محدوده‌ی ماژول را به‌طور پیش‌فرض تنبل می‌کند. :ref:`محدودیت‌های ایمپورت تنبل <lazy-imports>` در هر دو حالت اعمال می‌شوند. مقدار ``0`` نامعتبر است."
 
-#, fuzzy
-#| msgid "Configured by the :option:`-X int_max_str_digits <-X>` command line flag or the :envvar:`PYTHONINTMAXSTRDIGITS` environment variable."
 msgid "Configured by the :option:`-X lazy_imports <-X>` command line option or the :envvar:`PYTHON_LAZY_IMPORTS` environment variable."
-msgstr "با پرچم خط فرمان :option:`-X int_max_str_digits <-X>` یا متغیر محیطی :envvar:`PYTHONINTMAXSTRDIGITS` پیکربندی می‌شود."
+msgstr "با گزینه‌ی خط فرمان :option:`-X lazy_imports <-X>` یا متغیر محیطی :envvar:`PYTHON_LAZY_IMPORTS` پیکربندی می‌شود."
 
 msgid "If non-zero, use :class:`io.FileIO` instead of :class:`!io._WindowsConsoleIO` for :data:`sys.stdin`, :data:`sys.stdout` and :data:`sys.stderr`."
 msgstr "اگر غیر صفر باشد، به‌جای :class:`!io._WindowsConsoleIO` از :class:`io.FileIO` برای :data:`sys.stdin`، :data:`sys.stdout` و :data:`sys.stderr` استفاده می‌شود."
@@ -1936,10 +1895,8 @@ msgstr "استفاده از :ref:`متغیرهای محیطی <using-on-envvars>
 msgid "If equals to zero, ignore the :ref:`environment variables <using-on-envvars>`."
 msgstr "اگر برابر با صفر باشد، :ref:`متغیرهای محیطی <using-on-envvars>` نادیده گرفته می‌شوند."
 
-#, fuzzy
-#| msgid "Set to ``0`` by the :option:`-S` command line option."
 msgid "Set to ``0`` by the :option:`-E` command-line option."
-msgstr "با گزینه‌ی خط فرمان :option:`-S` روی ``0`` تنظیم می‌شود."
+msgstr "با گزینه‌ی خط فرمان :option:`-E` روی ``0`` تنظیم می‌شود."
 
 msgid "If non-zero, ``stdout`` and ``stderr`` will be redirected to the system log."
 msgstr "اگر نا‌صفر باشد، ``stdout`` و ``stderr`` به گزارش سیستم بازهدایت خواهند شد."

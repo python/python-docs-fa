@@ -56,10 +56,8 @@ msgstr "پیش از آنکه فیلد‌هایی که به ظرف‌های دی�
 msgid "The object's memory must be deallocated using :c:func:`PyObject_GC_Del`."
 msgstr "حافظه‌ی شیء باید با استفاده از :c:func:`PyObject_GC_Del` آزاد شود."
 
-#, fuzzy
-#| msgid "If a type adds the Py_TPFLAGS_HAVE_GC, then it *must* implement at least a :c:member:`~PyTypeObject.tp_traverse` handler or explicitly use one from its subclass or subclasses."
 msgid "If a type adds the Py_TPFLAGS_HAVE_GC, then it *must* implement at least a :c:member:`~PyTypeObject.tp_traverse` handler or explicitly use one from a base class."
-msgstr "اگر نوعی Py_TPFLAGS_HAVE_GC را اضافه کند، آن‌گاه *باید* حداقل یک هندلر :c:member:`~PyTypeObject.tp_traverse` را پیاده‌سازی کند یا صریحاً از هندلری در زیرکلاس یا زیرکلاس‌های خود استفاده کند."
+msgstr "اگر نوعی Py_TPFLAGS_HAVE_GC را اضافه کند، آن‌گاه *باید* حداقل یک هندلر :c:member:`~PyTypeObject.tp_traverse` را پیاده‌سازی کند یا صریحاً از هندلری در یک کلاس پایه استفاده کند."
 
 msgid "When calling :c:func:`PyType_Ready` or some of the APIs that indirectly call it like :c:func:`PyType_FromSpecWithBases` or :c:func:`PyType_FromSpec` the interpreter will automatically populate the :c:member:`~PyTypeObject.tp_flags`, :c:member:`~PyTypeObject.tp_traverse` and :c:member:`~PyTypeObject.tp_clear` fields if the type inherits from a class that implements the garbage collector protocol and the child class does *not* include the :c:macro:`Py_TPFLAGS_HAVE_GC` flag."
 msgstr "هنگام فراخوانی :c:func:`PyType_Ready` یا برخی از API‌هایی که به‌طور غیرمستقیم آن را فراخوانی می‌کنند، مانند :c:func:`PyType_FromSpecWithBases` یا :c:func:`PyType_FromSpec`، اگر نوع از کلاسی ارث‌بری کند که پروتکل زباله‌روب را پیاده‌سازی کرده باشد و کلاس فرزند شامل پرچم :c:macro:`Py_TPFLAGS_HAVE_GC` *نباشد*، مفسر به‌طور خودکار فیلدهای :c:member:`~PyTypeObject.tp_flags`، :c:member:`~PyTypeObject.tp_traverse` و :c:member:`~PyTypeObject.tp_clear` را پر می‌کند."
@@ -106,10 +104,8 @@ msgstr "حافظه‌ی تخصیص‌یافته توسط این تابع بای�
 msgid "The function is marked as unstable because the final mechanism for reserving extra data after an instance is not yet decided. For allocating a variable number of fields, prefer using :c:type:`PyVarObject` and :c:member:`~PyTypeObject.tp_itemsize` instead."
 msgstr "این تابع به‌عنوان ناپاید علامت‌گذاری شده است زیرا سازوکار نهایی برای رزرو داده‌های اضافی پس از یک نمونه هنوز تصمیم‌گیری نشده است. برای تخصیص تعداد متغیری از فیلدها، بهتر است به‌جای آن از :c:type:`PyVarObject` و :c:member:`~PyTypeObject.tp_itemsize` استفاده کنید."
 
-#, fuzzy
-#| msgid "Resize an object allocated by :c:macro:`PyObject_NewVar`. Returns the resized object of type ``TYPE*`` (refers to any C type) or ``NULL`` on failure."
 msgid "Resize an object allocated by :c:macro:`PyObject_GC_NewVar`. Returns the resized object of type ``TYPE*`` (refers to any C type) or ``NULL`` on failure."
-msgstr "تغییر اندازه‌ی شیء‌ای که توسط :c:macro:`PyObject_NewVar` تخصیص‌یافته است. شیء تغییراندازه‌یافته از نوع ``TYPE*`` (منظور هر نوع C است) را برمی‌گرداند یا در صورت شکست ``NULL``."
+msgstr "تغییر اندازه‌ی شیء‌ای که توسط :c:macro:`PyObject_GC_NewVar` تخصیص‌یافته است. شیء تغییراندازه‌یافته از نوع ``TYPE*`` (منظور هر نوع C است) را برمی‌گرداند یا در صورت شکست ``NULL``."
 
 msgid "*op* must be of type :c:expr:`PyVarObject *` and must not be tracked by the collector yet. *newsize* must be of type :c:type:`Py_ssize_t`."
 msgstr "*op* باید از نوع :c:expr:`PyVarObject *` باشد و هنوز توسط جمع‌کننده زباله پیگیری نشده باشد. *newsize* باید از نوع :c:type:`Py_ssize_t` باشد."
@@ -180,13 +176,11 @@ msgstr "پیمایش"
 msgid "The :c:member:`~PyTypeObject.tp_traverse` handler must have the following type:"
 msgstr "هندلر :c:member:`~PyTypeObject.tp_traverse` باید از نوع زیر باشد:"
 
-#, fuzzy
-#| msgid "Traversal function for a garbage-collected object, used by the garbage collector to detect reference cycles. Implementations must call the *visit* function for each object directly contained by *self*, with the parameters to *visit* being the contained object and the *arg* value passed to the handler.  The *visit* function must not be called with a ``NULL`` object argument.  If *visit* returns a non-zero value, that value should be returned immediately."
 msgid "Traversal function for a garbage-collected object, used by the garbage collector to detect reference cycles. Implementations must call the *visit* function for each object directly contained by *self*, with the parameters to *visit* being the contained object and the *arg* value passed to the handler.  The *visit* function must not be called with a ``NULL`` object argument.  If *visit* returns a non-zero value, that value should be returned immediately. Otherwise, return zero."
-msgstr "تابع پیمایش برای یک شیء جمع‌آوری‌شده در زباله‌جمع‌کن، که توسط زباله‌جمع‌کن برای تشخیص چرخه‌های ارجاع استفاده می‌شود. پیاده‌سازی‌ها باید تابع *visit* را برای هر شیء که مستقیماً توسط *self* دربرگرفته شده است فراخوانی کنند، به طوری که پارامترهای ارسالی به *visit* شامل شیء محصورشده و مقدار *arg* ارسال‌شده به هندلر باشند. تابع *visit* نباید با یک آرگومان شیء ``NULL`` فراخوانی شود. اگر *visit* یک مقدار غیرصفر برگرداند، آن مقدار باید بلافاصله بازگردانده شود."
+msgstr "تابع پیمایش برای یک شیء جمع‌آوری‌شده در زباله‌جمع‌کن، که توسط زباله‌جمع‌کن برای تشخیص چرخه‌های ارجاع استفاده می‌شود. پیاده‌سازی‌ها باید تابع *visit* را برای هر شیء که مستقیماً توسط *self* دربرگرفته شده است فراخوانی کنند، به طوری که پارامترهای ارسالی به *visit* شامل شیء محصورشده و مقدار *arg* ارسال‌شده به هندلر باشند. تابع *visit* نباید با یک آرگومان شیء ``NULL`` فراخوانی شود. اگر *visit* یک مقدار غیرصفر برگرداند، آن مقدار باید بلافاصله بازگردانده شود. در غیر این صورت، صفر را برگردانید."
 
 msgid "The garbage collector can call :c:member:`~PyTypeObject.tp_traverse` more than once for the same object during a collection.  If the object's references do not change, each traversal must visit the same references. In particular, do not skip a reference because a lock is busy. If one traversal visits a reference and a later traversal skips it, the collector can clear an object that is still reachable."
-msgstr ""
+msgstr "زباله‌روب می‌تواند در طول یک جمع‌آوری، :c:member:`~PyTypeObject.tp_traverse` را بیش از یک بار برای همان شیء فراخوانی کند.  اگر ارجاع‌های شیء تغییر نکنند، هر پیمایش باید همان ارجاع‌ها را بازدید کند. به‌ویژه، اگر یک قفل مشغول است، ارجاعی را نادیده نگیرید. اگر یک پیمایش ارجاعی را بازدید کند و پیمایش بعدی آن را نادیده بگیرد، زباله‌روب می‌تواند شیئی را که هنوز قابل دسترسی است پاک کند."
 
 msgid "A typical :c:member:`!tp_traverse` function calls the :c:func:`Py_VISIT` convenience macro on each of the instance's members that are Python objects that the instance owns. For example, this is a (slightly outdated) traversal function for the :py:class:`threading.local` class::"
 msgstr "یک تابع :c:member:`!tp_traverse` معمولی، ماکروی کمکی :c:func:`Py_VISIT` را روی هر یک از اعضای نمونه فراخوانی می‌کند که از اشیای پایتون متعلق به نمونه هستند. برای نمونه، این یک تابع پیمایش (کمی قدیمی‌شده) برای کلاس :py:class:`threading.local` است::"
@@ -279,15 +273,6 @@ msgstr "اگر عبارت :c:expr:`PyObject *` *o* برابر با ``NULL`` نی
 msgid "This corresponds roughly to::"
 msgstr "این مورد تقریباً با این معادل است::"
 
-#, fuzzy
-#| msgid ""
-#| "#define Py_VISIT(o)                             \\\n"
-#| "   if (op) {                                    \\\n"
-#| "      int visit_result = visit(o, arg);         \\\n"
-#| "      if (visit_result != 0) {                  \\\n"
-#| "         return visit_result;                   \\\n"
-#| "      }                                         \\\n"
-#| "   }"
 msgid ""
 "#define Py_VISIT(o)                             \\\n"
 "   if (o) {                                    \\\n"
@@ -298,7 +283,7 @@ msgid ""
 "   }"
 msgstr ""
 "#define Py_VISIT(o)                             \\\n"
-"   if (op) {                                    \\\n"
+"   if (o) {                                    \\\n"
 "      int visit_result = visit(o, arg);         \\\n"
 "      if (visit_result != 0) {                  \\\n"
 "         return visit_result;                   \\\n"

@@ -476,10 +476,8 @@ msgstr "پرچم ``Py_TPFLAGS_HEAPTYPE`` تنظیم نشده است، :c:func:`P
 msgid "This slot may not be used with :c:func:`PyType_GetSlot`. Use :c:func:`PyType_GetFlags` instead."
 msgstr "این جایگاه را نمی‌توان با :c:func:`PyType_GetSlot` استفاده کرد. به‌جای آن از :c:func:`PyType_GetFlags` استفاده کنید."
 
-#, fuzzy
-#| msgid ":c:member:`Slot ID <PySlot.sl_id>` for type flags, used to set :c:member:`PyTypeObject.tp_bases`."
 msgid ":c:member:`Slot ID <PySlot.sl_id>` for base types, used to set :c:member:`PyTypeObject.tp_bases`."
-msgstr ":c:member:`Slot ID <PySlot.sl_id>` برای پرچم‌های نوع، که برای تنظیم :c:member:`PyTypeObject.tp_bases` استفاده می‌شود."
+msgstr ":c:member:`Slot ID <PySlot.sl_id>` برای انواع پایه، که برای تنظیم :c:member:`PyTypeObject.tp_bases` استفاده می‌شود."
 
 msgid "The slot can be set to a tuple of type objects which the newly created type should inherit from, like the \"positional arguments\" of a Python :ref:`class definition <class>`."
 msgstr "این جایگاه را می‌توان روی تاپلی از شیءهای نوع تنظیم کرد که نوع تازه ایجادشده باید از آن‌ها ارث‌بری کند، مانند «آرگومان‌های جایگاهی» در :ref:`تعریف کلاس <class>` پایتون."
@@ -575,10 +573,8 @@ msgstr "یک :ref:`نوع هیپ <heap-types>` از *spec* بسازید و با�
 msgid "A non-``NULL`` *metaclass* argument corresponds to the :c:macro:`Py_tp_metaclass` slot."
 msgstr "یک آرگومان *metaclass* غیر-``NULL`` با جایگاه :c:macro:`Py_tp_metaclass` مطابقت دارد."
 
-#, fuzzy
-#| msgid "A non-``NULL`` *bases* argument corresponds to the :c:data:`Py_tp_bases` slot, and takes precedence over :c:data:`Py_tp_bases` and :c:data:`Py_tp_bases` slots."
 msgid "A non-``NULL`` *bases* argument corresponds to the :c:data:`Py_tp_bases` slot, and takes precedence over :c:data:`Py_tp_base` and :c:data:`Py_tp_bases` slots."
-msgstr "یک آرگومان *bases* غیر-``NULL`` با جایگاه :c:data:`Py_tp_bases` مطابقت دارد و بر جایگاه‌های :c:data:`Py_tp_bases` و :c:data:`Py_tp_bases` اولویت دارد."
+msgstr "یک آرگومان *bases* غیر-``NULL`` با جایگاه :c:data:`Py_tp_bases` مطابقت دارد و بر جایگاه‌های :c:data:`Py_tp_base` و :c:data:`Py_tp_bases` اولویت دارد."
 
 msgid "A non-``NULL`` *module* argument corresponds to the :c:macro:`Py_tp_module` slot."
 msgstr "یک آرگومان *ماژول* غیر ``NULL`` متناظر با جایگاه :c:macro:`Py_tp_module` است."
@@ -652,13 +648,6 @@ msgstr "توجه داشته باشید که ممکن است یک آرایه‌ی
 msgid "Each :c:type:`!PyType_Slot` structure ``tpslot`` is interpreted as the following :c:type:`PySlot` structure::"
 msgstr "هر ساختار :c:type:`!PyType_Slot` به نام ``tpslot`` به عنوان ساختار :c:type:`PySlot` زیر تفسیر می‌شود::"
 
-#, fuzzy
-#| msgid ""
-#| "(PySlot){\n"
-#| "   .sl_id=tpslot.slot,\n"
-#| "   .sl_flags=PySlot_INTPTR | sub_static,\n"
-#| "   .sl_ptr=tpslot.func\n"
-#| "}"
 msgid ""
 "(PySlot){\n"
 "   .sl_id=tpslot.slot,\n"
@@ -669,7 +658,7 @@ msgstr ""
 "(PySlot){\n"
 "   .sl_id=tpslot.slot,\n"
 "   .sl_flags=PySlot_INTPTR | sub_static,\n"
-"   .sl_ptr=tpslot.func\n"
+"   .sl_ptr=tpslot.pfunc\n"
 "}"
 
 msgid "where ``sub_static`` is ``PySlot_STATIC`` if the slot requires the flag (such as for :c:macro:`Py_tp_methods`), or if this flag is present on the \"parent\" :c:macro:`!Py_tp_slots` slot (if any)."

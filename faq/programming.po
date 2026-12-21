@@ -1198,13 +1198,6 @@ msgstr "آیا می‌توانم یک رشته خام را با تعداد فر�
 msgid "A raw string ending with an odd number of backslashes will escape the string's quote::"
 msgstr "رشته خامی که با تعداد فردی از بک‌اسلش‌ها تمام می‌شود، علامت نقل‌قول رشته را خنثی می‌کند::"
 
-#, fuzzy
-#| msgid ""
-#| ">>> r'C:\\this\\will\\not\\work\\'\n"
-#| "  File \"<stdin>\", line 1\n"
-#| "    r'C:\\this\\will\\not\\work\\'\n"
-#| "    ^\n"
-#| "SyntaxError: unterminated string literal (detected at line 1)"
 msgid ""
 ">>> r'C:\\this\\will\\not\\work\\'\n"
 "  File \"<stdin>\", line 1\n"
@@ -1216,7 +1209,7 @@ msgstr ""
 "  File \"<stdin>\", line 1\n"
 "    r'C:\\this\\will\\not\\work\\'\n"
 "    ^\n"
-"SyntaxError: unterminated string literal (detected at line 1)"
+"SyntaxError: unterminated string literal (detected at line 1); perhaps you escaped the end quote?"
 
 msgid "There are several workarounds for this. One is to use regular strings and double the backslashes::"
 msgstr "برای این موضوع چند راه‌حل جایگزین وجود دارد. یکی از آن‌ها استفاده از رشته‌های معمولی و دو برابر کردن بک‌اسلش‌ها است::"
@@ -1379,7 +1372,7 @@ msgstr ""
 "    ...  # do something with x ..."
 
 msgid "This returns a reverse iterator without modifying your original sequence."
-msgstr ""
+msgstr "این یک پیمایش‌گر معکوس را بدون تغییر دادن دنباله‌ی اصلی شما برمی‌گرداند."
 
 msgid "How do you remove duplicates from a list?"
 msgstr "چگونه موارد تکراری را از یک فهرست حذف می‌کنید؟"
@@ -1915,10 +1908,8 @@ msgstr ""
 "    def meth(self):\n"
 "        super().meth()  # calls Base.meth"
 
-#, fuzzy
-#| msgid "In the example, :func:`super` will automatically determine the instance from which it was called (the ``self`` value), look up the :term:`method resolution order` (MRO) with ``type(self).__mro__``, and return the next in line after ``Derived`` in the MRO: ``Base``."
 msgid "In the example, :func:`super` will automatically determine the instance from which it was called (the ``self`` value), look up the :term:`method resolution order` (MRO) with ``type(self).__mro__``, and return a proxy that searches for methods starting with the next class after ``Derived`` in the MRO: ``Base``."
-msgstr "در این مثال، :func:`super` به‌طور خودکار نمونه‌ای را که از آن فراخوانی شده است (مقدار ``self``) تعیین می‌کند، :term:`method resolution order` (MRO) را با ``type(self).__mro__`` جستجو می‌کند، و مورد بعدی در ترتیب پس از ``Derived`` در MRO را برمی‌گرداند: ``Base``."
+msgstr "در این مثال، :func:`super` به‌طور خودکار نمونه‌ای را که از آن فراخوانی شده است (مقدار ``self``) تعیین می‌کند، :term:`ترتیب حل متد <method resolution order>` (MRO) را با ``type(self).__mro__`` جست‌وجو می‌کند، و یک پراکسی برمی‌گرداند که متدها را از کلاس بعدی پس از ``Derived`` در MRO، یعنی ``Base``، جست‌وجو می‌کند."
 
 msgid "How can I organize my code to make it easier to change the base class?"
 msgstr "چگونه می‌توانم کد خود را سازمان‌دهی کنم تا تغییر کلاس پایه آسان‌تر شود؟"
@@ -1974,10 +1965,8 @@ msgstr ""
 msgid "``c.count`` also refers to ``C.count`` for any ``c`` such that ``isinstance(c, C)`` holds, unless overridden by ``c`` itself or by some class on the base-class search path from ``c.__class__`` back to ``C``."
 msgstr "``c.count`` همچنین برای هر ``c`` که ``isinstance(c, C)`` برقرار باشد، به ``C.count`` ارجاع می‌دهد، مگر اینکه خود ``c`` یا کلاسی در مسیر جستجوی کلاس پایه از ``c.__class__`` تا ``C`` آن را بازنویسی کرده باشد."
 
-#, fuzzy
-#| msgid "Caution: within a method of C, an assignment like ``self.count = 42`` creates a new and unrelated instance named \"count\" in ``self``'s own dict.  Rebinding of a class-static data name must always specify the class whether inside a method or not::"
 msgid "Caution: within a method of C, an assignment like ``self.count = 42`` creates a new and unrelated attribute named \"count\" in ``self``'s own dict.  Rebinding of a class-static data name must always specify the class whether inside a method or not::"
-msgstr "هشدار: در داخل یک متد از C، انتسابی مانند ``self.count = 42`` یک نمونه جدید و نامرتبط به نام \"count\" در دیکشنری خود ``self`` ایجاد می‌کند. برای انتساب مجدد یک نام داده‌ی ایستای کلاس، همیشه باید کلاس مشخص شود، چه داخل یک متد و چه خارج از آن::"
+msgstr "هشدار: در داخل یک متد از C، انتسابی مانند ``self.count = 42`` یک ویژگی جدید و نامرتبط به نام \"count\" در دیکشنری خود ``self`` ایجاد می‌کند. برای مقیدسازی مجدد یک نام داده‌ی ایستای کلاس، همیشه باید کلاس مشخص شود، چه درون یک متد و چه خارج از آن::"
 
 msgid "C.count = 314"
 msgstr "C.count = 314"
@@ -2135,13 +2124,11 @@ msgstr "پایتون تمام نمونه‌های یک کلاس (یا یک نو�
 msgid "Why does the result of ``id()`` appear to be not unique?"
 msgstr "چرا به نظر می‌رسد نتیجه ``id()`` یکتا نیست؟"
 
-#, fuzzy
-#| msgid "The :func:`id` builtin returns an integer that is guaranteed to be unique during the lifetime of the object.  Since in CPython, this is the object's memory address, it happens frequently that after an object is deleted from memory, the next freshly created object is allocated at the same position in memory.  This is illustrated by this example:"
 msgid "The :func:`id` builtin returns an integer that is guaranteed to be unique during the lifetime of the object.  In CPython, this is the object's memory address. The first temporary list below can be freed before the second is created, so CPython may reuse its address:"
-msgstr "تابع توکار :func:`id` یک عدد صحیح برمی‌گرداند که یکتا بودن آن در طول عمر شیء تضمین شده است. از آنجا که در CPython، این مقدار نشانی حافظه‌ی شیء است، اغلب اتفاق می‌افتد که پس از حذف یک شیء از حافظه، شیء تازه‌ساخته‌ی بعدی در همان موقعیت حافظه تخصیص داده شود. این موضوع در این مثال نشان داده شده است:"
+msgstr "تابع توکار :func:`id` یک عدد صحیح برمی‌گرداند که تضمین شده است در طول عمر شیء یکتا باشد. در سی‌پایتون، این مقدار نشانی حافظه‌ی شیء است. نخستین فهرست موقت در زیر می‌تواند پیش از ایجاد دومی آزاد شود، بنابراین سی‌پایتون ممکن است نشانی آن را دوباره استفاده کند:"
 
 msgid "If you keep both lists alive, their IDs must differ:"
-msgstr ""
+msgstr "اگر هر دو فهرست را زنده نگه دارید، شناسه‌های آن‌ها باید متفاوت باشد:"
 
 msgid "When can I rely on identity tests with the *is* operator?"
 msgstr "چه زمانی می‌توانم به آزمون‌های هویت با عملگر *is* اتکا کنم؟"

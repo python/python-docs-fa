@@ -124,16 +124,19 @@ msgid "Returns an approximation of the :class:`Header` as a string, using an unl
 msgstr "یک تقریب از :class:`Header` را به عنوان یک رشته بازمی‌گرداند، با استفاده از طول سطر نامحدود. تمام قطعات با استفاده از کدگذاری مشخص شده کدگشایی شده و به‌صورت مناسب به هم متصل می‌شوند. هر قطعه‌ای که مجموعه نویسه‌های آن ``'unknown-8bit'`` باشد، به عنوان اسکی با استفاده از هندلر خطای ``'replace'`` کدگشایی می‌شود."
 
 msgid "Note that :class:`Header` itself does not do any encoded word decoding.  For example, ``str(Header('=?utf-8?q?Caf=C3=A9?='))`` returns the string unchanged.  To obtain a Header object with the encoded words decoded, use :func:`decode_header` and :func:`make_header`::"
-msgstr ""
+msgstr "توجه داشته باشید که خود :class:`Header` هیچ کدگشایی‌ای برای کلمه‌های کدگذاری‌شده انجام نمی‌دهد. برای مثال، ``str(Header('=?utf-8?q?Caf=C3=A9?='))`` رشته را بدون تغییر برمی‌گرداند. برای به دست آوردن یک شیء Header که کلمه‌های کدگذاری‌شده‌ی آن کدگشایی شده‌اند، از :func:`decode_header` و :func:`make_header` استفاده کنید::"
 
 msgid ""
 ">>> from email.header import decode_header, make_header\n"
 ">>> str(make_header(decode_header('=?utf-8?q?Caf=C3=A9?=')))\n"
 "'Café'"
 msgstr ""
+">>> from email.header import decode_header, make_header\n"
+">>> str(make_header(decode_header('=?utf-8?q?Caf=C3=A9?=')))\n"
+"'Café'"
 
 msgid "Alternatively, messages parsed with the :data:`email.policy.default` policy decode their headers automatically."
-msgstr ""
+msgstr "در عوض، پیام‌هایی که با خط‌مشی :data:`email.policy.default` تجزیه می‌شوند، سرآیندهای خود را به‌طور خودکار کدگشایی می‌کنند."
 
 msgid "Added handling for the ``'unknown-8bit'`` charset."
 msgstr "پشتیبانی از مجموعه‌نویسه‌ی ``'unknown-8bit'`` افزوده شد."

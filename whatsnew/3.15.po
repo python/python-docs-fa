@@ -172,10 +172,8 @@ msgstr "این مکانیزم به‌ویژه برای برنامه‌هایی �
 msgid "In the case where loading a lazily imported module fails (for example, if the module does not exist), Python raises the exception at the point of first use rather than at import time. The associated traceback includes both the location where the name was accessed and the original import statement, making it straightforward to diagnose and debug the failure."
 msgstr "در مواردی که بارگذاری یک ماژول ایمپورت‌شده‌ی تنبل با شکست مواجه شود (برای مثال، اگر ماژول وجود نداشته باشد)، پایتون استثنا را در نقطه‌ی اولین استفاده به جای زمان ایمپورت بالا می‌آورد. ردگیری مرتبط شامل هم مکانی است که به نام دسترسی پیدا شده و هم دستور اصلی ایمپورت، که عیب‌یابی و رفع خطا را ساده می‌کند."
 
-#, fuzzy
-#| msgid "For cases where you want to enable lazy loading globally without modifying source code, Python provides the :option:`-X lazy_imports <-X>` command-line option and the :envvar:`PYTHON_LAZY_IMPORTS` environment variable. Both accept two values: ``all`` makes all imports lazy by default, and ``normal`` (the default) respects the ``lazy`` keyword in source code. The :func:`sys.set_lazy_imports` and :func:`sys.get_lazy_imports` functions allow changing and querying this mode at runtime."
 msgid "For cases where you want to enable lazy loading globally without modifying source code, Python provides the :option:`-X lazy_imports <-X>` command-line option and the :envvar:`PYTHON_LAZY_IMPORTS` environment variable. Both accept two values: ``all`` makes eligible module-scope imports lazy by default, and ``normal`` (the default) respects :keyword:`lazy` and :attr:`module.__lazy_modules__`. The :ref:`lazy import restrictions <lazy-imports>` apply in both modes. The :func:`sys.set_lazy_imports` and :func:`sys.get_lazy_imports` functions allow changing and querying this mode at runtime."
-msgstr "برای مواردی که می‌خواهید بارگذاری تنبل را به صورت سراسری و بدون تغییر کد منبع فعال کنید، پایتون گزینه‌ی خط فرمان :option:`-X lazy_imports <-X>` و متغیر محیطی :envvar:`PYTHON_LAZY_IMPORTS` را فراهم می‌کند. هر دو دو مقدار را می‌پذیرند: ``all`` همه ایمپورت‌ها را به طور پیش‌فرض تنبل می‌کند، و ``normal`` (پیش‌فرض) به کلیدواژه ``lazy`` در کد منبع احترام می‌گذارد. توابع :func:`sys.set_lazy_imports` و :func:`sys.get_lazy_imports` امکان تغییر و پرس‌وجوی این حالت را در ران‌تایم فراهم می‌کنند."
+msgstr "برای مواردی که می‌خواهید بارگذاری تنبل را به‌صورت سراسری و بدون تغییر کد منبع فعال کنید، پایتون گزینه‌ی خط فرمان :option:`-X lazy_imports <-X>` و متغیر محیطی :envvar:`PYTHON_LAZY_IMPORTS` را فراهم می‌کند. هر دو دو مقدار را می‌پذیرند: ``all`` ایمپورت‌های واجد شرایط در سطح ماژول را به‌طور پیش‌فرض تنبل می‌کند، و ``normal`` (پیش‌فرض) به :keyword:`lazy` و :attr:`module.__lazy_modules__` احترام می‌گذارد. :ref:`محدودیت‌های ایمپورت تنبل <lazy-imports>` در هر دو حالت اعمال می‌شوند. توابع :func:`sys.set_lazy_imports` و :func:`sys.get_lazy_imports` امکان تغییر و پرس‌وجوی این حالت را در ران‌تایم فراهم می‌کنند."
 
 msgid "For more selective control, :func:`sys.set_lazy_imports_filter` accepts a callable that determines whether a specific module should be loaded lazily. The filter receives three arguments: the importing module's name (or ``None``), the imported module's name, and the fromlist (or ``None`` for regular imports). It should return ``True`` to allow the import to be lazy, or ``False`` to force eager loading. This allows patterns like making only your own application's modules lazy while keeping third-party dependencies eager:"
 msgstr "برای کنترل انتخابی‌تر، تابع :func:`sys.set_lazy_imports_filter` یک شیء فراخوانی‌پذیر را می‌پذیرد که تعیین می‌کند آیا یک ماژول خاص باید به صورت تنبل بارگذاری شود یا خیر. این فیلتر سه آرگومان دریافت می‌کند: نام ماژول ایمپورت‌کننده (یا ``None``)، نام ماژول ایمپورت‌شده، و fromlist (یا ``None`` برای ایمپورت‌های معمولی). این تابع باید ``True`` برگرداند تا به ایمپورت اجازه دهد تنبل باشد، یا ``False`` برگرداند تا بارگذاری اشتیاقی را اجبار کند. این امر الگوهایی مانند تنبل کردن فقط ماژول‌های برنامه‌ی خودتان و در عین حال حفظ وابستگی‌های شخص ثالث به صورت اشتیاقی را امکان‌پذیر می‌سازد:"
@@ -325,7 +323,7 @@ msgid "A new statistical sampling profiler (Tachyon) has been added as :mod:`pro
 msgstr "یک پروفایل‌گیر نمونه‌برداری آماری جدید (تاکیون) به :mod:`profiling.sampling` اضافه شده است. این پروفایل‌گیر امکان تحلیل عملکرد با سربار کم را روی فرایندهای در حال اجرای پایتون بدون نیاز به تغییر کد یا راه‌اندازی مجدد فرایند فراهم می‌کند."
 
 msgid "Tachyon follows earlier work on external sampling profilers such as `Austin <https://github.com/P403n1x87/austin>`__, `py-spy <https://github.com/benfred/py-spy>`__, `Pyflame <https://github.com/uber-archive/pyflame>`__, and `rbspy <https://github.com/rbspy/rbspy>`__. We thank their authors and the wider profiling community for their work and ideas."
-msgstr ""
+msgstr "Tachyon بر کارهای پیشین روی پروفایل‌گیرهای نمونه‌برداری بیرونی مانند `Austin <https://github.com/P403n1x87/austin>`__، `py-spy <https://github.com/benfred/py-spy>`__، `Pyflame <https://github.com/uber-archive/pyflame>`__ و `rbspy <https://github.com/rbspy/rbspy>`__ بنا شده است. ما از نویسندگان آن‌ها و جامعه‌ی گسترده‌ی پروفایل‌گیری برای کارها و ایده‌هایشان سپاسگزاریم."
 
 msgid "Unlike deterministic profilers (such as :mod:`profiling.tracing`) that instrument every function call, the sampling profiler periodically captures stack traces from running processes.  This approach provides virtually zero overhead while achieving sampling rates of **up to 1,000,000 Hz**, making it the fastest sampling profiler available for Python (at the time of its contribution) and ideal for debugging performance issues in production environments. This capability is particularly valuable for debugging performance issues in production systems where traditional profiling approaches would be too intrusive."
 msgstr "برخلاف پروفایل‌گیرهای قطعی (مانند :mod:`profiling.tracing`) که هر فراخوانی تابع را ابزارگذاری می‌کنند، پروفایل‌گیر نمونه‌برداری به‌طور دوره‌ای ردگیری پشته‌ها را از فرایندهای در حال اجرا ثبت می‌کند. این رویکرد عملاً سربار صفر را فراهم می‌کند و در عین حال نرخ‌های نمونه‌برداری **تا ۱,۰۰۰,۰۰۰ هرتز** را به دست می‌آورد، که آن را به سریع‌ترین پروفایل‌گیر نمونه‌برداری موجود برای پایتون (در زمان مشارکت آن) تبدیل می‌کند و برای اشکال‌زدایی مشکلات عملکرد در محیط‌های پروداکشن ایده‌آل است. این قابلیت به‌ویژه برای اشکال‌زدایی مشکلات عملکرد در سیستم‌های پروداکشن که روش‌های سنتی پروفایل‌گیری در آن‌ها بیش از حد مزاحم خواهند بود، بسیار باارزش است."
@@ -1281,10 +1279,8 @@ msgstr "نشان دادن این موضوع از طریق :data:`ssl.HAS_PSK_TLS
 msgid "Added new methods for managing groups used for SSL key agreement:"
 msgstr "افزودن متدهای جدید برای مدیریت گروه‌های استفاده‌شده برای توافق کلید SSL:"
 
-#, fuzzy
-#| msgid ":meth:`ssl.SSLContext.set_groups` sets the groups allowed for doing key agreement, extending the previous :meth:`ssl.SSLContext.set_ecdh_curve` method. This new API provides the ability to list multiple groups and supports fixed-field and post-quantum groups in addition to ECDH curves. This method can also be used to control what key shares are sent in the TLS handshake."
 msgid ":meth:`ssl.SSLContext.set_groups` sets the groups allowed for doing key agreement, extending the previous :meth:`ssl.SSLContext.set_ecdh_curve` method. This new API provides the ability to list multiple groups and supports finite-field and post-quantum groups in addition to ECDH curves. This method can also be used to control what key shares are sent in the TLS handshake."
-msgstr "متد :meth:`ssl.SSLContext.set_groups` گروه‌های مجاز برای انجام توافق کلید را تنظیم می‌کند و متد قبلی :meth:`ssl.SSLContext.set_ecdh_curve` را گسترش می‌دهد. این API جدید توانایی فهرست کردن چندین گروه را فراهم می‌کند و علاوه بر منحنی‌های ECDH، از گروه‌های با فیلد ثابت و پساکوانتومی نیز پشتیبانی می‌کند. همچنین می‌توان از این متد برای کنترل اشتراک‌گذاری‌های کلیدی که در دست‌دهی TLS ارسال می‌شوند، استفاده کرد."
+msgstr "متد :meth:`ssl.SSLContext.set_groups` گروه‌های مجاز برای انجام توافق کلید را تنظیم می‌کند و متد قبلی :meth:`ssl.SSLContext.set_ecdh_curve` را گسترش می‌دهد. این API جدید توانایی فهرست کردن چندین گروه را فراهم می‌کند و علاوه بر منحنی‌های ECDH، از گروه‌های با میدان متناهی و پساکوانتومی نیز پشتیبانی می‌کند. همچنین می‌توان از این متد برای کنترل اینکه چه سهم‌های کلیدی در دست‌دهی TLS ارسال می‌شوند، استفاده کرد."
 
 msgid ":meth:`ssl.SSLSocket.group` returns the group selected for doing key agreement on the current connection after the TLS handshake completes. This call requires OpenSSL 3.2 or later."
 msgstr "متد :meth:`ssl.SSLSocket.group` گروه انتخاب‌شده برای انجام توافق کلید روی اتصال فعلی را پس از اتمام دست‌دهی TLS برمی‌گرداند. این فراخوانی به OpenSSL نسخه ۳.۲ یا بالاتر نیاز دارد."
@@ -2450,42 +2446,28 @@ msgid "(Contributed by Victor Stinner in :gh:`141510`.)"
 msgstr "(مشارکت‌کننده: Victor Stinner در :gh:`141510`.)"
 
 msgid "Add the :pep:`757` export/import functions to the limited C API:"
-msgstr ""
+msgstr "افزودن توابع اکسپورت/ایمپورت :pep:`757` به C API محدود:"
 
-#, fuzzy
-#| msgid ":c:func:`PyBytesWriter_GetData`"
 msgid ":c:func:`PyLong_GetNativeLayout`"
-msgstr ":c:func:`PyBytesWriter_GetData`"
+msgstr ":c:func:`PyLong_GetNativeLayout`"
 
-#, fuzzy
-#| msgid ":c:func:`PyModule_ExecDef`"
 msgid ":c:func:`PyLong_Export`"
-msgstr ":c:func:`PyModule_ExecDef`"
+msgstr ":c:func:`PyLong_Export`"
 
-#, fuzzy
-#| msgid ":c:func:`PyFrozenDict_CheckExact`"
 msgid ":c:func:`PyLong_FreeExport`"
-msgstr ":c:func:`PyFrozenDict_CheckExact`"
+msgstr ":c:func:`PyLong_FreeExport`"
 
-#, fuzzy
-#| msgid ":c:func:`PyBytesWriter_Create`"
 msgid ":c:func:`PyLongWriter_Create`"
-msgstr ":c:func:`PyBytesWriter_Create`"
+msgstr ":c:func:`PyLongWriter_Create`"
 
-#, fuzzy
-#| msgid ":c:func:`PyBytesWriter_Finish`"
 msgid ":c:func:`PyLongWriter_Finish`"
-msgstr ":c:func:`PyBytesWriter_Finish`"
+msgstr ":c:func:`PyLongWriter_Finish`"
 
-#, fuzzy
-#| msgid ":c:func:`PyBytesWriter_Discard`"
 msgid ":c:func:`PyLongWriter_Discard`"
-msgstr ":c:func:`PyBytesWriter_Discard`"
+msgstr ":c:func:`PyLongWriter_Discard`"
 
-#, fuzzy
-#| msgid "(Contributed by Sergey B Kirpichev and Serhiy Storchaka in :gh:`143715`.)"
 msgid "(Contributed by Sergey B Kirpichev in :gh:`143869`.)"
-msgstr "(مشارکت‌کرده توسط Sergey B Kirpichev و Serhiy Storchaka در :gh:`143715`.)"
+msgstr "(مشارکت‌کرده توسط Sergey B Kirpichev در :gh:`143869`.)"
 
 msgid "Add :c:func:`PyObject_CallFinalizerFromDealloc` function to the limited C API. (Contributed by Victor Stinner in :gh:`146063`.)"
 msgstr "تابع :c:func:`PyObject_CallFinalizerFromDealloc` به C API محدود اضافه شد. (مشارکت‌کننده: Victor Stinner در :gh:`146063`.)"

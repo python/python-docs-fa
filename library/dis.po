@@ -282,10 +282,8 @@ msgstr "یک پیمایش‌گر بر روی دستورالعمل‌های مو�
 msgid "The iterator generates a series of :class:`Instruction` named tuples giving the details of each operation in the supplied code."
 msgstr "این پیمایش‌گر دنباله‌ای از تاپل‌های نام‌دار (named tuple) از نوع :class:`Instruction` تولید می‌کند که جزئیات هر عملیات در کد ارائه‌شده را نشان می‌دهد."
 
-#, fuzzy
-#| msgid "The *adaptive* parameter works as it does in :func:`dis`."
 msgid "The *adaptive* parameter works as it does in :func:`~dis.dis`."
-msgstr "پارامتر *adaptive* همان رفتاری را دارد که در :func:`dis` دارد."
+msgstr "پارامتر *adaptive* همان رفتاری را دارد که در :func:`~dis.dis` دارد."
 
 msgid "The *show_caches* parameter is deprecated and has no effect. The iterator generates the :class:`Instruction` instances with the *cache_info* field populated (regardless of the value of *show_caches*) and it no longer generates separate items for the cache entries."
 msgstr "پارامتر *show_caches* منسوخ است و هیچ اثری ندارد. پیمایش‌گر نمونه‌های :class:`Instruction` را با فیلد *cache_info* مقداردهی‌شده تولید می‌کند (صرف‌نظر از مقدار *show_caches*) و دیگر آیتم‌های جداگانه برای ورودی‌های نهانگاه تولید نمی‌کند."
@@ -407,13 +405,11 @@ msgstr "کد بدون عمل. توسط بهینه‌ساز بایت‌کد به�
 msgid "Do nothing code. Used by the interpreter to record :monitoring-event:`BRANCH_LEFT` and :monitoring-event:`BRANCH_RIGHT` events for :mod:`sys.monitoring`."
 msgstr "کد بدون عمل. توسط مفسر برای ثبت رویدادهای :monitoring-event:`BRANCH_LEFT` و :monitoring-event:`BRANCH_RIGHT` برای :mod:`sys.monitoring` استفاده می‌شود."
 
-#, fuzzy
-#| msgid "Removes the iterator from the top of the stack."
 msgid "Removes the iterator and the value pushed with it by :opcode:`GET_ITER` from the top of the stack."
-msgstr "پیمایش‌گر را از بالای پشته حذف می‌کند."
+msgstr "پیمایش‌گر و مقداری را که همراه با آن توسط :opcode:`GET_ITER` روی پشته قرار گرفته است، از بالای پشته حذف می‌کند."
 
 msgid "Two values are now removed."
-msgstr ""
+msgstr "اکنون دو مقدار حذف می‌شوند."
 
 msgid "Removes the top-of-stack item::"
 msgstr "آیتم بالای پشته را حذف می‌کند::"
@@ -424,13 +420,11 @@ msgstr "STACK.pop()"
 msgid "Removes the top-of-stack item. Equivalent to ``POP_TOP``. Used to clean up at the end of loops, hence the name."
 msgstr "آیتم بالای پشته را حذف می‌کند. معادل ``POP_TOP`` است. برای پاک‌سازی در پایان حلقه‌ها استفاده می‌شود، به همین دلیل این نام را دارد."
 
-#, fuzzy
-#| msgid "Implements ``del STACK[-2]``. Used to clean up when a generator exits."
 msgid "Implements ``del STACK[-3:-1]``. Used to clean up when a generator exits."
-msgstr "``del STACK[-2]`` را پیاده‌سازی می‌کند. برای پاک‌سازی هنگام خروج یک تولیدگر استفاده می‌شود."
+msgstr "``del STACK[-3:-1]`` را پیاده‌سازی می‌کند. برای پاک‌سازی هنگام خروج یک تولیدگر استفاده می‌شود."
 
 msgid "The receiver and the value pushed with it by :opcode:`GET_ITER` are removed, instead of only the receiver."
-msgstr ""
+msgstr "گیرنده و مقداری که توسط :opcode:`GET_ITER` همراه آن روی پشته قرار گرفته است حذف می‌شوند، نه فقط گیرنده."
 
 msgid "Push the i-th item to the top of the stack without removing it from its original location::"
 msgstr "آیتم iاُم را بدون حذف آن از محل اصلی‌اش، در بالای پشته قرار می‌دهد::"
@@ -476,16 +470,16 @@ msgid "Implements ``STACK[-1] = ~STACK[-1]``."
 msgstr "``STACK[-1] = ~STACK[-1]`` را پیاده‌سازی می‌کند."
 
 msgid "Replaces ``STACK[-1]`` with an iterator for it and pushes a second value, which is used by :opcode:`FOR_ITER`, :opcode:`SEND` and :opcode:`POP_ITER`."
-msgstr ""
+msgstr "``STACK[-1]`` را با یک پیمایش‌گر برای آن جایگزین می‌کند و مقدار دومی را روی پشته قرار می‌دهد که توسط :opcode:`FOR_ITER`، :opcode:`SEND` و :opcode:`POP_ITER` استفاده می‌شود."
 
 msgid "For some built-in sequence types, such as :class:`list` and :class:`tuple`, the object itself is left on the stack as a \"virtual iterator\" and the index to start iterating from is pushed.  Otherwise, implements ``STACK[-1] = iter(STACK[-1])`` and pushes ``NULL``."
-msgstr ""
+msgstr "برای برخی از انواع دنباله‌ی توکار، مانند :class:`list` و :class:`tuple`، خود شیء به‌عنوان یک «پیمایش‌گر مجازی» روی پشته باقی می‌ماند و اندیس شروع پیمایش روی پشته قرار می‌گیرد. در غیر این صورت، ``STACK[-1] = iter(STACK[-1])`` را پیاده‌سازی می‌کند و ``NULL`` را روی پشته قرار می‌دهد."
 
 msgid "If *yield_from* is non-zero, the instruction is used for ``yield from``: a :term:`coroutine` object is left as is, unless the current code is a regular generator, in which case :exc:`TypeError` is raised."
-msgstr ""
+msgstr "اگر *yield_from* غیرصفر باشد، این دستورالعمل برای ``yield from`` استفاده می‌شود: یک شیء :term:`هم‌روال <coroutine>` همان‌طور که هست باقی می‌ماند، مگر این‌که کد فعلی یک تولیدگر معمولی باشد، که در آن صورت :exc:`TypeError` بالا برده می‌شود."
 
 msgid "A second value is now pushed after the iterator.  The *yield_from* argument was added, replacing the ``GET_YIELD_FROM_ITER`` instruction."
-msgstr ""
+msgstr "اکنون مقدار دومی پس از پیمایش‌گر روی پشته قرار می‌گیرد. آرگومان *yield_from* اضافه شد و دستورالعمل ``GET_YIELD_FROM_ITER`` را جایگزین کرد."
 
 msgid "Implements ``STACK[-1] = bool(STACK[-1])``."
 msgstr "``STACK[-1] = bool(STACK[-1])`` را پیاده‌سازی می‌کند."
@@ -907,10 +901,8 @@ msgstr "``cls``: کلاسی که متد جاری در آن تعریف شده ا�
 msgid "the global ``super``"
 msgstr "``super`` سراسری"
 
-#, fuzzy
-#| msgid "With respect to its argument, it works similarly to :opcode:`LOAD_ATTR`, except that ``namei`` is shifted left by 2 bits instead of 1."
 msgid "With respect to its argument, it works similarly to :opcode:`LOAD_ATTR`, except that ``namei`` is shifted right by 2 bits instead of 1."
-msgstr "از نظر آرگومان خود، مانند :opcode:`LOAD_ATTR` عمل می‌کند، با این تفاوت که ``namei`` به جای ۱ بیت، ۲ بیت به چپ شیفت داده می‌شود."
+msgstr "از نظر آرگومان خود، مانند :opcode:`LOAD_ATTR` عمل می‌کند، با این تفاوت که ``namei`` به جای ۱ بیت، ۲ بیت به راست شیفت داده می‌شود."
 
 msgid "The low bit of ``namei`` signals to attempt a method load, as with :opcode:`LOAD_ATTR`, which results in pushing ``NULL`` and the loaded method. When it is unset a single value is pushed to the stack."
 msgstr "بیت پایینی ``namei`` نشان می‌دهد که باید برای بارگذاری یک متد تلاش شود، مانند :opcode:`LOAD_ATTR`، که باعث می‌شود ``NULL`` و متد بارگذاری‌شده به پشته فشار داده شوند. وقتی این بیت تنظیم‌نشده باشد، یک مقدار واحد به پشته فشار داده می‌شود."
@@ -930,28 +922,26 @@ msgstr "مقایسه‌ی ``is`` را انجام می‌دهد، یا اگر ``i
 msgid "Performs ``in`` comparison, or ``not in`` if ``invert`` is 1."
 msgstr "مقایسه‌ی ``in`` را انجام می‌دهد، یا اگر ``invert`` برابر با ۱ باشد، مقایسه‌ی ``not in`` را انجام می‌دهد."
 
-#, fuzzy
-#| msgid "Imports the module ``co_names[namei]``.  ``STACK[-1]`` and ``STACK[-2]`` are popped and provide the *fromlist* and *level* arguments of :func:`__import__`. The module object is pushed onto the stack.  The current namespace is not affected: for a proper import statement, a subsequent :opcode:`STORE_FAST` instruction modifies the namespace."
 msgid "Imports the module ``co_names[namei >> 2]``. ``STACK[-1]`` and ``STACK[-2]`` supply the *fromlist* and *level* arguments of the import. The instruction removes both values from the stack. The result is a module object or a :class:`lazy import proxy <types.LazyImportType>`. The instruction pushes the result onto the stack."
-msgstr "ماژول ``co_names[namei]`` را ایمپورت می‌کند. ``STACK[-1]`` و ``STACK[-2]`` از پشته برداشته می‌شوند و آرگومان‌های *fromlist* و *level* برای :func:`__import__` را فراهم می‌کنند. شیء ماژول روی پشته قرار می‌گیرد. فضای نام جاری تحت تأثیر قرار نمی‌گیرد: برای یک دستور ایمپورت صحیح، یک دستورالعمل :opcode:`STORE_FAST` بعدی فضای نام را تغییر می‌دهد."
+msgstr "ماژول ``co_names[namei >> 2]`` را ایمپورت می‌کند. ``STACK[-1]`` و ``STACK[-2]`` آرگومان‌های *fromlist* و *level* ایمپورت را فراهم می‌کنند. این دستورالعمل هر دو مقدار را از پشته حذف می‌کند. نتیجه یک شیء ماژول یا یک :class:`پراکسی ایمپورت تنبل <types.LazyImportType>` است. این دستورالعمل نتیجه را روی پشته قرار می‌دهد."
 
 msgid "The instruction does not change the current namespace. For ``import spam``, a subsequent store instruction binds the result."
-msgstr ""
+msgstr "این دستورالعمل فضای نام فعلی را تغییر نمی‌دهد. برای ``import spam``، یک دستور ذخیره‌ی بعدی نتیجه را مقید می‌کند."
 
 msgid "The two lowest bits of *namei* control :ref:`lazy imports <lazy-imports>`. Bit ``0`` marks an explicit lazy import. Bit ``1`` forces an eager import. If both bits are zero, the runtime lazy import controls apply."
-msgstr ""
+msgstr "دو بیت کم‌ارزش *namei* :ref:`ایمپورت‌های تنبل <lazy-imports>` را کنترل می‌کنند. بیت ``0`` یک ایمپورت تنبل صریح را علامت‌گذاری می‌کند. بیت ``1`` یک ایمپورت فوری را تحمیل می‌کند. اگر هر دو بیت صفر باشند، کنترل‌های ایمپورت تنبل در ران‌تایم اعمال می‌شوند."
 
 msgid "The two lowest bits encode lazy import flags."
-msgstr ""
+msgstr "دو بیت کم‌ارزش پرچم‌های ایمپورت تنبل را کدگذاری می‌کنند."
 
 msgid "Loads the attribute ``co_names[namei]`` from the module found in ``STACK[-1]``. The resulting object is pushed onto the stack, to be subsequently stored by a :opcode:`STORE_FAST` instruction."
 msgstr "ویژگی ``co_names[namei]`` را از ماژول یافت‌شده در ``STACK[-1]`` بارگذاری می‌کند. شیء حاصل بر روی پشته قرار می‌گیرد تا سپس توسط یک دستور :opcode:`STORE_FAST` ذخیره شود."
 
 msgid "For a :class:`lazy import proxy <types.LazyImportType>`, the result can be another proxy that represents the requested attribute."
-msgstr ""
+msgstr "برای یک :class:`پراکسی ایمپورت تنبل <types.LazyImportType>`، نتیجه می‌تواند پراکسی دیگری باشد که ویژگی درخواست‌شده را نمایش می‌دهد."
 
 msgid "Added support for lazy import proxies."
-msgstr ""
+msgstr "پشتیبانی از پراکسی‌های ایمپورت تنبل اضافه شد."
 
 msgid "Increments bytecode counter by *delta*."
 msgstr "شمارنده‌ی بایت‌کد را به اندازه‌ی *delta* افزایش می‌دهد."
@@ -980,16 +970,14 @@ msgstr "اگر ``STACK[-1]`` برابر ``None`` نباشد، شمارنده ب�
 msgid "If ``STACK[-1]`` is ``None``, increments the bytecode counter by *delta*. ``STACK[-1]`` is popped."
 msgstr "اگر ``STACK[-1]`` برابر ``None`` باشد، شمارنده بایت‌کد را به اندازه *delta* افزایش می‌دهد. ``STACK[-1]`` برداشته می‌شود."
 
-#, fuzzy
-#| msgid "``STACK[-1]`` is an :term:`iterator`.  Call its :meth:`~iterator.__next__` method. If this yields a new value, push it on the stack (leaving the iterator below it).  If the iterator indicates it is :term:`exhausted` then the byte code counter is incremented by *delta*."
 msgid "``STACK[-2]`` is an :term:`iterator` (or a virtual iterator, see :opcode:`GET_ITER`) and ``STACK[-1]`` is the value pushed with it by :opcode:`GET_ITER`.  Get the next item, calling the iterator's :meth:`~iterator.__next__` method if needed. If this yields a new value, push it on the stack (leaving the iterator below it).  If the iterator indicates it is :term:`exhausted` then the byte code counter is incremented by *delta*."
-msgstr "``STACK[-1]`` یک :term:`پیمایش‌گر <iterator>` است.  متد :meth:`~iterator.__next__` آن را فراخوانی کنید. اگر این یک مقدار جدید تولید کرد، آن را در پشته قرار دهید (و پیمایش‌گر زیر آن باقی می‌ماند).  اگر پیمایش‌گر نشان دهد که :term:`اتمام‌یافته <exhausted>` شده است، شمارنده بایت‌کد به اندازه *delta* افزایش می‌یابد."
+msgstr "``STACK[-2]`` یک :term:`پیمایش‌گر iterator <iterator>` است (یا یک پیمایش‌گر مجازی، به :opcode:`GET_ITER` مراجعه کنید) و ``STACK[-1]`` مقداری است که همراه با آن توسط :opcode:`GET_ITER` روی پشته قرار گرفته است. آیتم بعدی را دریافت کنید و در صورت نیاز متد :meth:`~iterator.__next__` پیمایش‌گر را فراخوانی کنید. اگر این کار مقدار جدیدی تولید کرد، آن را روی پشته قرار دهید (و پیمایش‌گر را زیر آن باقی بگذارید). اگر پیمایش‌گر نشان دهد که :term:`اتمام‌یافته exhausted <exhausted>` است، شمارنده‌ی بایت‌کد به اندازه‌ی *delta* افزایش می‌یابد."
 
 msgid "Up until 3.11 the iterator was popped when it was exhausted."
 msgstr "تا پیش از 3.11، پیمایش‌گر هنگامی که به پایان می‌رسید، از پشته برداشته می‌شد."
 
 msgid "The iterator is now followed on the stack by the value pushed with it by :opcode:`GET_ITER`."
-msgstr ""
+msgstr "اکنون پیمایش‌گر روی پشته با مقداری دنبال می‌شود که توسط :opcode:`GET_ITER` همراه آن روی پشته قرار گرفته است."
 
 msgid "Loads the global named ``co_names[namei>>1]`` onto the stack. If the low bit of ``namei`` is set, a ``NULL`` is pushed onto the stack after the global variable."
 msgstr "متغیر سراسری نام‌گذاری‌شده‌ی ``co_names[namei>>1]`` را روی پشته بارگذاری می‌کند. اگر بیت کم‌ارزش ``namei`` تنظیم شده باشد، یک ``NULL`` پس از متغیر سراسری روی پشته قرار می‌گیرد."
@@ -1260,13 +1248,13 @@ msgid "Create a generator, coroutine, or async generator from the current frame.
 msgstr "یک تولیدگر، هم‌روال یا تولیدگر ناهمگام از فریم جاری ایجاد می‌کند. به‌عنوان نخستین کد عملیات (opcode) در شیء کد برای موارد فراخوانی‌پذیر ذکرشده در بالا استفاده می‌شود. فریم جاری را پاک می‌کند و تولیدگر تازه‌ساخته را برمی‌گرداند."
 
 msgid "Equivalent to ``STACK[-1] = STACK[-3].send(STACK[-1])``. Used in ``yield from`` and ``await`` statements.  ``STACK[-2]`` is the value pushed with the receiver by :opcode:`GET_ITER`; if the receiver is a virtual iterator, it is advanced as by :opcode:`FOR_ITER`."
-msgstr ""
+msgstr "معادل ``STACK[-1] = STACK[-3].send(STACK[-1])`` است. در دستورهای ``yield from`` و ``await`` استفاده می‌شود. ``STACK[-2]`` مقداری است که توسط :opcode:`GET_ITER` همراه گیرنده روی پشته قرار گرفته است؛ اگر گیرنده یک پیمایش‌گر مجازی باشد، مانند :opcode:`FOR_ITER` پیش می‌رود."
 
 msgid "If the call raises :exc:`StopIteration`, pop the top value from the stack, push the exception's ``value`` attribute, and increment the bytecode counter by *delta*."
 msgstr "اگر فراخوانی :exc:`StopIteration` را پرتاب کند، مقدار سر پشته را بردارید، ویژگی ``value`` استثنا را بر پشته بگذارید و شمارنده بایت‌کد را به اندازه‌ی *delta* افزایش دهید."
 
 msgid "The receiver is now at ``STACK[-3]``, followed by the value pushed with it by :opcode:`GET_ITER`."
-msgstr ""
+msgstr "اکنون گیرنده در ``STACK[-3]`` قرار دارد و پس از آن مقداری قرار گرفته است که توسط :opcode:`GET_ITER` همراه آن روی پشته قرار داده شده است."
 
 msgid "This is not really an opcode.  It identifies the dividing line between opcodes in the range [0,255] which don't use their argument and those that do (``< HAVE_ARGUMENT`` and ``>= HAVE_ARGUMENT``, respectively)."
 msgstr "این واقعاً یک آپ‌کد (opcode) نیست. این خط جداکننده‌ی میان آپ‌کدها در بازه‌ی [۰،۲۵۵] را مشخص می‌کند: میان کدهایی که از آرگومان خود استفاده نمی‌کنند و کدهایی که استفاده می‌کنند (به‌ترتیب ``< HAVE_ARGUMENT`` و ``>= HAVE_ARGUMENT``)."

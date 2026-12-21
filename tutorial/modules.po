@@ -112,22 +112,23 @@ msgstr ""
 msgid "More on Modules"
 msgstr "بیشتر درباره‌ی ماژول‌ها"
 
-#, fuzzy
-#| msgid "A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the *first* time the module name is encountered in an import statement. [#]_ (They are also run if the file is executed as a script.)"
 msgid "A module can contain executable statements as well as function definitions. These statements initialize the module. Python executes them only the *first* time it loads the module. [#]_ (They are also run if the file is executed as a script.)"
-msgstr "یک ماژول می‌تواند علاوه بر تعریف توابع، شامل دستورهای اجرایی نیز باشد. هدف از این دستورها مقداردهی اولیه‌ی ماژول است. این دستورها فقط در *اولین* باری که نام ماژول در یک دستور ایمپورت دیده می‌شود اجرا می‌شوند. [#]_ (همچنین اگر پرونده به‌عنوان یک اسکریپت اجرا شود، این دستورها اجرا خواهند شد.)"
+msgstr "یک ماژول می‌تواند علاوه بر تعریف توابع، شامل دستورهای اجرایی نیز باشد. این دستورها ماژول را مقداردهی اولیه می‌کنند. پایتون آن‌ها را فقط *اولین* باری که ماژول را بارگذاری می‌کند اجرا می‌کند. [#]_ (همچنین اگر پرونده به‌عنوان یک اسکریپت اجرا شود، این دستورها اجرا خواهند شد.)"
 
 msgid "A :ref:`lazy import <lazy-imports>` delays this execution until the first use of the imported name. For example, in a new interpreter session::"
-msgstr ""
+msgstr "یک :ref:`ایمپورت تنبل <lazy-imports>` این اجرا را تا نخستین استفاده از نام ایمپورت‌شده به تعویق می‌اندازد. برای مثال، در یک نشست جدید مفسر::"
 
 msgid ""
 ">>> lazy import fibo\n"
 ">>> fibo.fib(10)  # Loads the module, then calls fib().\n"
 "0 1 1 2 3 5 8"
 msgstr ""
+">>> lazy import fibo\n"
+">>> fibo.fib(10)  # Loads the module, then calls fib().\n"
+"0 1 1 2 3 5 8"
 
 msgid "Lazy imports are permitted only at module scope and outside :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks."
-msgstr ""
+msgstr "ایمپورت‌های تنبل فقط در محدوده‌ی ماژول و بیرون از بلوک‌های :keyword:`try`/:keyword:`except`/:keyword:`finally` مجاز هستند."
 
 msgid "Each module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user's global variables. On the other hand, if you know what you are doing you can touch a module's global variables with the same notation used to refer to its functions, ``modname.itemname``."
 msgstr "هر ماژول فضای نام خصوصی خود را دارد که توسط تمام توابع تعریف‌شده در ماژول، به‌عنوان فضای نام سراسری استفاده می‌شود. بنابراین، نویسنده‌ی یک ماژول می‌تواند بدون نگرانی از تداخل تصادفی با متغیرهای سراسری کاربر، از متغیرهای سراسری درون ماژول استفاده کند. از طرف دیگر، اگر بدانید چه کاری انجام می‌دهید، می‌توانید با همان نگارشی که برای ارجاع به توابع ماژول استفاده می‌کنید، به متغیرهای سراسری ماژول دسترسی پیدا کنید: ``modname.itemname``."

@@ -218,16 +218,14 @@ msgstr "حالت فعلی ایمپورت‌های تنبل را دریافت م�
 msgid "Return a :term:`strong reference` to the current lazy imports filter, or ``NULL`` if none exists. This function always succeeds."
 msgstr "یک :term:`ارجاع قوی <strong reference>` به صافی ایمپورت‌های تنبل فعلی، یا در صورت عدم وجود، ``NULL`` را برمی‌گرداند. این تابع همیشه موفق اجرا می‌شود."
 
-#, fuzzy
-#| msgid "Gets the current lazy imports mode."
 msgid "Sets the current lazy imports mode."
-msgstr "حالت فعلی ایمپورت‌های تنبل را دریافت می‌کند."
+msgstr "حالت فعلی ایمپورت‌های تنبل را تنظیم می‌کند."
 
 msgid "This function always returns ``0``."
 msgstr "این تابع همیشه ``0`` را برمی‌گرداند."
 
 msgid "Set the lazy import filter for the current interpreter. The *filter* must be a callable, ``NULL``, or :c:data:`Py_None`. Use ``NULL`` or :c:data:`Py_None` to clear the filter. The callable receives three positional arguments: ``(importing_module_name, imported_module_name, fromlist)``. See :func:`sys.set_lazy_imports_filter` for the arguments and filter behavior."
-msgstr ""
+msgstr "فیلتر ایمپورت تنبل را برای مفسر فعلی تنظیم کنید. *filter* باید یک فراخوانی‌پذیر، ``NULL`` یا :c:data:`Py_None` باشد. برای پاک کردن فیلتر از ``NULL`` یا :c:data:`Py_None` استفاده کنید. فراخوانی‌پذیر سه آرگومان جایگاهی دریافت می‌کند: ``(importing_module_name, imported_module_name, fromlist)``. برای آشنایی با آرگومان‌ها و رفتار فیلتر، :func:`sys.set_lazy_imports_filter` را ببینید."
 
 msgid "Return ``0`` on success and ``-1`` with an exception set otherwise."
 msgstr "در صورت موفقیت ``0`` و در غیر این صورت، در حالی که یک استثنا تنظیم شده است، ``-1`` را برمی‌گرداند."
@@ -235,13 +233,11 @@ msgstr "در صورت موفقیت ``0`` و در غیر این صورت، در �
 msgid "Enumeration of possible lazy import modes."
 msgstr "شمارش حالت‌های ممکن برای ایمپورت تنبل."
 
-#, fuzzy
-#| msgid "Respect the ``lazy`` keyword in source code. This is the default mode."
 msgid "Respect :keyword:`lazy` and :attr:`module.__lazy_modules__`. This is the default mode."
-msgstr "احترام به کلیدواژه‌ی ``lazy`` در کد منبع. این حالت پیش‌فرض است."
+msgstr "به :keyword:`lazy` و :attr:`module.__lazy_modules__` احترام می‌گذارد. این حالت پیش‌فرض است."
 
 msgid "Make eligible module-scope imports lazy by default. See the :ref:`lazy import restrictions <lazy-imports>`."
-msgstr ""
+msgstr "ایمپورت‌های واجد شرایط در محدوده‌ی ماژول را به‌طور پیش‌فرض تنبل کنید. :ref:`محدودیت‌های ایمپورت تنبل <lazy-imports>` را ببینید."
 
 msgid "This function is a building block that enables embedders to implement the :py:meth:`~importlib.abc.Loader.create_module` step of custom static extension importers (e.g. of statically-linked extensions)."
 msgstr "این تابع یک بلوک ساختاری است که به تعبیه‌کنندگان امکان می‌دهد مرحله‌ی :py:meth:`~importlib.abc.Loader.create_module` مربوط به ایمپورت‌کننده‌های افزونه‌ی استاتیک سفارشی (مانند افزونه‌های پیوندیافته‌ی ایستا) را پیاده‌سازی کنند."
