@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-20)
+(به‌روزرسانی: 2026-12-21)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -467,8 +467,8 @@
 | howto/unicode.po | 97.9% | 2.1% | 140 | 3 | 0 |
 | library/collections.abc.po | 97.9% | 1.4% | 140 | 2 | 1 |
 | howto/a-conceptual-overview-of-asyncio.po | 97.9% | 2.1% | 93 | 2 | 0 |
-| whatsnew/changelog.po | 97.9% | 0.5% | 15732 | 81 | 259 |
 | using/cmdline.po | 97.9% | 2.1% | 276 | 6 | 0 |
+| whatsnew/changelog.po | 97.9% | 0.5% | 15732 | 81 | 261 |
 | c-api/slots.po | 97.8% | 2.2% | 44 | 1 | 0 |
 | howto/isolating-extensions.po | 97.8% | 2.2% | 131 | 3 | 0 |
 | library/email.charset.po | 97.7% | 2.3% | 43 | 1 | 0 |
@@ -511,7 +511,7 @@
 | c-api/gcsupport.po | 95.4% | 3.7% | 103 | 4 | 1 |
 | c-api/import.po | 95.3% | 2.3% | 82 | 2 | 2 |
 | library/dis.po | 95.3% | 1.4% | 405 | 6 | 14 |
-| using/ios.po | 95.3% | 2.4% | 81 | 2 | 2 |
+| using/ios.po | 95.3% | 3.5% | 81 | 3 | 1 |
 | library/asyncio-threading.po | 95.2% | 4.8% | 20 | 1 | 0 |
 | faq/extending.po | 95.1% | 1.6% | 58 | 1 | 2 |
 | library/xmlrpc.client.po | 94.8% | 3.4% | 110 | 4 | 2 |
@@ -559,5 +559,5 @@
 | extending/embedding.po | 70.7% | 1.2% | 58 | 1 | 23 |
 | library/email.utils.po | 58.3% | 41.7% | 21 | 15 | 0 |
 | howto/asyncio.po | 0.0% | 0.0% | 0 | 0 | 105 |
-| **مجموع** | **98.1%** | **1.0%** | **89908** | **943** | **755** |
+| **مجموع** | **98.1%** | **1.0%** | **89908** | **944** | **756** |
 <!-- TRANSLATION_STATUS_END -->
