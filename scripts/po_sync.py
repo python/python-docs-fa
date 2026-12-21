@@ -81,6 +81,30 @@ MSGMERGE_FLAGS = [
     "--previous",
 ]
 
+
+def strip_obsolete_previous_msgids(po_path: Path) -> None:
+    """Remove `#~|` obsolete previous-msgid comments from a PO file.
+
+    msgmerge --previous can leave these lines when an already-fuzzy entry
+    becomes obsolete. GNU gettext accepts them, but Babel's PO parser (used
+    by Sphinx) reports each line as "Unknown or misformatted keyword".
+    Obsolete entries are not displayed in the build, so dropping those
+    comment lines is safe and keeps Sphinx builds warning-free.
+    """
+    with po_path.open(encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    cleaned = "".join(
+        line for line in text.splitlines(keepends=True) if not line.startswith("#~|")
+    )
+    if cleaned != text:
+        with po_path.open("w", encoding="utf-8", newline="") as fh:
+            fh.write(cleaned)
+
+
+def run_msgmerge(po_path: Path, template_path: Path) -> None:
+    run(["msgmerge", *MSGMERGE_FLAGS, str(po_path), str(template_path)])
+    strip_obsolete_previous_msgids(po_path)
+
 DEFAULT_LOCALE = "fa"
 
 IGNORED_DIR_NAMES = {".git", ".cpython-src", ".pot-templates"}
@@ -251,7 +275,7 @@ def merge_existing(pot_root: Path, repo_root: Path = REPO_ROOT) -> MergeReport:
             )
             report.missing_pot.append(rel)
             continue
-        run(["msgmerge", *MSGMERGE_FLAGS, str(po_path), str(pot_path)])
+        run_msgmerge(po_path, pot_path)
         report.updated.append(rel)
     return report
 
@@ -309,7 +333,7 @@ def create_po_for_new_pot(
                 str(po_path),
             ]
         )
-        run(["msgmerge", *MSGMERGE_FLAGS, str(po_path), str(pot_path)])
+        run_msgmerge(po_path, pot_path)
         print(f"  + created {po_path.relative_to(repo_root)}")
         created.append(rel.with_suffix(".po"))
     return created
@@ -391,11 +415,11 @@ def sync_sphinx_catalog(
                 str(combined),
             ]
         )
-        run(["msgmerge", *MSGMERGE_FLAGS, str(po_path), str(combined)])
+        run_msgmerge(po_path, combined)
         combined.unlink(missing_ok=True)
     else:
         # Fallback: no CPython-built sphinx.pot, just use Sphinx's internal one.
-        run(["msgmerge", *MSGMERGE_FLAGS, str(po_path), str(internal_pot)])
+        run_msgmerge(po_path, internal_pot)
 
     return True
 

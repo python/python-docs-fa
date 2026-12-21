@@ -32,6 +32,11 @@
 
 ترجمه‌ها به‌ازای هر نسخه‌ی پایتون در یک شاخه‌ی جدا نگهداری می‌شوند. شاخه‌ی فعلی و پیش‌فرض، نسخه‌ی `3.15` است و پول‌ریکوئست‌ها باید روی همین شاخه باز شوند (برای مثال روی پرونده‌های `tutorial/`، `library/`، `c-api/` و غیره). هنگام انتشار نسخه‌ی جدید پایتون، هماهنگ‌کننده‌ها شاخه‌ی جدیدی ایجاد و ترجمه‌ها را به آن منتقل می‌کنند.
 
+| شاخه | نسخه‌ی پایتون | پوشش ترجمه | وضعیت Lint | جزئیات ترجمه |
+|:---:|:---:|:---:|:---:|:---:|
+| [`3.15`](https://github.com/python/python-docs-fa/tree/3.15) (پیش‌فرض) | ![Python 3.15](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white) | [![پوشش ترجمه‌ی 3.15](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/python/python-docs-fa/HEAD/.github/badges/coverage-3.15.json)](https://github.com/python/python-docs-fa/blob/3.15/STATUS.md) | [![Lint Check 3.15](https://github.com/python/python-docs-fa/actions/workflows/lint.yml/badge.svg?branch=3.15)](https://github.com/python/python-docs-fa/actions/workflows/lint.yml) | [STATUS.md](https://github.com/python/python-docs-fa/blob/3.15/STATUS.md) |
+| [`3.14`](https://github.com/python/python-docs-fa/tree/3.14) | ![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white) | [![پوشش ترجمه‌ی 3.14](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/python/python-docs-fa/HEAD/.github/badges/coverage-3.14.json)](https://github.com/python/python-docs-fa/blob/3.14/STATUS.md) | [![Lint Check 3.14](https://github.com/python/python-docs-fa/actions/workflows/lint.yml/badge.svg?branch=3.14)](https://github.com/python/python-docs-fa/actions/workflows/lint.yml) | [STATUS.md](https://github.com/python/python-docs-fa/blob/3.14/STATUS.md) |
+
 ## ارتباط و هماهنگی
 
 برای بحث، هماهنگی و به‌روزرسانی‌های مرتبط با ترجمه، می‌توانید از کانال‌های زیر استفاده کنید:

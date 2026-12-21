@@ -37,6 +37,9 @@ jobs:
       - name: Update translation status table
         run: python3 scripts/generate_status_table.py
 
+      - name: Update coverage badges
+        run: python3 scripts/update_coverage_badges.py
+
       - name: Update PO file headers
         run: python3 scripts/update_po_headers.py --merge --no-last-translator
 
@@ -67,6 +70,6 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "chore: update translation status, PO headers, team credits, and contributor chart"
+          git commit -m "chore: update translation status, coverage badges, PO headers, team credits, and contributor chart"
           git pull --rebase
           git push
