@@ -220,10 +220,8 @@ msgstr "Setup باید با یک خط جدید پایان یابد؛ اگر خط
 msgid "How do I debug an extension?"
 msgstr "چگونه یک افزونه را اشکال‌زدایی کنم؟"
 
-#, fuzzy
-#| msgid "When using GDB with dynamically loaded extensions, you can't set a breakpoint in your extension until your extension is loaded."
 msgid "When using GDB with dynamically loaded extensions, enable pending breakpoints to set a breakpoint before the extension is loaded.  For example, to stop in a function named ``myfunction``:"
-msgstr "هنگام استفاده از GDB با افزونه‌های بارگذاری‌شده به‌صورت پویا، تا زمانی که افزونه‌ی شما بارگذاری نشود، نمی‌توانید نقطه توقفی در افزونه‌ی خود تنظیم کنید."
+msgstr "هنگام استفاده از GDB با افزونه‌های بارگذاری‌شده به‌صورت پویا، برای تنظیم نقطه‌ی توقف پیش از بارگذاری افزونه، نقطه‌های توقف معلق را فعال کنید. برای مثال، برای توقف در تابعی به نام ``myfunction``:"
 
 msgid ""
 "$ gdb /local/bin/python\n"
@@ -231,9 +229,13 @@ msgid ""
 "(gdb) break myfunction\n"
 "(gdb) run myscript.py"
 msgstr ""
+"$ gdb /local/bin/python\n"
+"(gdb) set breakpoint pending on\n"
+"(gdb) break myfunction\n"
+"(gdb) run myscript.py"
 
 msgid "GDB resolves the breakpoint when the extension is loaded and stops when the function is called.  You can also set a pending breakpoint directly in your extension's source code, for example with ``break myfunction.c:50``."
-msgstr ""
+msgstr "GDB هنگام بارگذاری افزونه نقطه‌ی توقف را حل می‌کند و هنگام فراخوانی تابع متوقف می‌شود.  می‌توانید یک نقطه‌ی توقف در انتظار را مستقیماً در کد مبدأ افزونه‌ی خود تنظیم کنید، برای نمونه با ``break myfunction.c:50``."
 
 msgid "I want to compile a Python module on my Linux system, but some files are missing. Why?"
 msgstr "می‌خواهم یک ماژول پایتون را روی سیستم لینوکسی خود کامپایل کنم، اما برخی پرونده‌ها وجود ندارند. چرا؟"

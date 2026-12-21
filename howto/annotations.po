@@ -24,8 +24,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#, fuzzy
-#| msgid "Annotations Best Practices"
 msgid "Annotations best practices"
 msgstr "بهترین شیوه‌های حاشیه‌نویسی"
 
@@ -208,16 +206,14 @@ msgstr ""
 msgid "This prints ``{'a': \"'str'\"}``.  This shouldn't really be considered a \"quirk\"; it's mentioned here simply because it might be surprising."
 msgstr "این ``{'a': \"'str'\"}`` را چاپ می‌کند. این واقعاً نباید یک «رفتار عجیب» تلقی شود؛ اینجا صرفاً به این دلیل ذکر شده است که ممکن است غافلگیرکننده باشد."
 
-#, fuzzy
-#| msgid "If you use a class with a custom metaclass and access ``__annotations__`` on the class, you may observe unexpected behavior; see :pep:`749 <749#pep749-metaclasses>` for some examples. You can avoid these quirks by using :func:`annotationlib.get_annotations` on Python 3.14+ or :func:`inspect.get_annotations` on Python 3.10+. On earlier versions of Python, you can avoid these bugs by accessing the annotations from the class's :attr:`~type.__dict__` (for example, ``cls.__dict__.get('__annotations__', None)``)."
 msgid "If you use a class with a custom metaclass and access ``__annotations__`` on the class, you may observe unexpected behavior; see :pep:`749 <749#pep749-metaclasses>` for some examples. You can avoid these quirks by using :func:`annotationlib.get_annotations` on Python 3.14+ or :func:`inspect.get_annotations` on Python 3.10+."
-msgstr "اگر از کلاسی با فراکلاس سفارشی استفاده کنید و به ``__annotations__`` کلاس دسترسی پیدا کنید، ممکن است رفتار غیرمنتظره‌ای را مشاهده کنید؛ برای مشاهده چند مثال، :pep:`749 <749#pep749-metaclasses>` را ببینید. می‌توانید با استفاده از :func:`annotationlib.get_annotations` در پایتون 3.14+ یا :func:`inspect.get_annotations` در پایتون 3.10+ از این رفتارهای عجیب اجتناب کنید. در نسخه‌های پیشین پایتون، می‌توانید با دسترسی به حاشیه‌نویسی‌ها  از طریق :attr:`~type.__dict__` کلاس، از این اشکال‌ها اجتناب کنید (برای مثال، ``cls.__dict__.get('__annotations__', None)``)."
+msgstr "اگر از کلاسی با فراکلاس سفارشی استفاده کنید و به ``__annotations__`` روی کلاس دسترسی پیدا کنید، ممکن است رفتار غیرمنتظره‌ای را مشاهده کنید؛ برای مشاهده‌ی چند مثال، :pep:`749 <749#pep749-metaclasses>` را ببینید. می‌توانید با استفاده از :func:`annotationlib.get_annotations` در پایتون 3.14+ یا :func:`inspect.get_annotations` در پایتون 3.10+ از این رفتارهای عجیب اجتناب کنید."
 
 msgid "On Python 3.14 and later, annotations are evaluated lazily (see :pep:`649` and :pep:`749`), and how the annotations dict is stored in the class's :attr:`~type.__dict__` is a private implementation detail. Reading ``cls.__dict__.get('__annotations__', None)`` may therefore return ``None`` even when the class has annotations. On these versions, always use :func:`annotationlib.get_annotations` (or :func:`inspect.get_annotations`) rather than accessing :attr:`~type.__dict__` directly."
-msgstr ""
+msgstr "از پایتون 3.14 و پس از آن، حاشیه‌نویسی‌ها به‌صورت تنبل ارزیابی می‌شوند (به :pep:`649` و :pep:`749` نگاه کنید)، و این‌که دیکشنری حاشیه‌نویسی‌ها چگونه در :attr:`~type.__dict__` کلاس ذخیره می‌شود، جزئیات پیاده‌سازی خصوصی است. بنابراین خواندن ``cls.__dict__.get('__annotations__', None)`` ممکن است حتی وقتی کلاس حاشیه‌نویسی دارد، ``None`` برگرداند. در این نسخه‌ها، همیشه به‌جای دسترسی مستقیم به :attr:`~type.__dict__` از :func:`annotationlib.get_annotations` (یا :func:`inspect.get_annotations`) استفاده کنید."
 
 msgid "Only on Python 3.9 and earlier, where neither function is available, can you avoid these bugs by reading the annotations from the class's :attr:`~type.__dict__` (for example, ``cls.__dict__.get('__annotations__', None)``)."
-msgstr ""
+msgstr "تنها در پایتون 3.9 و نسخه‌های پیشین، که هیچ‌یک از این دو تابع در دسترس نیست، می‌توانید با خواندن حاشیه‌نویسی‌ها از :attr:`~type.__dict__` کلاس (برای نمونه، ``cls.__dict__.get('__annotations__', None)``) از این اشکالات جلوگیری کنید."
 
 msgid "In some versions of Python, instances of classes may have an ``__annotations__`` attribute. However, this is not supported functionality. If you need the annotations of an instance, you can use :func:`type` to access its class (for example, ``annotationlib.get_annotations(type(myinstance))`` on Python 3.14+)."
 msgstr "در برخی نسخه‌های پایتون، نمونه‌های کلاس‌ها ممکن است دارای ویژگی ``__annotations__`` باشند. با این حال، این یک قابلیت پشتیبانی‌شده نیست. اگر به حاشیه‌نویسی‌های یک نمونهنیاز دارید، می‌توانید از :func:`type` برای دسترسی به کلاس آن استفاده کنید (برای مثال، ``annotationlib.get_annotations(type(myinstance))`` در پایتون 3.14+)."

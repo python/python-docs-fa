@@ -2476,10 +2476,8 @@ msgstr "API ماژول :mod:`threading` در حال تغییر است تا به�
 msgid "The :mod:`threading` module's :class:`~threading.Thread` objects gained an :attr:`~threading.Thread.ident` property that returns the thread's identifier, a nonzero integer.  (Contributed by Gregory P. Smith; :issue:`2871`.)"
 msgstr "اشیاء :class:`~threading.Thread` ماژول :mod:`threading` ویژگی :attr:`~threading.Thread.ident` را به دست آوردند که شناسه‌ی نخ — یک عدد صحیح ناصفر — را برمی‌گرداند. (با مشارکت Gregory P. Smith؛ :issue:`2871`.)"
 
-#, fuzzy
-#| msgid "The :mod:`timeit` module now accepts callables as well as strings for the statement being timed and for the setup code. Two convenience functions were added for creating :class:`~timeit.Timer` instances: ``repeat(stmt, setup, time, repeat, number)`` and ``timeit(stmt, setup, time, number)`` create an instance and call the corresponding method. (Contributed by Erik Demaine; :issue:`1533909`.)"
 msgid "The :mod:`timeit` module now accepts callables as well as strings for the statement being timed and for the setup code. Two convenience functions were added for creating :class:`~timeit.Timer` instances: ``repeat(stmt, setup, timer, repeat, number)`` and ``timeit(stmt, setup, timer, number)`` create an instance and call the corresponding method. (Contributed by Erik Demaine; :issue:`1533909`.)"
-msgstr "ماژول :mod:`timeit` اکنون علاوه بر رشته‌ها، فراخوانی‌پذیرها را نیز برای دستوری که زمان‌سنجی می‌شود و برای کد راه‌اندازی می‌پذیرد. دو تابع کمکی برای ایجاد نمونه‌های :class:`~timeit.Timer` اضافه شد: ``repeat(stmt, setup, time, repeat, number)`` و ``timeit(stmt, setup, time, number)`` یک نمونه ایجاد می‌کنند و متد مربوطه را فراخوانی می‌کنند. (ارائه‌شده توسط اریک دمین؛ :issue:`1533909`.)"
+msgstr "ماژول :mod:`timeit` اکنون علاوه بر رشته‌ها، فراخوانی‌پذیرها را نیز برای دستوری که زمان‌سنجی می‌شود و برای کد راه‌اندازی می‌پذیرد. دو تابع کمکی برای ایجاد نمونه‌های :class:`~timeit.Timer` اضافه شد: ``repeat(stmt, setup, timer, repeat, number)`` و ``timeit(stmt, setup, timer, number)`` یک نمونه ایجاد می‌کنند و متد مربوطه را فراخوانی می‌کنند. (ارائه‌شده توسط اریک دمین؛ :issue:`1533909`.)"
 
 msgid "The :mod:`tkinter` module now accepts lists and tuples for options, separating the elements by spaces before passing the resulting value to Tcl/Tk. (Contributed by Guilherme Polo; :issue:`2906`.)"
 msgstr "ماژول :mod:`tkinter` اکنون فهرست‌ها و تاپل‌ها را برای گزینه‌ها می‌پذیرد و پیش از ارسال مقدار حاصل به Tcl/Tk، عناصر را با فاصله از یکدیگر جدا می‌کند. (با مشارکت Guilherme Polo؛ :issue:`2906`.)"
@@ -2514,14 +2512,6 @@ msgstr "(:issue:`1513695`)"
 msgid "An optional ``timeout`` parameter was added to the :func:`urllib.urlopen <urllib.request.urlopen>` function and the :class:`!urllib.ftpwrapper` class constructor, as well as the :func:`urllib2.urlopen <urllib.request.urlopen>` function.  The parameter specifies a timeout measured in seconds.   For example::"
 msgstr "یک پارامتر اختیاری ``timeout`` به تابع :func:`urllib.urlopen <urllib.request.urlopen>` و سازنده‌ی کلاس :class:`!urllib.ftpwrapper` و همچنین به تابع :func:`urllib2.urlopen <urllib.request.urlopen>` اضافه شد. این پارامتر یک مهلت زمانی بر حسب ثانیه را مشخص می‌کند. برای مثال::"
 
-#, fuzzy
-#| msgid ""
-#| ">>> u = urllib2.urlopen(\"http://slow.example.com\",\n"
-#| "                        timeout=3)\n"
-#| "Traceback (most recent call last):\n"
-#| "  ...\n"
-#| "urllib2.URLError: <urlopen error timed out>\n"
-#| ">>>"
 msgid ""
 ">>> u = urllib2.urlopen(\"http://slow.example.com\",\n"
 "...                     timeout=3)\n"
@@ -2531,7 +2521,7 @@ msgid ""
 ">>>"
 msgstr ""
 ">>> u = urllib2.urlopen(\"http://slow.example.com\",\n"
-"                        timeout=3)\n"
+"...                     timeout=3)\n"
 "Traceback (most recent call last):\n"
 "  ...\n"
 "urllib2.URLError: <urlopen error timed out>\n"
@@ -2549,10 +2539,8 @@ msgstr "توابع :func:`~warnings.formatwarning` و :func:`~warnings.showwarni
 msgid "A new function, :func:`~warnings.catch_warnings`, is a context manager intended for testing purposes that lets you temporarily modify the warning filters and then restore their original values (:issue:`3781`)."
 msgstr "تابع جدیدی، :func:`~warnings.catch_warnings`، مدیر زمینه‌ای است که برای اهداف آزمون در نظر گرفته شده و به شما اجازه می‌دهد فیلترهای هشدار را به‌طور موقت تغییر دهید و سپس مقادیر اصلی‌شان را بازگردانید (:issue:`3781`)."
 
-#, fuzzy
-#| msgid "The XML-RPC :class:`SimpleXMLRPCServer <xmlrpc.server>` and :class:`DocXMLRPCServer <xmlrpc.server>` classes can now be prevented from immediately opening and binding to their socket by passing ``False`` as the *bind_and_activate* constructor parameter.  This can be used to modify the instance's :attr:`~socketserver.BaseServer.allow_reuse_address` attribute before calling the :meth:`~socketserver.BaseServer.server_bind` and :meth:`~socketserver.BaseServer.server_activate` methods to open the socket and begin listening for connections. (Contributed by Peter Parente; :issue:`1599845`.)"
 msgid "The XML-RPC :class:`~xmlrpc.server.SimpleXMLRPCServer` and :class:`~xmlrpc.server.DocXMLRPCServer` classes can now be prevented from immediately opening and binding to their socket by passing ``False`` as the *bind_and_activate* constructor parameter.  This can be used to modify the instance's :attr:`~socketserver.BaseServer.allow_reuse_address` attribute before calling the :meth:`~socketserver.BaseServer.server_bind` and :meth:`~socketserver.BaseServer.server_activate` methods to open the socket and begin listening for connections. (Contributed by Peter Parente; :issue:`1599845`.)"
-msgstr "اکنون می‌توان با ارسال ``False`` به‌عنوان پارامتر سازنده‌ی *bind_and_activate*، مانع از آن شد که کلاس‌های :class:`SimpleXMLRPCServer <xmlrpc.server>` و :class:`DocXMLRPCServer <xmlrpc.server>` در XML-RPC بلافاصله سوکتشان را باز کنند و به آن مقید شوند. از این امکان می‌توان برای تغییر ویژگی :attr:`~socketserver.BaseServer.allow_reuse_address` نمونه، پیش از فراخوانی متدهای :meth:`~socketserver.BaseServer.server_bind` و :meth:`~socketserver.BaseServer.server_activate` به‌منظور باز کردن سوکت و آغاز گوش دادن به اتصال‌ها استفاده کرد. (مشارکت‌کرده: Peter Parente؛ :issue:`1599845`.)"
+msgstr "اکنون می‌توان با ارسال ``False`` به‌عنوان پارامتر سازنده‌ی *bind_and_activate*، مانع از آن شد که کلاس‌های :class:`~xmlrpc.server.SimpleXMLRPCServer` و :class:`~xmlrpc.server.DocXMLRPCServer` در XML-RPC بلافاصله سوکتشان را باز کنند و به آن مقید شوند. از این امکان می‌توان برای تغییر ویژگی :attr:`~socketserver.BaseServer.allow_reuse_address` نمونه، پیش از فراخوانی متدهای :meth:`~socketserver.BaseServer.server_bind` و :meth:`~socketserver.BaseServer.server_activate` به‌منظور باز کردن سوکت و آغاز گوش دادن به اتصال‌ها استفاده کرد. (مشارکت‌کرده: Peter Parente؛ :issue:`1599845`.)"
 
 msgid ":class:`~xmlrpc.server.SimpleXMLRPCServer` also has a :attr:`!_send_traceback_header` attribute; if true, the exception and formatted traceback are returned as HTTP headers \"X-Exception\" and \"X-Traceback\".  This feature is for debugging purposes only and should not be used on production servers because the tracebacks might reveal passwords or other sensitive information.  (Contributed by Alan McIntyre as part of his project for Google's Summer of Code 2007.)"
 msgstr ":class:`~xmlrpc.server.SimpleXMLRPCServer` همچنین دارای ویژگی :attr:`!_send_traceback_header` است؛ اگر مقدار آن true باشد، استثنا و ردگیری پشته‌ی قالب‌بندی‌شده به‌عنوان سرآیند‌های HTTP «X-Exception» و «X-Traceback» برگردانده می‌شوند.  این قابلیت تنها برای اهداف اشکال‌زدایی است و نباید در سرور‌های عملیاتی استفاده شود، زیرا ردگیری‌های پشته ممکن است گذرواژه‌ها یا سایر اطلاعات حساس را فاش کنند.  (ارائه‌شده توسط Alan McIntyre به‌عنوان بخشی از پروژه‌اش برای برنامه‌ی Google Summer of Code 2007.)"

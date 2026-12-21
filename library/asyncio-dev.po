@@ -129,10 +129,8 @@ msgstr "در حال حاضر هیچ راهی برای زمان‌بندی هم�
 msgid "Running Blocking Code"
 msgstr "اجرای کد مسدودکننده"
 
-#, fuzzy
-#| msgid "Blocking (CPU-bound) code should not be called directly.  For example, if a function performs a CPU-intensive calculation for 1 second, all concurrent asyncio Tasks and IO operations would be delayed by 1 second."
 msgid "Blocking code, whether :term:`CPU-bound` or :term:`I/O-bound`, should not be called directly from the event loop thread.  For example, if a function performs a CPU-intensive calculation for 1 second, all concurrent asyncio Tasks and IO operations would be delayed by 1 second."
-msgstr "کد مسدودکننده (CPU-bound) نباید به‌صورت مستقیم فراخوانی شود. برای مثال، اگر تابعی یک محاسبه‌ی سنگین از نظر CPU را به مدت ۱ ثانیه انجام دهد، تمام Taskهای همزمان asyncio و عملیات‌های IO به اندازه‌ی ۱ ثانیه به تأخیر می‌افتند."
+msgstr "کد مسدودکننده، چه :term:`محدود به CPU CPU-bound <CPU-bound>` و چه :term:`محدود به ورودی/خروجی I/O-bound <I/O-bound>`، نباید به‌صورت مستقیم از نخ حلقه رویداد فراخوانی شود. برای مثال، اگر تابعی یک محاسبه‌ی سنگین از نظر CPU را به مدت ۱ ثانیه انجام دهد، تمام Taskهای هم‌زمان asyncio و عملیات‌های IO به اندازه‌ی ۱ ثانیه به تأخیر می‌افتند."
 
 msgid "An executor can be used to run a task in a different thread, including in a different interpreter, or even in a different process to avoid blocking the OS thread with the event loop.  See the :meth:`loop.run_in_executor` method for more details."
 msgstr "می‌توان از یک اجراکننده (executor) برای اجرای یک تکلیف در نخی دیگر، از جمله در مفسری دیگر، یا حتی در فرایندی دیگر استفاده کرد تا از مسدود شدن نخ سیستم‌عاملِ حلقه رویداد جلوگیری شود. برای جزئیات بیشتر، متد :meth:`loop.run_in_executor` را ببینید."

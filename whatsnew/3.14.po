@@ -354,18 +354,6 @@ msgstr "رابط جدید نقاط اجرای امن را برای اتصال ک
 msgid "For convenience, this interface is implemented in the :func:`sys.remote_exec` function. For example:"
 msgstr "برای سهولت، این رابط در تابع :func:`sys.remote_exec` پیاده‌سازی شده است. برای مثال:"
 
-#, fuzzy
-#| msgid ""
-#| "import sys\n"
-#| "from tempfile import NamedTemporaryFile\n"
-#| "\n"
-#| "with NamedTemporaryFile(mode='w', suffix='.py', delete=False) as f:\n"
-#| "    script_path = f.name\n"
-#| "    f.write(f'import my_debugger; my_debugger.connect({os.getpid()})')\n"
-#| "\n"
-#| "# Execute in process with PID 1234\n"
-#| "print('Behold! An offering:')\n"
-#| "sys.remote_exec(1234, script_path)"
 msgid ""
 "import os, sys\n"
 "from tempfile import NamedTemporaryFile\n"
@@ -378,7 +366,7 @@ msgid ""
 "print('Behold! An offering:')\n"
 "sys.remote_exec(1234, script_path)"
 msgstr ""
-"import sys\n"
+"import os, sys\n"
 "from tempfile import NamedTemporaryFile\n"
 "\n"
 "with NamedTemporaryFile(mode='w', suffix='.py', delete=False) as f:\n"
@@ -3289,15 +3277,11 @@ msgstr ":c:func:`!_PyUnicodeWriter_WriteStr`: ``_PyUnicodeWriter_WriteStr(&write
 msgid ":c:func:`!_PyUnicodeWriter_WriteSubstring`: replace ``_PyUnicodeWriter_WriteSubstring(&writer, str, start, end)`` with :c:func:`PyUnicodeWriter_WriteSubstring(writer, str, start, end) <PyUnicodeWriter_WriteSubstring>`."
 msgstr ":c:func:`!_PyUnicodeWriter_WriteSubstring`: ``_PyUnicodeWriter_WriteSubstring(&writer, str, start, end)`` را با :c:func:`PyUnicodeWriter_WriteSubstring(writer, str, start, end) <PyUnicodeWriter_WriteSubstring>` جایگزین کنید."
 
-#, fuzzy
-#| msgid ":c:func:`!_PyUnicodeWriter_WriteASCIIString`: replace ``_PyUnicodeWriter_WriteASCIIString(&writer, str)`` with :c:func:`PyUnicodeWriter_WriteASCII(writer, str) <PyUnicodeWriter_WriteASCII>`."
 msgid ":c:func:`!_PyUnicodeWriter_WriteASCIIString`: replace ``_PyUnicodeWriter_WriteASCIIString(&writer, str, size)`` with :c:func:`PyUnicodeWriter_WriteASCII(writer, str, size) <PyUnicodeWriter_WriteASCII>`."
-msgstr ":c:func:`!_PyUnicodeWriter_WriteASCIIString`: ``_PyUnicodeWriter_WriteASCIIString(&writer, str)`` را با :c:func:`PyUnicodeWriter_WriteASCII(writer, str) <PyUnicodeWriter_WriteASCII>` جایگزین کنید."
+msgstr ":c:func:`!_PyUnicodeWriter_WriteASCIIString`: عبارت ``_PyUnicodeWriter_WriteASCIIString(&writer, str, size)`` را با :c:func:`PyUnicodeWriter_WriteASCII(writer, str, size) <PyUnicodeWriter_WriteASCII>` جایگزین کنید."
 
-#, fuzzy
-#| msgid ":c:func:`!_PyUnicodeWriter_WriteLatin1String`: replace ``_PyUnicodeWriter_WriteLatin1String(&writer, str)`` with :c:func:`PyUnicodeWriter_WriteUTF8(writer, str) <PyUnicodeWriter_WriteUTF8>`."
 msgid ":c:func:`!_PyUnicodeWriter_WriteLatin1String`: replace ``_PyUnicodeWriter_WriteLatin1String(&writer, str, size)`` by decoding the string with :c:func:`PyUnicode_DecodeLatin1`, writing the result with :c:func:`PyUnicodeWriter_WriteStr`, and releasing the result with :c:func:`Py_DECREF`."
-msgstr ":c:func:`!_PyUnicodeWriter_WriteLatin1String`: ``_PyUnicodeWriter_WriteLatin1String(&writer, str)`` را با :c:func:`PyUnicodeWriter_WriteUTF8(writer, str) <PyUnicodeWriter_WriteUTF8>` جایگزین کنید."
+msgstr ":c:func:`!_PyUnicodeWriter_WriteLatin1String`: عبارت ``_PyUnicodeWriter_WriteLatin1String(&writer, str, size)`` را با کدگشایی رشته با :c:func:`PyUnicode_DecodeLatin1`، نوشتن نتیجه با :c:func:`PyUnicodeWriter_WriteStr` و آزادسازی نتیجه با :c:func:`Py_DECREF` جایگزین کنید."
 
 msgid ":c:func:`!_PyUnicodeWriter_Prepare`: (no replacement)."
 msgstr ":c:func:`!_PyUnicodeWriter_Prepare`: (بدون جایگزین)."
@@ -3653,21 +3637,17 @@ msgstr "تغییرات قابل توجه در 3.14.5"
 msgid "The incremental garbage collector shipped in Python 3.14.0-3.14.4 has been reverted back to the generational garbage collector from 3.13, due to a number of `reports <https://github.com/python/cpython/issues/142516>`__ of significant memory pressure in production environments. See :ref:`whatsnew314-incremental-gc` for details."
 msgstr "زباله‌روب افزایشی که در پایتون 3.14.0-3.14.4 عرضه شده بود، به دلیل تعدادی `گزارش <https://github.com/python/cpython/issues/142516>`__ مبنی بر فشار حافظه‌ی قابل‌توجه در محیط‌های عملیاتی، به زباله‌روب نسلی نسخه‌ی 3.13 بازگردانی شده است. برای جزئیات به :ref:`whatsnew314-incremental-gc` مراجعه کنید."
 
-#, fuzzy
-#| msgid "Notable changes in 3.14.1"
 msgid "Notable changes in 3.14.10"
-msgstr "تغییرات قابل توجه در 3.14.1"
+msgstr "تغییرات قابل توجه در 3.14.10"
 
 msgid "The :mod:`ssl` module now rejects TLS certificate chains that contain one of a set of compromised eMudhra intermediate CA certificates.  The affected certificates are identified by their public key, so cross-signed copies that reuse the same key are blocked as well.  It is a defense-in-depth backstop that applies even when an application supplies its own root CA bundle, and regardless of whether the platform trust store has removed trust. (Contributed by Christian Heimes in :gh:`160040` for :cve:`2026-115557`.)"
-msgstr ""
+msgstr "ماژول :mod:`ssl` اکنون زنجیره‌های گواهی TLS را که حاوی یکی از مجموعه‌ای از گواهی‌های CA میانی به‌خطرافتاده‌ی eMudhra هستند رد می‌کند.  گواهی‌های متأثر با کلید عمومی‌شان شناسایی می‌شوند، بنابراین نسخه‌های هم‌امضاشده‌ی متقابل که از همان کلید استفاده می‌کنند نیز مسدود می‌شوند.  این یک پشتیبان دفاع در عمق است که حتی وقتی برنامه‌ای بسته‌ی CA ریشه‌ی خودش را ارائه می‌دهد، و صرف‌نظر از اینکه مخزن اعتماد پلتفرم اعتماد را حذف کرده باشد، اعمال می‌شود. (مشارکت Christian Heimes در :gh:`160040` برای :cve:`2026-115557`.)"
 
-#, fuzzy
-#| msgid "Notable changes in 3.14.1"
 msgid "Notable changes in 3.14.11"
-msgstr "تغییرات قابل توجه در 3.14.1"
+msgstr "تغییرات قابل توجه در 3.14.11"
 
 msgid ":c:func:`Py_INCREF`, :c:func:`Py_XINCREF`, :c:func:`Py_DECREF` and :c:func:`Py_XDECREF` are now implemented as function calls on all limited C API versions.  Previously, they were only implemented as function calls on the limited C API version 3.12 or newer. Patch by Victor Stinner: (Contributed by Victor Stinner in :gh:`158401`.)"
-msgstr ""
+msgstr ":c:func:`Py_INCREF`، :c:func:`Py_XINCREF`، :c:func:`Py_DECREF` و :c:func:`Py_XDECREF` اکنون در همه‌ی نسخه‌های محدود C API به‌صورت فراخوانی تابع پیاده‌سازی می‌شوند. پیش‌تر، آن‌ها فقط در نسخه‌ی 3.12 یا جدیدترِ C API محدود به‌صورت فراخوانی تابع پیاده‌سازی می‌شدند. وصل توسط Victor Stinner: (مشارکت‌شده توسط Victor Stinner در :gh:`158401`.)"
 
 #, fuzzy
 #| msgid "Notable changes in 3.14.1"

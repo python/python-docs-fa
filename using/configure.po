@@ -26,8 +26,6 @@ msgstr ""
 msgid "Configure Python"
 msgstr "پیکربندی پایتون"
 
-#, fuzzy
-#| msgid "Build Requirements"
 msgid "Build requirements"
 msgstr "نیازمندی‌های ساخت"
 
@@ -232,12 +230,6 @@ msgstr "پرونده‌های تولیدشده"
 msgid "To reduce build dependencies, Python source code contains multiple generated files. Commands to regenerate all generated files::"
 msgstr "برای کاهش وابستگی‌های ساخت، کد منبع پایتون شامل چندین پرونده‌ی تولیدشده است. دستورهایی برای بازتولید همه‌ی پرونده‌های تولیدشده::"
 
-#, fuzzy
-#| msgid ""
-#| "make regen-all\n"
-#| "make regen-stdlib-module-names\n"
-#| "make regen-limited-abi\n"
-#| "make regen-configure"
 msgid ""
 "make regen-all\n"
 "make regen-stdlib-module-names\n"
@@ -249,12 +241,12 @@ msgstr ""
 "make regen-all\n"
 "make regen-stdlib-module-names\n"
 "make regen-limited-abi\n"
-"make regen-configure"
+"make regen-configure\n"
+"make regen-sbom\n"
+"make regen-unicodedata"
 
-#, fuzzy
-#| msgid "The ``Makefile.pre.in`` file documents generated files, their inputs, and tools used to regenerate them. Search for ``regen-*`` make targets."
 msgid "The :source:`Makefile.pre.in` file documents generated files, their inputs, and tools used to regenerate them. Search for ``regen-*`` make targets."
-msgstr "پرونده ``Makefile.pre.in`` پرونده‌های تولیدشده، ورودی‌های آن‌ها و ابزارهای مورد استفاده برای بازتولید آن‌ها را مستندسازی می‌کند. اهداف ``regen-*`` در make را جست‌وجو کنید."
+msgstr "پرونده‌ی :source:`Makefile.pre.in` پرونده‌های تولیدشده، ورودی‌های آن‌ها و ابزارهای مورد استفاده برای بازتولید آن‌ها را مستند می‌کند. اهداف make با الگوی ``regen-*`` را جست‌وجو کنید."
 
 msgid "configure script"
 msgstr "اسکریپت پیکربندی"
@@ -277,8 +269,6 @@ msgstr "Autoconf 2.71 و aclocal 1.16.5 اکنون برای بازتولید :fi
 msgid "Autoconf 2.72 is now used to regenerate :file:`configure`."
 msgstr "اکنون از Autoconf 2.72 برای بازتولید :file:`configure` استفاده می‌شود."
 
-#, fuzzy
-#| msgid "Configure Options"
 msgid "Configure options"
 msgstr "گزینه‌های پیکربندی"
 
@@ -291,8 +281,6 @@ msgstr "./configure --help"
 msgid "See also the :file:`Misc/SpecialBuilds.txt` in the Python source distribution."
 msgstr "همچنین :file:`Misc/SpecialBuilds.txt` را در توزیع کد منبع پایتون ببینید."
 
-#, fuzzy
-#| msgid "General Options"
 msgid "General options"
 msgstr "گزینه‌های عمومی"
 
@@ -549,7 +537,7 @@ msgid "``pkg-config`` options."
 msgstr "گزینه‌های ``pkg-config``."
 
 msgid "Rename ``build-details.json`` to permit multiple co-located Python installs. If a custom ``SUFFIX`` is supplied it is used verbatim, otherwise one will be generated from the ``MULTIARCH`` tag with ``-free-threading`` and ``-debug``, as appropriate."
-msgstr ""
+msgstr "نام ``build-details.json`` را تغییر دهید تا چندین نصب پایتون در یک مکان مجاز باشد. اگر ``SUFFIX`` سفارشی ارائه شود، عیناً استفاده می‌شود، در غیر این صورت یکی از روی برچسب ``MULTIARCH`` همراه با ``-free-threading`` و ``-debug``، بر حسب مورد، تولید خواهد شد."
 
 msgid "C compiler options"
 msgstr "گزینه‌های کامپایلر C"
@@ -629,8 +617,6 @@ msgstr "پرچم‌های کامپایلر C و پیونددهنده برای TC
 msgid "C compiler and linker flags for ``libzlib``, used by :mod:`gzip` module, overriding ``pkg-config``."
 msgstr "پرچم‌های کامپایلر C و پیونددهنده برای ``libzlib``، که توسط ماژول :mod:`gzip` استفاده می‌شود و ``pkg-config`` را بازنویسی می‌کند."
 
-#, fuzzy
-#| msgid "WebAssembly Options"
 msgid "WebAssembly options"
 msgstr "گزینه‌های WebAssembly"
 
@@ -643,8 +629,6 @@ msgstr "پیوندسازی پویا ``dlopen`` را ممکن می‌سازد. ح
 msgid "Turn on pthreads support for WASM."
 msgstr "فعال کردن پشتیبانی از pthreads برای WASM."
 
-#, fuzzy
-#| msgid "Install Options"
 msgid "Install options"
 msgstr "گزینه‌های نصب"
 
@@ -783,10 +767,8 @@ msgstr "این ماکرو به‌طور پیش‌فرض تعریف شده است
 msgid "Note that even if the macro is defined, remote debugging may not be available (for example, on an incompatible platform)."
 msgstr "توجه داشته باشید که حتی اگر ماکرو تعریف شده باشد، ممکن است اشکال‌زدایی از راه دور دسترس‌پذیر نباشد (برای مثال، روی پلتفرمی نا‌سازگار)."
 
-#, fuzzy
-#| msgid "Python Debug Build"
 msgid "Python debug build"
-msgstr "ساخت‌ اشکال‌زدایی پایتون"
+msgstr "ساخت نسخه‌ی اشکال‌زدایی پایتون"
 
 msgid "A debug build is Python built with the :option:`--with-pydebug` configure option."
 msgstr "نسخه‌ی اشکال‌زدایی پایتونی است که با گزینه‌ی پیکربندی :option:`--with-pydebug` ساخته شده است."
@@ -971,8 +953,6 @@ msgstr "``auto``: تشخیص خودکار rpath از :option:`--with-openssl` و
 msgid "*DIR*: set an explicit rpath."
 msgstr "*DIR*: تعیین صریح مسیر زمان اجرا (rpath)."
 
-#, fuzzy
-#| msgid "Security Options"
 msgid "Security options"
 msgstr "گزینه‌های امنیتی"
 
@@ -1051,8 +1031,6 @@ msgstr "گزینه‌های کامپایلر زیر با :option:`!--enable-slow
 msgid "`-D_FORTIFY_SOURCE=3`_: Fortify sources with compile- and run-time checks for unsafe libc usage and buffer overflows."
 msgstr "`-D_FORTIFY_SOURCE=3`_: کدهای منبع را با بررسی‌های زمان کامپایل و زمان اجرا برای استفاده ناامن از libc و سرریز بافر تقویت می‌کند."
 
-#, fuzzy
-#| msgid "macOS Options"
 msgid "macOS options"
 msgstr "گزینه‌های macOS"
 
@@ -1104,8 +1082,6 @@ msgstr "نام چارچوب پایتون در macOS را مشخص می‌کند�
 msgid "The Python standard library contains strings that are known to trigger automated inspection tool errors when submitted for distribution by the macOS and iOS App Stores. If enabled, this option will apply the list of patches that are known to correct app store compliance. A custom patch file can also be specified. This option is disabled by default."
 msgstr "کتابخانه استاندارد پایتون شامل رشته‌هایی است که شناخته شده است هنگام ارسال برای توزیع از طریق App Store‌های macOS و iOS، خطاهای ابزار بازرسی خودکار را ایجاد می‌کنند. در صورت فعال بودن، این گزینه فهرست وصل‌هایی را اعمال می‌کند که شناخته شده است سازگاری با فروشگاه برنامه را اصلاح می‌کنند. همچنین می‌توان یک پرونده وصل سفارشی مشخص کرد. این گزینه به‌طور پیش‌فرض غیرفعال است."
 
-#, fuzzy
-#| msgid "iOS Options"
 msgid "iOS options"
 msgstr "گزینه‌های iOS"
 
@@ -1118,8 +1094,6 @@ msgstr "ایجاد یک Python.framework. برخلاف macOS، آرگومان *I
 msgid "Specify the name for the framework (default: ``Python``)."
 msgstr "نام چارچوب را مشخص کنید (پیش‌فرض: ``Python``)."
 
-#, fuzzy
-#| msgid "Cross Compiling Options"
 msgid "Cross compiling options"
 msgstr "گزینه‌های کامپایل متقاطع"
 
@@ -1169,8 +1143,6 @@ msgstr ""
 "    --host=aarch64-unknown-linux-gnu \\\n"
 "    --with-build-python=../x86_64/python"
 
-#, fuzzy
-#| msgid "Python Build System"
 msgid "Python build system"
 msgstr "سیستم ساخت پایتون"
 
@@ -1207,41 +1179,29 @@ msgstr "توسعه‌های C توسط Makefile ساخته می‌شوند (به
 msgid "Main Makefile targets"
 msgstr "اهداف اصلی Makefile"
 
-#, fuzzy
-#| msgid "For the most part, when rebuilding after editing some code or refreshing your checkout from upstream, all you need to do is execute ``make``, which (per Make's semantics) builds the default target, the first one defined in the Makefile.  By tradition (including in the CPython project) this is usually the ``all`` target. The ``configure`` script expands an ``autoconf`` variable, ``@DEF_MAKE_ALL_RULE@`` to describe precisely which targets ``make all`` will build. The three choices are:"
 msgid "For the most part, when rebuilding after editing some code or refreshing your checkout from upstream, all you need to do is execute ``make``, which (per Make's semantics) builds the default target, the first one defined in the Makefile.  By tradition (including in the CPython project) this is usually the ``all`` target. The ``configure`` script expands an ``autoconf`` variable, ``@DEF_MAKE_ALL_RULE@`` to describe precisely which targets ``make all`` will build. The choices are:"
-msgstr "در بیشتر موارد، هنگام بازساخت پس از ویرایش مقداری کد یا به‌روزرسانی چک‌اوت (checkout) خود از مخزن بالادستی، کافی است ``make`` را اجرا کنید که (طبق معناشناسی Make) هدف پیش‌فرض، یعنی نخستین هدف تعریف‌شده در Makefile، را می‌سازد. طبق سنت (از جمله در پروژه‌ی سی‌پایتون)، این معمولاً هدف ``all`` است. اسکریپت ``configure`` یک متغیر ``autoconf`` به نام ``@DEF_MAKE_ALL_RULE@`` را بسط می‌دهد تا دقیقاً توصیف کند که ``make all`` چه هدف‌هایی را خواهد ساخت. سه گزینه عبارت‌اند از:"
+msgstr "در بیشتر موارد، هنگام بازساخت پس از ویرایش مقداری کد یا به‌روزرسانی چک‌اوت خود از مخزن بالادستی، تنها کاری که باید انجام دهید اجرای ``make`` است که (طبق معناشناسی Make) هدف پیش‌فرض، یعنی نخستین هدف تعریف‌شده در Makefile، را می‌سازد. طبق سنت (از جمله در پروژه‌ی سی‌پایتون)، این معمولاً هدف ``all`` است. اسکریپت ``configure`` متغیری از ``autoconf`` به نام ``@DEF_MAKE_ALL_RULE@`` را بسط می‌دهد تا دقیقاً توصیف کند که ``make all`` چه هدف‌هایی را خواهد ساخت. گزینه‌ها عبارت‌اند از:"
 
 msgid "``profile-opt`` (configured with ``--enable-optimizations``)"
 msgstr "``profile-opt`` (پیکربندی‌شده با ``--enable-optimizations``)"
 
-#, fuzzy
-#| msgid "``profile-opt`` (configured with ``--enable-optimizations``)"
 msgid "``bolt-opt`` (configured with ``--enable-bolt``)"
-msgstr "``profile-opt`` (پیکربندی‌شده با ``--enable-optimizations``)"
+msgstr "``bolt-opt`` (پیکربندی‌شده با ``--enable-bolt``)"
 
-#, fuzzy
-#| msgid "``build_wasm`` (chosen if the host platform matches ``wasm32-wasi*`` or ``wasm32-emscripten``)"
 msgid "``build_emscripten`` (chosen if the host platform matches ``wasm32-emscripten``)"
-msgstr "``build_wasm`` (در صورتی که پلتفرم میزبان با ``wasm32-wasi*`` یا ``wasm32-emscripten`` مطابقت داشته باشد، انتخاب می‌شود)"
+msgstr "``build_emscripten`` (در صورتی انتخاب می‌شود که پلتفرم میزبان با ``wasm32-emscripten`` مطابقت داشته باشد)"
 
-#, fuzzy
-#| msgid "``build_wasm`` (chosen if the host platform matches ``wasm32-wasi*`` or ``wasm32-emscripten``)"
 msgid "``build_wasm`` (chosen if the host platform matches ``wasm32-wasi*``)"
-msgstr "``build_wasm`` (در صورتی که پلتفرم میزبان با ``wasm32-wasi*`` یا ``wasm32-emscripten`` مطابقت داشته باشد، انتخاب می‌شود)"
+msgstr "``build_wasm`` (در صورتی انتخاب می‌شود که پلتفرم میزبان با ``wasm32-wasi*`` مطابقت داشته باشد)"
 
-#, fuzzy
-#| msgid "``build_all`` (configured without explicitly using either of the others)"
 msgid "``build_all`` (configured without explicitly using any of the others)"
-msgstr "``build_all`` (پیکربندی‌شده بدون استفاده‌ی صریح از هیچ‌یک از دو مورد دیگر)"
+msgstr "``build_all`` (پیکربندی‌شده بدون استفاده‌ی صریح از هیچ‌یک از موارد دیگر)"
 
 msgid "Depending on the most recent source file changes, Make will rebuild any targets (object files and executables) deemed out-of-date, including running ``configure`` again if necessary. Source/target dependencies are many and maintained manually however, so Make sometimes doesn't have all the information necessary to correctly detect all targets which need to be rebuilt.  Depending on which targets aren't rebuilt, you might experience a number of problems. If you have build or test problems which you can't otherwise explain, ``make clean && make`` should work around most dependency problems, at the expense of longer build times."
 msgstr "بسته به جدیدترین تغییرات پرونده‌های منبع، Make هر هدفی (پرونده‌های شیء و پرونده‌های اجرایی) را که قدیمی تشخیص داده شود، بازسازی می‌کند، از جمله در صورت لزوم ``configure`` را دوباره اجرا می‌کند. با این حال، وابستگی‌های منبع/هدف بسیار زیادند و به‌صورت دستی نگهداری می‌شوند، بنابراین گاهی Make تمام اطلاعات لازم برای تشخیص صحیح همه هدف‌هایی را که باید بازسازی شوند ندارد. بسته به اینکه کدام هدف‌ها بازسازی نشوند، ممکن است با تعدادی مشکل مواجه شوید. اگر با مشکلات ساخت یا آزمون مواجه شدید که نتوانید توضیح دیگری برایشان بیابید، ``make clean && make`` بیشتر مشکلات وابستگی را دور می‌زند، هرچند به بهای زمان ساخت طولانی‌تر."
 
-#, fuzzy
-#| msgid "Build the ``python`` program, but don't build the standard library extension modules. This generates a file named ``platform`` which contains a single line describing the details of the build platform, e.g., ``macosx-14.3-arm64-3.12`` or ``linux-x86_64-3.13``."
 msgid "Build the ``python`` program, but don't build the standard library extension modules. This generates a file named ``platform`` which contains a single line describing the details of the build platform, for example, ``macosx-14.3-arm64-3.12`` or ``linux-x86_64-3.13``."
-msgstr "برنامه ``python`` را بسازید، اما ماژول‌های توسعه‌ای کتابخانه استاندارد را نسازید. این کار پرونده‌ای با نام ``platform`` تولید می‌کند که شامل یک سطر توصیف‌کننده‌ی جزئیات پلتفرم ساخت است؛ برای مثال ``macosx-14.3-arm64-3.12`` یا ``linux-x86_64-3.13``."
+msgstr "برنامه‌ی ``python`` را بسازید، اما ماژول‌های توسعه‌ای کتابخانه‌ی استاندارد را نسازید. این کار پرونده‌ای با نام ``platform`` تولید می‌کند که شامل یک سطر توصیف‌کننده‌ی جزئیات پلتفرم ساخت است؛ برای مثال ``macosx-14.3-arm64-3.12`` یا ``linux-x86_64-3.13``."
 
 msgid "Build Python using profile-guided optimization (PGO).  You can use the configure :option:`--enable-optimizations` option to make this the default target of the ``make`` command (``make all`` or just ``make``)."
 msgstr "پایتون را با استفاده از بهینه‌سازی هدایت‌شده با پروفایل (PGO) بسازید. می‌توانید از گزینه‌ی :option:`--enable-optimizations` در configure استفاده کنید تا این کار به هدف پیش‌فرض دستور ``make`` تبدیل شود (``make all`` یا فقط ``make``)."
@@ -1273,10 +1233,8 @@ msgstr "این شبیه به ``make test`` است، اما از ``-ugui`` است
 msgid "This is similar to ``make test``, but uses the ``--slow-ci`` option and default timeout of 20 minutes, instead of ``--fast-ci`` option."
 msgstr "این مشابه ``make test`` است، اما به‌جای گزینه‌ی ``--fast-ci``، از گزینه‌ی ``--slow-ci`` و مهلت زمانی پیش‌فرض ۲۰ دقیقه استفاده می‌کند."
 
-#, fuzzy
-#| msgid "Regenerate (almost) all generated files. These include (but are not limited to) bytecode cases, and parser generator file. ``make regen-stdlib-module-names`` and ``autoconf`` must be run separately for the remaining `generated files <#generated-files>`_."
 msgid "Regenerate (almost) all generated files. These include (but are not limited to) bytecode cases, and parser generator files. See :ref:`generated-files` for the targets that must be run separately."
-msgstr "بازتولید (تقریباً) همه‌ی پرونده‌های تولیدشده. این پرونده‌ها شامل (اما نه محدود به) حالت‌های بایت‌کد، و پرونده‌ی تولیدگر پارسر هستند. ``make regen-stdlib-module-names`` و ``autoconf`` باید برای بقیه‌ی `پرونده‌های تولیدشده <#generated-files>`_ جداگانه اجرا شوند."
+msgstr "بازتولید (تقریباً) همه‌ی پرونده‌های تولیدشده. این پرونده‌ها شامل (اما نه محدود به) حالت‌های بایت‌کد و پرونده‌های تولیدگر پارسر هستند. برای هدف‌هایی که باید جداگانه اجرا شوند، :ref:`generated-files` را ببینید."
 
 msgid "C extensions"
 msgstr "توسعه‌های C"
@@ -1301,18 +1259,9 @@ msgstr ""
 "  File \"<stdin>\", line 1, in <module>\n"
 "AttributeError: module 'sys' has no attribute '__file__'"
 
-#, fuzzy
-#| msgid "Other C extensions are built as dynamic libraries, like the ``_asyncio`` module. They are built with the ``Py_BUILD_CORE_MODULE`` macro defined. Example on Linux x86-64:"
 msgid "Other C extensions are built as dynamic libraries, like the ``_zoneinfo`` module. They are built with the ``Py_BUILD_CORE_MODULE`` macro defined. For example on Linux x86-64:"
-msgstr "سایر ماژول‌های توسعه‌ای C به‌صورت کتابخانه‌های پویا ساخته می‌شوند، مانند ماژول ``_asyncio``. آن‌ها با تعریف ماکرو ``Py_BUILD_CORE_MODULE`` ساخته می‌شوند. مثال در لینوکس x86-64:"
+msgstr "سایر افزونه‌های C به‌صورت کتابخانه‌های پویا ساخته می‌شوند، مانند ماژول ``_zoneinfo``. آن‌ها با ماکروی ``Py_BUILD_CORE_MODULE`` تعریف‌شده ساخته می‌شوند. برای مثال در لینوکس x86-64:"
 
-#, fuzzy
-#| msgid ""
-#| ">>> import _asyncio\n"
-#| ">>> _asyncio\n"
-#| "<module '_asyncio' from '/usr/lib64/python3.9/lib-dynload/_asyncio.cpython-39-x86_64-linux-gnu.so'>\n"
-#| ">>> _asyncio.__file__\n"
-#| "'/usr/lib64/python3.9/lib-dynload/_asyncio.cpython-39-x86_64-linux-gnu.so'"
 msgid ""
 ">>> import _zoneinfo\n"
 ">>> _zoneinfo\n"
@@ -1320,19 +1269,17 @@ msgid ""
 ">>> _zoneinfo.__file__\n"
 "'/.../lib.linux-x86_64-3.16/_zoneinfo.cpython-316d-x86_64-linux-gnu.so'"
 msgstr ""
-">>> import _asyncio\n"
-">>> _asyncio\n"
-"<module '_asyncio' from '/usr/lib64/python3.9/lib-dynload/_asyncio.cpython-39-x86_64-linux-gnu.so'>\n"
-">>> _asyncio.__file__\n"
-"'/usr/lib64/python3.9/lib-dynload/_asyncio.cpython-39-x86_64-linux-gnu.so'"
+">>> import _zoneinfo\n"
+">>> _zoneinfo\n"
+"<module '_zoneinfo' from '/.../lib.linux-x86_64-3.16/_zoneinfo.cpython-316d-x86_64-linux-gnu.so'>\n"
+">>> _zoneinfo.__file__\n"
+"'/.../lib.linux-x86_64-3.16/_zoneinfo.cpython-316d-x86_64-linux-gnu.so'"
 
 msgid ":file:`Modules/Setup` is used to generate Makefile targets to build C extensions. At the beginning of the files, C extensions are built as built-in modules. Extensions defined after the ``*shared*`` marker are built as dynamic libraries."
 msgstr ":file:`Modules/Setup` برای تولید هدف‌های Makefile به‌منظور ساخت توسعه‌های C استفاده می‌شود. در ابتدای پرونده‌ها، توسعه‌های C به‌صورت ماژول‌های توکار ساخته می‌شوند. توسعه‌هایی که پس از نشانه‌ی ``*shared*`` تعریف می‌شوند، به‌صورت کتابخانه‌های پویا ساخته می‌شوند."
 
-#, fuzzy
-#| msgid "The :c:macro:`!PyAPI_FUNC()`, :c:macro:`!PyAPI_DATA()` and :c:macro:`PyMODINIT_FUNC` macros of :file:`Include/exports.h` are defined differently depending if the ``Py_BUILD_CORE_MODULE`` macro is defined:"
 msgid "The :c:macro:`PyAPI_FUNC()`, :c:macro:`PyAPI_DATA()` and :c:macro:`PyMODINIT_FUNC` macros of :file:`Include/exports.h` are defined differently depending if the ``Py_BUILD_CORE_MODULE`` macro is defined:"
-msgstr "ماکروهای :c:macro:`!PyAPI_FUNC()`، :c:macro:`!PyAPI_DATA()` و :c:macro:`PyMODINIT_FUNC` در :file:`Include/exports.h` بسته به اینکه ماکرو ``Py_BUILD_CORE_MODULE`` تعریف شده باشد یا نه، به‌طور متفاوتی تعریف می‌شوند:"
+msgstr "ماکروهای :c:macro:`PyAPI_FUNC()`، :c:macro:`PyAPI_DATA()` و :c:macro:`PyMODINIT_FUNC` در :file:`Include/exports.h` بسته به اینکه ماکروی ``Py_BUILD_CORE_MODULE`` تعریف شده باشد یا نه، به‌طور متفاوتی تعریف می‌شوند:"
 
 msgid "Use ``Py_EXPORTED_SYMBOL`` if the ``Py_BUILD_CORE_MODULE`` is defined"
 msgstr "اگر ``Py_BUILD_CORE_MODULE`` تعریف‌شده باشد، از ``Py_EXPORTED_SYMBOL`` استفاده کنید"

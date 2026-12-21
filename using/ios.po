@@ -137,10 +137,8 @@ msgstr "``XCframework`` را به پروژه‌ی iOS خود بکشید. در د
 msgid "Add your application code as a folder in your Xcode project. In the following instructions, we'll assume that your user code is in a folder named ``app`` in the root of your project; you can use any other location by adjusting paths as needed. Ensure that this folder is associated with your app target."
 msgstr "کد اپلیکیشن خود را به‌صورت یک پوشه به پروژه Xcode خود اضافه کنید. در دستورالعمل‌های زیر فرض می‌کنیم که کد کاربر شما در پوشه‌ای با نام ``app`` در ریشه پروژه شما قرار دارد؛ در صورت نیاز می‌توانید با تنظیم مسیرها از هر مکان دیگری استفاده کنید. مطمئن شوید که این پوشه با تارگت (target) اپلیکیشن شما مرتبط است."
 
-#, fuzzy
-#| msgid "Add your application code as a folder in your Xcode project. In the following instructions, we'll assume that your user code is in a folder named ``app`` in the root of your project; you can use any other location by adjusting paths as needed. Ensure that this folder is associated with your app target."
 msgid "Create folders to store your third-party dependencies (e.g., packages you've installed from PyPI). You'll need a separate dependencies folder for iOS devices and iOS simulators. In the following instructions, we'll assume you've used folders named ``app_packages.iphoneos`` and ``app_packages.iphonesimulator``, located in the root of your project; you can use any other location by adjusting paths as needed. These folders *should not* be associated with the app target."
-msgstr "کد اپلیکیشن خود را به‌صورت یک پوشه به پروژه Xcode خود اضافه کنید. در دستورالعمل‌های زیر فرض می‌کنیم که کد کاربر شما در پوشه‌ای با نام ``app`` در ریشه پروژه شما قرار دارد؛ در صورت نیاز می‌توانید با تنظیم مسیرها از هر مکان دیگری استفاده کنید. مطمئن شوید که این پوشه با تارگت (target) اپلیکیشن شما مرتبط است."
+msgstr "پوشه‌هایی برای نگهداری وابستگی‌های شخص ثالث خود (برای مثال، بسته‌هایی که از PyPI نصب کرده‌اید) ایجاد کنید. برای دستگاه‌های iOS و شبیه‌سازهای iOS به پوشه‌ی وابستگی‌های جداگانه‌ای نیاز خواهید داشت. در دستورالعمل‌های زیر فرض می‌کنیم که از پوشه‌هایی با نام ``app_packages.iphoneos`` و ``app_packages.iphonesimulator`` در ریشه‌ی پروژه‌ی خود استفاده کرده‌اید؛ در صورت نیاز می‌توانید با تنظیم مسیرها از هر مکان دیگری استفاده کنید. این پوشه‌ها *نباید* با هدف (target) برنامه مرتبط باشند."
 
 msgid "Select the app target by selecting the root node of your Xcode project, then the target name in the sidebar that appears."
 msgstr "برای انتخاب تارگت (target) برنامه، گره ریشه پروژه Xcode خود را انتخاب کنید و سپس نام تارگت را در نوار کناری‌ای که ظاهر می‌شود انتخاب کنید."
@@ -190,6 +188,16 @@ msgid ""
 "rsync -au --delete \"$APP_PACKAGES_DIR\" \"$CODESIGNING_FOLDER_PATH/app_packages\"\n"
 "install_site_packages Python.xcframework app_packages"
 msgstr ""
+"set -e\n"
+"source \"$PROJECT_DIR/Python.xcframework/build/utils.sh\"\n"
+"install_python Python.xcframework app\n"
+"if [ \"$EFFECTIVE_PLATFORM_NAME\" = \"-iphonesimulator\" ]; then\n"
+"  APP_PACKAGES_DIR=\"$PROJECT_DIR/app_packages.iphonesimulator/\"\n"
+"else\n"
+"  APP_PACKAGES_DIR=\"$PROJECT_DIR/app_packages.iphoneos/\"\n"
+"fi\n"
+"rsync -au --delete \"$APP_PACKAGES_DIR\" \"$CODESIGNING_FOLDER_PATH/app_packages\"\n"
+"install_site_packages Python.xcframework app_packages"
 
 msgid "If you have placed your XCframework somewhere other than the root of your project, modify the path to the first argument."
 msgstr "اگر XCframework را در جایی غیر از ریشه پروژه‌تان قرار داده‌اید، مسیر آرگومان اول را تغییر دهید."
@@ -212,13 +220,11 @@ msgstr "هندلر‌های سیگنال (:c:member:`PyConfig.install_signal_han
 msgid "System logging (:c:member:`PyConfig.use_system_logger`) is *enabled* (optional, but strongly recommended; this is enabled by default);"
 msgstr "گزارش‌گیری سیستمی (:c:member:`PyConfig.use_system_logger`) *فعال* است (اختیاری، اما به‌شدت توصیه می‌شود؛ این مورد به‌طور پیش‌فرض فعال است)؛"
 
-#, fuzzy
-#| msgid ":envvar:`PYTHONHOME` for the interpreter is configured to point at the ``python`` subfolder of your app's bundle; and"
 msgid "The interpreter's home directory (:c:member:`PyConfig.home`) is configured to point at the ``python`` subfolder of your app's bundle; and"
-msgstr ":envvar:`PYTHONHOME` برای مفسر به‌گونه‌ای پیکربندی شده است که به زیرپوشه‌ی ``python`` در باندل (bundle) برنامه‌ی شما اشاره کند؛ و"
+msgstr "پوشه‌ی خانگی مفسر (:c:member:`PyConfig.home`) طوری پیکربندی شده است که به زیرپوشه‌ی ``python`` در باندل برنامه‌ی شما اشاره کند؛ و"
 
 msgid "The interpreter's module search path (:c:member:`PyConfig.module_search_paths`) includes the ``app`` subfolder of your app's bundle."
-msgstr ""
+msgstr "مسیر جست‌وجوی ماژول مفسر (:c:member:`PyConfig.module_search_paths`) شامل زیرپوشه‌ی ``app`` در باندل برنامه‌ی شماست."
 
 msgid "Your app's bundle location can be determined using ``[[NSBundle mainBundle] resourcePath]``."
 msgstr "مکان باندل برنامه‌تان را می‌توان با استفاده از ``[[NSBundle mainBundle] resourcePath]`` تعیین کرد."

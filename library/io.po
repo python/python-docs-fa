@@ -183,12 +183,6 @@ msgstr "این تابع، *encoding* را در صورتی که ``None`` نباش
 msgid "This function emits an :class:`EncodingWarning` if :data:`sys.flags.warn_default_encoding <sys.flags>` is true and *encoding* is ``None``. *stacklevel* specifies where the warning is emitted. For example::"
 msgstr "این تابع در صورتی یک :class:`EncodingWarning` را نشان می‌دهد که :data:`sys.flags.warn_default_encoding <sys.flags>` برابر true باشد و *encoding* برابر ``None`` باشد. *stacklevel* مشخص می‌کند که هشدار از کجا نشان داده می‌شود. برای مثال::"
 
-#, fuzzy
-#| msgid ""
-#| "def read_text(path, encoding=None):\n"
-#| "    encoding = io.text_encoding(encoding)  # stacklevel=2\n"
-#| "    with open(path, encoding) as f:\n"
-#| "        return f.read()"
 msgid ""
 "def read_text(path, encoding=None):\n"
 "    encoding = io.text_encoding(encoding)  # stacklevel=2\n"
@@ -197,7 +191,7 @@ msgid ""
 msgstr ""
 "def read_text(path, encoding=None):\n"
 "    encoding = io.text_encoding(encoding)  # stacklevel=2\n"
-"    with open(path, encoding) as f:\n"
+"    with open(path, encoding=encoding) as f:\n"
 "        return f.read()"
 
 msgid "In this example, an :class:`EncodingWarning` is emitted for the caller of ``read_text()``."

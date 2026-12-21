@@ -72,20 +72,14 @@ msgstr "کلاس‌ها می‌توانند پروتکل vectorcall را با ف
 msgid "*callable* is the object being called."
 msgstr "*callable* شیءی است که فراخوانی می‌شود."
 
-#, fuzzy
-#| msgid "values of the keyword arguments. This can be *NULL* if there are no arguments."
 msgid "*args* is a C array consisting of the positional arguments followed by the values of the keyword arguments. This can be *NULL* if there are no arguments."
-msgstr "مقادیر آرگومان‌های کلیدواژه‌ای. در صورت نبود آرگومان، این می‌تواند *NULL* باشد."
+msgstr "*args* یک آرایه‌ی C است که از آرگومان‌های جایگاهی و پس از آن مقادیر آرگومان‌های کلیدواژه‌ای تشکیل شده است. در صورت نبود آرگومان، این می‌تواند *NULL* باشد."
 
-#, fuzzy
-#| msgid ":c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET` flag. To get the actual number of positional arguments from *nargsf*, use :c:func:`PyVectorcall_NARGS`."
 msgid "*nargsf* is the number of positional arguments plus possibly the :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET` flag. To get the actual number of positional arguments from *nargsf*, use :c:func:`PyVectorcall_NARGS`."
-msgstr "پرچم :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET`. برای به‌دست‌آوردن تعداد واقعی آرگومان‌های جایگاهی از *nargsf*، از :c:func:`PyVectorcall_NARGS` استفاده کنید."
+msgstr "*nargsf* تعداد آرگومان‌های جایگاهی به‌علاوه‌ی احتمالی پرچم :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET` است. برای به‌دست‌آوردن تعداد واقعی آرگومان‌های جایگاهی از *nargsf*، از :c:func:`PyVectorcall_NARGS` استفاده کنید."
 
-#, fuzzy
-#| msgid "in other words, the keys of the kwargs dict. These names must be strings (instances of ``str`` or a subclass) and they must be unique. If there are no keyword arguments, then *kwnames* can instead be *NULL*."
 msgid "*kwnames* is a tuple containing the names of the keyword arguments; in other words, the keys of the kwargs dict. These names must be strings (instances of ``str`` or a subclass) and they must be unique. If there are no keyword arguments, then *kwnames* can instead be *NULL*."
-msgstr "به عبارت دیگر، کلیدهای دیکشنری kwargs. این نام‌ها باید رشته باشند (نمونه‌هایی از ``str`` یا یک زیرکلاس) و باید یکتا باشند. اگر آرگومان کلیدواژه‌ای وجود نداشته باشد، *kwnames* می‌تواند به‌جای آن *NULL* باشد."
+msgstr "*kwnames* یک تاپل است که نام‌های آرگومان‌های کلیدواژه‌ای را در بر دارد؛ به عبارت دیگر، کلیدهای دیکشنری kwargs. این نام‌ها باید رشته باشند (نمونه‌هایی از ``str`` یا یک زیرکلاس) و باید یکتا باشند. اگر آرگومان کلیدواژه‌ای وجود نداشته باشد، *kwnames* می‌تواند به‌جای آن *NULL* باشد."
 
 msgid "If this flag is set in a vectorcall *nargsf* argument, the callee is allowed to temporarily change ``args[-1]``. In other words, *args* points to argument 1 (not 0) in the allocated vector. The callee must restore the value of ``args[-1]`` before returning."
 msgstr "اگر این پرچم در آرگومان *nargsf* مربوط به vectorcall تنظیم شده باشد، به فراخوانی‌شونده اجازه داده می‌شود که ``args[-1]`` را به‌طور موقت تغییر دهد. به عبارت دیگر، *args* به آرگومان ۱ (نه ۰) در بردار تخصیص‌یافته اشاره می‌کند. فراخوانی‌شونده باید پیش از بازگشت، مقدار ``args[-1]`` را بازگرداند."

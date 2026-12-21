@@ -116,10 +116,8 @@ msgstr ""
 "    e.submit(shutil.copy, 'src3.txt', 'dest3.txt')\n"
 "    e.submit(shutil.copy, 'src4.txt', 'dest4.txt')"
 
-#, fuzzy
-#| msgid "Added *cancel_futures*."
 msgid "Added the *cancel_futures* parameter."
-msgstr "*cancel_futures* اضافه شد."
+msgstr "پارامتر *cancel_futures* اضافه شد."
 
 msgid "ThreadPoolExecutor"
 msgstr "ThreadPoolExecutor"
@@ -199,10 +197,10 @@ msgid "*initializer* is an optional callable that is called at the start of each
 msgstr "*initializer* یک شیء فراخوانی‌پذیر اختیاری است که در آغاز هر نخ‌کارگر فراخوانی می‌شود؛ *initargs* تاپلی از آرگومان‌ها است که به initializer ارسال می‌شوند. در صورتی که *initializer* استثنایی پرتاب کند، همه کارهایی که در حال حاضر در انتظار هستند، و همچنین هر تلاشی برای ارسال کارهای بیشتر به استخر، یک :exc:`~concurrent.futures.thread.BrokenThreadPool` پرتاب خواهند کرد."
 
 msgid "*ctxkwargs* is a mapping of additional keyword arguments passed to :meth:`prepare_context`, allowing customization of the worker execution context."
-msgstr ""
+msgstr "*ctxkwargs* نگاشتی از آرگومان‌های کلیدواژه‌ای اضافی است که به :meth:`prepare_context` فرستاده می‌شوند و امکان سفارشی‌سازی زمینه‌ی اجرای کارگر را فراهم می‌کنند."
 
 msgid "Setting up the necessary context for creating worker instances in a pool-based executor (for example, in a concurrent environment like threads or interpreters)."
-msgstr ""
+msgstr "راه‌اندازی زمینه‌ی لازم برای ایجاد نمونه‌های کارگر در یک اجراکننده‌ی مبتنی بر استخر (برای مثال، در یک محیط هم‌زمان مانند نخ‌ها یا مفسرها)."
 
 msgid "If *max_workers* is ``None`` or not given, it will default to the number of processors on the machine, multiplied by ``5``, assuming that :class:`ThreadPoolExecutor` is often used to overlap I/O instead of CPU work and the number of workers should be higher than the number of workers for :class:`ProcessPoolExecutor`."
 msgstr "اگر *max_workers* ``None`` باشد یا ارائه نشود، به‌طور پیش‌فرض برابر با تعداد پردازنده‌های ماشین ضرب در ``5`` خواهد بود، با این فرض که :class:`ThreadPoolExecutor` اغلب برای هم‌پوشانی ورودی/خروجی به‌جای کار پردازنده استفاده می‌شود و تعداد کارگرها باید بیشتر از تعداد کارگرهای :class:`ProcessPoolExecutor` باشد."
@@ -213,10 +211,8 @@ msgstr "پارامتر *thread_name_prefix* افزوده شد تا کاربرا�
 msgid "Added the *initializer* and *initargs* arguments."
 msgstr "آرگومان‌های *initializer* و *initargs* اضافه شدند."
 
-#, fuzzy
-#| msgid "Default value of *max_workers* is changed to ``min(32, os.cpu_count() + 4)``. This default value preserves at least 5 workers for I/O bound tasks. It utilizes at most 32 CPU cores for CPU bound tasks which release the GIL. And it avoids using very large resources implicitly on many-core machines."
 msgid "Default value of *max_workers* is changed to ``min(32, os.cpu_count() + 4)``. This default value preserves at least 5 workers for :term:`I/O-bound` tasks. It utilizes at most 32 CPU cores for :term:`CPU-bound` tasks which release the GIL. And it avoids using very large resources implicitly on many-core machines."
-msgstr "مقدار پیش‌فرض *max_workers* به ``min(32, os.cpu_count() + 4)`` تغییر کرده است. این مقدار پیش‌فرض حداقل ۵ کارگر را برای وظایف محدود به I/O حفظ می‌کند. این مقدار حداکثر از ۳۲ هسته‌ی CPU برای وظایف محدود به CPU که GIL را آزاد می‌کنند، استفاده می‌کند. و از استفاده‌ی ضمنی از منابع بسیار زیاد در ماشین‌های با تعداد هسته بسیار زیاد جلوگیری می‌کند."
+msgstr "مقدار پیش‌فرض *max_workers* به ``min(32, os.cpu_count() + 4)`` تغییر کرده است. این مقدار پیش‌فرض حداقل ۵ کارگر را برای وظایف :term:`محدود به ورودی/خروجی I/O-bound <I/O-bound>` حفظ می‌کند. این مقدار حداکثر از ۳۲ هسته‌ی CPU برای وظایف :term:`محدود به CPU CPU-bound <CPU-bound>` که GIL را آزاد می‌کنند، استفاده می‌کند. و از استفاده‌ی ضمنی از منابع بسیار زیاد در ماشین‌های با تعداد هسته‌ی زیاد جلوگیری می‌کند."
 
 msgid "ThreadPoolExecutor now reuses idle worker threads before starting *max_workers* worker threads too."
 msgstr "ThreadPoolExecutor اکنون پیش از راه‌اندازی *max_workers* نخ کاری، از نخ‌های کاری بیکار نیز دوباره استفاده می‌کند."
@@ -225,7 +221,7 @@ msgid "Default value of *max_workers* is changed to ``min(32, (os.process_cpu_co
 msgstr "مقدار پیش‌فرض *max_workers* به ``min(32, (os.process_cpu_count() or 1) + 4)`` تغییر کرده است."
 
 msgid "Added *ctxkwargs* to pass additional arguments to :meth:`prepare_context` class method."
-msgstr ""
+msgstr "*ctxkwargs* برای ارسال آرگومان‌های اضافی به متد کلاس :meth:`prepare_context` اضافه شد."
 
 msgid "ThreadPoolExecutor Example"
 msgstr "مثال ThreadPoolExecutor"
