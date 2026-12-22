@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 04:11+0000\n"
+"POT-Creation-Date: 2026-12-22 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -71,6 +71,11 @@ msgid ":gh:`155151`: Fix runaway recursion, which could crash the interpreter, w
 msgstr ""
 
 #, fuzzy
+#| msgid ":gh:`150146`: Fix a crash on a complex type variable substitution."
+msgid ":gh:`163759`: Fix a crash on deep recursion on NetBSD."
+msgstr ":gh:`150146`: رفع فروپاشی (crash) در جایگزینی متغیر نوع (type variable) پیچیده."
+
+#, fuzzy
 #| msgid ":gh:`145335`: Fix a crash in :func:`os.pathconf` when called with ``-1`` as the path argument."
 msgid ":gh:`163747`: Fix a crash in :func:`compile` when the AST contains ``None`` in ``type_params``."
 msgstr ":gh:`145335`: رفع خرابی در :func:`os.pathconf` هنگامی که با آرگومان مسیر ``-1`` فراخوانی می‌شود."
@@ -113,10 +118,29 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 msgid "Library"
 msgstr "کتابخانه"
 
+msgid ":gh:`58993`: Fix :mod:`pdb` stopping in its own code when the program was interrupted with Ctrl-C while a breakpoint was set."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`154523`: Fixed data-race when calling :meth:`io.TextIOBase.detach` in :term:`free-threaded build`."
+msgid ":gh:`164122`: Fix a race condition in :meth:`socket.socket.close` and :meth:`socket.socket.detach` in the :term:`free-threaded build`."
+msgstr ":gh:`154523`: رفع رقابت داده‌ای (data-race) هنگام فراخوانی :meth:`io.TextIOBase.detach` در :term:`ساخت نخ‌آزاد <free-threaded build>`."
+
+msgid ":gh:`164120`: Fix a use-after-free in the C implementation of :meth:`asyncio.Task.cancel` when the task is stepped while it cancels the future it awaits, for example when the garbage collector finalizes a coroutine outside the event loop thread."
+msgstr ""
+
+msgid ":gh:`164010`: In-place operators of list, dict and set proxies of :mod:`multiprocessing.managers` now raise :exc:`TypeError` instead of silently doing nothing if the corresponding method of the referent returns :data:`NotImplemented`, for example for ``set_proxy |= list``."
+msgstr ""
+
 #, fuzzy
 #| msgid ":gh:`126417`: Register the :class:`!multiprocessing.managers.DictProxy` and :class:`!multiprocessing.managers.ListProxy` types in :mod:`multiprocessing.managers` to :class:`collections.abc.MutableMapping` and :class:`collections.abc.MutableSequence`, respectively."
 msgid ":gh:`163982`: The proxy returned by :meth:`multiprocessing.managers.SyncManager.set` is now registered as a :class:`collections.abc.MutableSet`, not as a :class:`collections.abc.MutableMapping`."
 msgstr ":gh:`126417`: انواع داده‌ی :class:`!multiprocessing.managers.DictProxy` و :class:`!multiprocessing.managers.ListProxy` را در :mod:`multiprocessing.managers` به ترتیب به :class:`collections.abc.MutableMapping` و :class:`collections.abc.MutableSequence` ثبت کنید."
+
+#, fuzzy
+#| msgid ":gh:`141473`: When :meth:`subprocess.Popen.communicate` was called with *input* and a *timeout* and is called for a second time after a :exc:`~subprocess.TimeoutExpired` exception before the process has died, it should no longer hang."
+msgid ":gh:`163970`: Fix :meth:`subprocess.Popen.communicate` losing the output in the raised :exc:`~subprocess.TimeoutExpired` if the child process closed its pipes but did not exit before the timeout."
+msgstr ":gh:`141473`: هنگامی که :meth:`subprocess.Popen.communicate` با *input* و *timeout* فراخوانی می‌شود و برای بار دوم پس از یک استثنای :exc:`~subprocess.TimeoutExpired` و قبل از پایان یافتن فرایند فراخوانی می‌شود، نباید دیگر معلق بماند."
 
 #, fuzzy
 #| msgid ":gh:`126883`: Add check that timezone fields are in range for :meth:`datetime.datetime.fromisoformat` and :meth:`datetime.time.fromisoformat`. Patch by Semyon Moroz."
@@ -130,6 +154,9 @@ msgstr ""
 #| msgid ":gh:`116738`: Fix thread safety of :func:`contextvars.Context.run`."
 msgid ":gh:`163860`: Fix :meth:`asyncio.Runner.close` to release its embedded :class:`contextvars.Context`."
 msgstr ":gh:`116738`: رفع امنیت نخ در :func:`contextvars.Context.run`."
+
+msgid ":gh:`118416`: :mod:`xml.etree.ElementTree` no longer writes namespace-qualified attribute names without a prefix when the empty prefix is registered with :func:`~xml.etree.ElementTree.register_namespace`."
+msgstr ""
 
 msgid ":gh:`108931`: Fix :meth:`http.cookiejar.CookieJar.extract_cookies` not clearing expired cookies stored without a leading dot in their domain."
 msgstr ""
@@ -174,6 +201,9 @@ msgstr ""
 msgid ":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of :class:`weakref.WeakSet` now raise :exc:`TypeError` instead of creating a broken copy which shares internal state with the original. Use the :meth:`!copy` method instead."
 msgstr ""
 
+msgid ":gh:`163901`: Fix :func:`turtle.shapetransform` when only some matrix entries are given."
+msgstr ""
+
 msgid ":gh:`127050`: Fix :meth:`subprocess.Popen.poll` returning ``None`` for an exited child when another thread is blocked in :meth:`~subprocess.Popen.wait` on POSIX platforms with :func:`os.waitid`."
 msgstr ""
 
@@ -205,6 +235,9 @@ msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`p
 msgstr ""
 
 msgid ":gh:`158406`: Fix :meth:`asyncio.loop.run_until_complete` raising :exc:`RuntimeError` when the previous call was interrupted or stopped just as its future completed. This could make :func:`asyncio.run` raise :exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and skip part of its cleanup."
+msgstr ""
+
+msgid ":gh:`61290`: :mod:`xml.etree.ElementTree` no longer refuses to serialize attributes without a namespace when the *default_namespace* option is used. The default namespace declaration does not apply to attribute names, so an unqualified attribute name is written as is, and a qualified attribute name is always written with a prefix."
 msgstr ""
 
 msgid ":gh:`156365`: Fix a socket leak in :mod:`asyncio` when ``protocol_factory()`` or transport creation fails for a connection accepted by a proactor-based server (the default event loop on Windows). The accepted socket is now closed and the error no longer stops the server from accepting new connections."
@@ -269,6 +302,9 @@ msgstr ""
 msgid ":gh:`101718`: :class:`subprocess.Popen` now quotes the path of the shell (``%ComSpec%``) in its command line if *shell* is true."
 msgstr ""
 
+msgid ":gh:`54023`: On Windows, :class:`subprocess.Popen` now closes the original pipe handles explicitly after making inheritable duplicates of them, instead of relying on reference counting."
+msgstr ""
+
 msgid ":gh:`163803`: Fix :func:`locale.setlocale` on Windows for locale names that contain non-ASCII characters, such as ``Turkish_Türkiye.1254``, the default locale on Turkish Windows.  Such names were rejected even when returned by :func:`!locale.setlocale` itself, and silently ignored when restoring a saved ``LC_ALL`` value."
 msgstr ""
 
@@ -276,6 +312,12 @@ msgid ":gh:`128424`: Fix the child process of :class:`subprocess.Popen` on Windo
 msgstr ""
 
 msgid ":gh:`155016`: Fix encoding to Windows code pages which only support conversion with ``dwFlags`` set to 0: ISO-2022 (50220, 50221, 50222, 50225, 50227 and 50229), HZ-GB2312 (52936), GB18030 (54936) and ISCII (57002--57011). Previously encoding to them always failed with :exc:`OSError`."
+msgstr ""
+
+msgid "iOS"
+msgstr ""
+
+msgid ":gh:`163947`: The iOS testbed now initializes the Python interpreter in non-isolated mode. This ensures content in the ``app`` folder is on the path at runtime."
 msgstr ""
 
 msgid "IDLE"
@@ -1099,9 +1141,6 @@ msgid ":gh:`162936`: Update macOS installer to use OpenSSL 3.5.10."
 msgstr ":gh:`156369`: به‌روزرسانی نصب‌کننده‌ی macOS برای استفاده از OpenSSL 3.5.8."
 
 msgid ":gh:`162362`: Fix a bug where importing :mod:`!ctypes.util` on macOS could load ``libc.dylib`` from the current working directory. Patch by Maurycy Pawłowski-Wieroński."
-msgstr ""
-
-msgid "iOS"
 msgstr ""
 
 msgid ":gh:`162115`: The iOS build utility script now contains better support for integrating third-party code into a project's site-packages folder. The testbed has been modified to use this script, ensuring that sub-interpreters can find all installed third-party dependencies."

@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 04:13+0000\n"
+"POT-Creation-Date: 2026-12-22 04:10+0000\n"
 "PO-Revision-Date: 2026-09-15 12:15+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -28,11 +28,16 @@ msgstr ""
 msgid ":mod:`!marshal` --- Internal Python object serialization"
 msgstr ":mod:`!marshal` --- سریال‌سازی داخلی اشیای پایتون"
 
-msgid "This module contains functions that can read and write Python values in a binary format.  The format is specific to Python, but independent of machine architecture issues (e.g., you can write a Python value to a file on a PC, transport the file to a Mac, and read it back there).  Details of the format are undocumented on purpose; it may change between Python versions (although it rarely does). [#]_"
+#, fuzzy
+#| msgid "This module contains functions that can read and write Python values in a binary format.  The format is specific to Python, but independent of machine architecture issues (e.g., you can write a Python value to a file on a PC, transport the file to a Mac, and read it back there).  Details of the format are undocumented on purpose; it may change between Python versions (although it rarely does). [#]_"
+msgid "This module contains functions that can read and write Python values in a binary format.  The format is specific to Python, but independent of machine architecture issues.  For example, you can write a Python value to a file on Windows, transport the file to macOS, and read it back there.  Details of the format are undocumented on purpose; it may change between Python versions. [#]_"
 msgstr "این ماژول شامل توابعی است که می‌توانند مقادیر پایتون را در یک قالب دودویی بخوانند و بنویسند. این قالب مختص پایتون است، اما از مسائل معماری ماشین مستقل است (برای مثال، می‌توانید یک مقدار پایتون را در پرونده‌ای روی یک رایانه شخصی بنویسید، پرونده را به یک مک منتقل کنید و آن را در آنجا بازخوانی کنید). جزئیات این قالب عمداً مستند نشده است؛ ممکن است بین نسخه‌های پایتون تغییر کند (اگرچه به‌ندرت این اتفاق می‌افتد). [#]_"
 
-msgid "This is not a general \"persistence\" module.  For general persistence and transfer of Python objects through RPC calls, see the modules :mod:`pickle` and :mod:`shelve`.  The :mod:`!marshal` module exists mainly to support reading and writing the \"pseudo-compiled\" code for Python modules of :file:`.pyc` files. Therefore, the Python maintainers reserve the right to modify the marshal format in backward incompatible ways should the need arise. The format of code objects is not compatible between Python versions, even if the version of the format is the same. De-serializing a code object in the incorrect Python version has undefined behavior. If you're serializing and de-serializing Python objects, use the :mod:`pickle` module instead -- the performance is comparable, version independence is guaranteed, and pickle supports a substantially wider range of objects than marshal."
-msgstr "این یک ماژول عمومی برای «ماندگاری» نیست. برای ماندگاری عمومی و انتقال اشیای پایتون از طریق فراخوانی‌های RPC، ماژول‌های :mod:`pickle` و :mod:`shelve` را ببینید. ماژول :mod:`!marshal` عمدتاً برای پشتیبانی از خواندن و نوشتن کد «شبه‌کامپایل‌شده» برای ماژول‌های پایتون در پرونده‌های :file:`.pyc` وجود دارد. بنابراین، نگه‌دارندگان پایتون این حق را برای خود محفوظ می‌دارند که در صورت نیاز، قالب marshal را به‌صورت ناسازگار با نسخه‌های قبلی تغییر دهند. قالب اشیای کد بین نسخه‌های پایتون سازگار نیست، حتی اگر نسخه‌ی قالب یکسان باشد. سریال‌زدایی یک شیء کد در نسخه‌ی نادرست پایتون، رفتار تعریف‌نشده دارد. اگر اشیای پایتون را سریال‌سازی و سریال‌زدایی می‌کنید، به‌جای آن از ماژول :mod:`pickle` استفاده کنید — عملکرد آن قابل‌مقایسه است، استقلال از نسخه تضمین می‌شود، و pickle از طیف بسیار گسترده‌تری از اشیاء نسبت به marshal پشتیبانی می‌کند."
+msgid "This is not a general \"persistence\" module.  For general persistence and transfer of Python objects through RPC calls, see the modules :mod:`pickle` and :mod:`shelve`.  Read the :ref:`comparison with pickle <marshal-compare-pickle>` for more detail."
+msgstr ""
+
+msgid "The Python maintainers reserve the right to modify the marshal format in backward incompatible ways. The format of code objects is not compatible between Python versions, even if the version of the format is the same. De-serializing a code object in the incorrect Python version has undefined behavior."
+msgstr ""
 
 msgid "The :mod:`!marshal` module is not intended to be secure against erroneous or maliciously constructed data.  Never unmarshal data received from an untrusted or unauthenticated source."
 msgstr "ماژول :mod:`!marshal` برای ایمن بودن در برابر داده‌های نادرست یا بدخواهانه ساخته‌شده طراحی نشده است. هرگز داده‌های دریافت‌شده از منبع نامعتبر یا احراز هویت‌نشده را unmarshal نکنید."
@@ -181,6 +186,21 @@ msgstr "پایتون ۳.۱۵"
 msgid "Support for :class:`frozendict` objects"
 msgstr "پشتیبانی از اشیای :class:`frozendict`"
 
+msgid "Comparison with ``pickle``"
+msgstr ""
+
+msgid "Although :mod:`pickle` appears to be very similar to :mod:`!marshal`, it serves a different audience and set of needs."
+msgstr ""
+
+msgid "While :mod:`!marshal` is meant to be limited, and therefore less complex, :mod:`!pickle` aims to be a complete and extensible tool."
+msgstr ""
+
+msgid "While :mod:`!marshal` supports a restricted set of supported datatypes, :mod:`!pickle` can be customized to support any user-defined types."
+msgstr ""
+
+msgid "While :mod:`!marshal` produces data specific to the interpreter version, :mod:`!pickle` produces data in a format which is independent from Python versions."
+msgstr ""
+
 msgid "Footnotes"
 msgstr "پانویس‌ها"
 
@@ -204,3 +224,6 @@ msgstr "کد"
 
 msgid "code object"
 msgstr "شیء کد"
+
+#~ msgid "This is not a general \"persistence\" module.  For general persistence and transfer of Python objects through RPC calls, see the modules :mod:`pickle` and :mod:`shelve`.  The :mod:`!marshal` module exists mainly to support reading and writing the \"pseudo-compiled\" code for Python modules of :file:`.pyc` files. Therefore, the Python maintainers reserve the right to modify the marshal format in backward incompatible ways should the need arise. The format of code objects is not compatible between Python versions, even if the version of the format is the same. De-serializing a code object in the incorrect Python version has undefined behavior. If you're serializing and de-serializing Python objects, use the :mod:`pickle` module instead -- the performance is comparable, version independence is guaranteed, and pickle supports a substantially wider range of objects than marshal."
+#~ msgstr "این یک ماژول عمومی برای «ماندگاری» نیست. برای ماندگاری عمومی و انتقال اشیای پایتون از طریق فراخوانی‌های RPC، ماژول‌های :mod:`pickle` و :mod:`shelve` را ببینید. ماژول :mod:`!marshal` عمدتاً برای پشتیبانی از خواندن و نوشتن کد «شبه‌کامپایل‌شده» برای ماژول‌های پایتون در پرونده‌های :file:`.pyc` وجود دارد. بنابراین، نگه‌دارندگان پایتون این حق را برای خود محفوظ می‌دارند که در صورت نیاز، قالب marshal را به‌صورت ناسازگار با نسخه‌های قبلی تغییر دهند. قالب اشیای کد بین نسخه‌های پایتون سازگار نیست، حتی اگر نسخه‌ی قالب یکسان باشد. سریال‌زدایی یک شیء کد در نسخه‌ی نادرست پایتون، رفتار تعریف‌نشده دارد. اگر اشیای پایتون را سریال‌سازی و سریال‌زدایی می‌کنید، به‌جای آن از ماژول :mod:`pickle` استفاده کنید — عملکرد آن قابل‌مقایسه است، استقلال از نسخه تضمین می‌شود، و pickle از طیف بسیار گسترده‌تری از اشیاء نسبت به marshal پشتیبانی می‌کند."

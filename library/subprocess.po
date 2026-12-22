@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 04:09+0000\n"
+"POT-Creation-Date: 2026-12-22 04:10+0000\n"
 "PO-Revision-Date: 2026-09-14 12:36+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -79,7 +79,9 @@ msgstr "آرگومان *input* به :meth:`Popen.communicate` و در نتیجه
 msgid "If *check* is true, and the process exits with a non-zero exit code, a :exc:`CalledProcessError` exception will be raised. Attributes of that exception hold the arguments, the exit code, and stdout and stderr if they were captured."
 msgstr "اگر *check* درست باشد و فرایند با کد خروجی غیرصفر خارج شود، استثنای :exc:`CalledProcessError` پرتاب خواهد شد. ویژگی‌های آن استثنا شامل آرگومان‌ها، کد خروجی، و stdout و stderr هستند، اگر این‌ها گرفته‌شده باشند."
 
-msgid "If *encoding* or *errors* are specified, or *text* is true, file objects for stdin, stdout and stderr are opened in text mode using the specified *encoding* and *errors* or the :class:`io.TextIOWrapper` default. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
+#, fuzzy
+#| msgid "If *encoding* or *errors* are specified, or *text* is true, file objects for stdin, stdout and stderr are opened in text mode using the specified *encoding* and *errors* or the :class:`io.TextIOWrapper` default. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
+msgid "If *encoding* or *errors* are specified, or *text* is true, file objects for stdin, stdout and stderr pipes are opened in text mode using the specified *encoding* and *errors* or the :class:`io.TextIOWrapper` default. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode."
 msgstr "اگر *encoding* یا *errors* مشخص شده باشند، یا مقدار *text* درست باشد، اشیای پرونده برای stdin، stdout و stderr در حالت متنی با استفاده از *encoding* و *errors* مشخص‌شده یا پیش‌فرض :class:`io.TextIOWrapper` باز می‌شوند. آرگومان *universal_newlines* معادل *text* است و برای سازگاری با نسخه‌های پیشین ارائه شده است. به‌طور پیش‌فرض، اشیای پرونده در حالت دودویی باز می‌شوند."
 
 #, fuzzy
@@ -216,6 +218,9 @@ msgstr "برای *stdin*، نویسه‌های پایان خط ``'\\n'`` در و
 msgid "If text mode is not used, *stdin*, *stdout* and *stderr* will be opened as binary streams. No encoding or line ending conversion is performed."
 msgstr "اگر از حالت متنی استفاده نشود، *stdin*، *stdout* و *stderr* به‌عنوان جریان‌های دودویی باز خواهند شد. هیچ‌گونه کدگذاری یا تبدیل پایان خط انجام نمی‌شود."
 
+msgid "These options only affect the streams created for :data:`PIPE`. An existing file object or file descriptor is used by the child process directly, without any conversion."
+msgstr ""
+
 msgid "Added the *encoding* and *errors* parameters."
 msgstr "پارامترهای *encoding* و *errors* افزوده شدند."
 
@@ -326,7 +331,9 @@ msgstr "منفی بودن bufsize (حالت پیش‌فرض) به این معن�
 msgid "*bufsize* now defaults to -1 to enable buffering by default to match the behavior that most code expects.  In versions prior to Python 3.2.4 and 3.3.1 it incorrectly defaulted to ``0`` which was unbuffered and allowed short reads.  This was unintentional and did not match the behavior of Python 2 as most code expected."
 msgstr "مقدار پیش‌فرض *bufsize* اکنون -1 است تا بافرینگ (buffering) به‌صورت پیش‌فرض فعال شود و با رفتاری که بیشتر کدها انتظار دارند مطابقت داشته باشد. در نسخه‌های پیش از پایتون 3.2.4 و 3.3.1، مقدار پیش‌فرض آن به‌اشتباه ``0`` بود که بدون بافرینگ بود و امکان خواندن‌های کوتاه (short reads) را فراهم می‌کرد. این موضوع غیرعمدی بود و با رفتار پایتون 2، آن‌گونه که بیشتر کدها انتظار داشتند، مطابقت نداشت."
 
-msgid "The *executable* argument specifies a replacement program to execute.   It is very seldom needed.  When ``shell=False``, *executable* replaces the program to execute specified by *args*.  However, the original *args* is still passed to the program.  Most programs treat the program specified by *args* as the command name, which can then be different from the program actually executed.  On POSIX, the *args* name becomes the display name for the executable in utilities such as :program:`ps`.  If ``shell=True``, on POSIX the *executable* argument specifies a replacement shell for the default :file:`/bin/sh`."
+#, fuzzy
+#| msgid "The *executable* argument specifies a replacement program to execute.   It is very seldom needed.  When ``shell=False``, *executable* replaces the program to execute specified by *args*.  However, the original *args* is still passed to the program.  Most programs treat the program specified by *args* as the command name, which can then be different from the program actually executed.  On POSIX, the *args* name becomes the display name for the executable in utilities such as :program:`ps`.  If ``shell=True``, on POSIX the *executable* argument specifies a replacement shell for the default :file:`/bin/sh`."
+msgid "The *executable* argument specifies a replacement program to execute.   It is very seldom needed.  When ``shell=False``, *executable* replaces the program to execute specified by *args*.  However, the original *args* is still passed to the program.  Most programs treat the program specified by *args* as the command name, which can then be different from the program actually executed.  On POSIX, the *args* name becomes the display name for the executable in utilities such as :program:`ps`.  If ``shell=True``, on POSIX the *executable* argument specifies a replacement shell for the default :file:`/bin/sh`. On Windows, it replaces the shell specified by :envvar:`COMSPEC` and is run with the ``/c`` option, so it must accept the same command line as :program:`cmd.exe`. To run a command with a different shell, such as :program:`bash`, pass ``[shell, '-c', command]`` with ``shell=False``."
 msgstr "آرگومان *executable* برنامه جایگزینی را برای اجرا مشخص می‌کند. به‌ندرت به آن نیاز است. هنگامی که ``shell=False`` باشد، *executable* جایگزین برنامه‌ای می‌شود که توسط *args* برای اجرا مشخص شده است. با این حال، *args* اصلی همچنان به برنامه ارسال می‌شود. بیشتر برنامه‌ها برنامه مشخص‌شده توسط *args* را به‌عنوان نام فرمان تلقی می‌کنند، که در این صورت می‌تواند با برنامه‌ای که واقعاً اجرا می‌شود متفاوت باشد. در POSIX، نام *args* به نام نمایشی برنامه اجرایی در ابزارهایی مانند :program:`ps` تبدیل می‌شود. اگر ``shell=True`` باشد، در POSIX آرگومان *executable* پوسته جایگزینی را به‌جای پوسته پیش‌فرض :file:`/bin/sh` مشخص می‌کند."
 
 msgid "*executable* parameter accepts a :term:`path-like object` on POSIX."
@@ -370,7 +377,9 @@ msgstr "*pass_fds* دنباله‌ای اختیاری از توصیف‌گرها
 msgid "The *pass_fds* parameter was added."
 msgstr "پارامتر *pass_fds* اضافه شد."
 
-msgid "If *cwd* is not ``None``, the function changes the working directory to *cwd* before executing the child.  *cwd* can be a string, bytes or :term:`path-like <path-like object>` object.  On POSIX, the function looks for *executable* (or for the first item in *args*) relative to *cwd* if the executable path is a relative path."
+#, fuzzy
+#| msgid "If *cwd* is not ``None``, the function changes the working directory to *cwd* before executing the child.  *cwd* can be a string, bytes or :term:`path-like <path-like object>` object.  On POSIX, the function looks for *executable* (or for the first item in *args*) relative to *cwd* if the executable path is a relative path."
+msgid "If *cwd* is not ``None``, the function changes the working directory to *cwd* before executing the child.  *cwd* can be a string, bytes or :term:`path-like <path-like object>` object.  On POSIX, the function looks for *executable* (or for the first item in *args*) relative to *cwd* if the executable path is a relative path. With ``shell=False``, the ``PWD`` environment variable is not updated; if the program needs it, set it in *env*."
 msgstr "اگر *cwd* برابر ``None`` نباشد، تابع پیش از اجرای فرزند، پوشه کاری را به *cwd* تغییر می‌دهد. *cwd* می‌تواند یک رشته، bytes یا شیء :term:`path-like <path-like object>` باشد. در POSIX، اگر مسیر اجرایی یک مسیر نسبی باشد، تابع *executable* (یا اولین آیتم در *args*) را نسبت به *cwd* جست‌وجو می‌کند."
 
 msgid "*cwd* parameter accepts a :term:`path-like object` on POSIX."
@@ -382,7 +391,9 @@ msgstr "در ویندوز، پارامتر *cwd* یک :term:`path-like object` �
 msgid "*cwd* parameter accepts a bytes object on Windows."
 msgstr "پارامتر *cwd* در ویندوز یک شیء bytes را می‌پذیرد."
 
-msgid "If *restore_signals* is true (the default) all signals that Python has set to SIG_IGN are restored to SIG_DFL in the child process before the exec. Currently this includes the SIGPIPE, SIGXFZ and SIGXFSZ signals. (POSIX only)"
+#, fuzzy
+#| msgid "If *restore_signals* is true (the default) all signals that Python has set to SIG_IGN are restored to SIG_DFL in the child process before the exec. Currently this includes the SIGPIPE, SIGXFZ and SIGXFSZ signals. (POSIX only)"
+msgid "If *restore_signals* is true (the default) the signals that the Python interpreter itself sets to SIG_IGN at startup are restored to SIG_DFL in the child process before the exec. Currently this includes the SIGPIPE, SIGXFZ and SIGXFSZ signals. Other signals that the program has set to SIG_IGN stay ignored in the child. (POSIX only)"
 msgstr "اگر *restore_signals* صحیح باشد (پیش‌فرض)، همه سیگنال‌هایی که پایتون آن‌ها را روی SIG_IGN تنظیم کرده است، در فرایند فرزند پیش از exec به SIG_DFL بازنشانی می‌شوند. در حال حاضر این شامل سیگنال‌های SIGPIPE، SIGXFZ و SIGXFSZ می‌شود. (فقط POSIX)"
 
 msgid "*restore_signals* was added."
@@ -409,8 +420,8 @@ msgstr "اگر *extra_groups* برابر ``None`` نباشد، فراخوانی 
 msgid "If *user* is not ``None``, the setreuid() system call will be made in the child process prior to the execution of the subprocess. If the provided value is a string, it will be looked up via :func:`pwd.getpwnam` and the value in ``pw_uid`` will be used. If the value is an integer, it will be passed verbatim. (POSIX only)"
 msgstr "اگر *user* برابر ``None`` نباشد، فراخوانی سیستمی setreuid() در فرایند فرزند پیش از اجرای زیرفرایند انجام می‌شود. اگر مقدار ارائه‌شده یک رشته باشد، از طریق :func:`pwd.getpwnam` جستجو می‌شود و از مقدار ``pw_uid`` استفاده می‌شود. اگر مقدار یک عدد صحیح باشد، عیناً ارسال می‌شود. (فقط POSIX)"
 
-msgid "Specifying *user* will not drop existing supplementary group memberships! The caller must also pass ``extra_groups=()`` to reduce the group membership of the child process for security purposes."
-msgstr "تعیین *user*، عضویت‌های گروه تکمیلی موجود را حذف نمی‌کند! فراخواننده همچنین باید ``extra_groups=()`` را ارسال کند تا عضویت گروه فرایند فرزند را برای اهداف امنیتی کاهش دهد."
+msgid "Specifying *user* only changes the user ID of the child process. It does not change its group IDs: pass also *group* and *extra_groups* (for example, ``extra_groups=()`` to drop the supplementary groups of the parent). Unlike :program:`su` or :program:`runuser`, it also does not change the environment (for example, ``HOME`` or ``USER``); pass *env* if the program needs it."
+msgstr ""
 
 msgid "If *umask* is not negative, the umask() system call will be made in the child process prior to the execution of the subprocess."
 msgstr "اگر *umask* منفی نباشد، فراخوانی سیستمی umask() پیش از اجرای زیرفرایند، در فرایند فرزند انجام می‌شود."
@@ -697,7 +708,9 @@ msgstr "اگر :attr:`dwFlags` مقدار :data:`STARTF_USESTDHANDLES` را تع
 msgid "If :attr:`dwFlags` specifies :data:`STARTF_USESHOWWINDOW`, this attribute can be any of the values that can be specified in the ``nCmdShow`` parameter for the `ShowWindow <https://msdn.microsoft.com/en-us/library/ms633548(v=vs.85).aspx>`__ function, except for ``SW_SHOWDEFAULT``. Otherwise, this attribute is ignored."
 msgstr "اگر :attr:`dwFlags` مقدار :data:`STARTF_USESHOWWINDOW` را مشخص کند، این ویژگی می‌تواند هر یک از مقدارهایی باشد که می‌توان در پارامتر ``nCmdShow`` برای تابع `ShowWindow <https://msdn.microsoft.com/en-us/library/ms633548(v=vs.85).aspx>`__ مشخص کرد، به‌جز ``SW_SHOWDEFAULT``. در غیر این صورت، این ویژگی نادیده گرفته می‌شود."
 
-msgid ":data:`SW_HIDE` is provided for this attribute. It is used when :class:`Popen` is called with ``shell=True``."
+#, fuzzy
+#| msgid ":data:`SW_HIDE` is provided for this attribute. It is used when :class:`Popen` is called with ``shell=True``."
+msgid ":data:`SW_HIDE` is provided for this attribute. It is used when :class:`Popen` is called with ``shell=True``. See :ref:`subprocess-hide-window`."
 msgstr ":data:`SW_HIDE` برای این ویژگی در نظر گرفته شده است. این مقدار زمانی استفاده می‌شود که :class:`Popen` با ``shell=True`` فراخوانی شود."
 
 msgid "A dictionary of additional attributes for process creation as given in ``STARTUPINFOEX``, see `UpdateProcThreadAttribute <https://msdn.microsoft.com/en-us/library/windows/desktop/ms686880(v=vs.85).aspx>`__."
@@ -775,7 +788,9 @@ msgstr "یک پارامتر ``creationflags`` برای :class:`Popen` جهت م�
 msgid "A :class:`Popen` ``creationflags`` parameter to specify that a new process will have realtime priority. You should almost never use REALTIME_PRIORITY_CLASS, because this interrupts system threads that manage mouse input, keyboard input, and background disk flushing. This class can be appropriate for applications that \"talk\" directly to hardware or that perform brief tasks that should have limited interruptions."
 msgstr "یک پارامتر ``creationflags`` برای :class:`Popen` جهت مشخص کردن اینکه یک فرایند جدید اولویت بلادرنگ خواهد داشت. شما تقریباً هرگز نباید از REALTIME_PRIORITY_CLASS استفاده کنید، زیرا این کار در نخ‌های سیستمی که ورودی ماوس، ورودی صفحه‌کلید و تخلیه دیسک در پس‌زمینه را مدیریت می‌کنند وقفه می‌اندازد. این کلاس می‌تواند برای برنامه‌هایی که مستقیماً با سخت‌افزار «صحبت» می‌کنند یا وظایف کوتاه‌مدتی را انجام می‌دهند که باید وقفه‌های محدودی داشته باشند، مناسب باشد."
 
-msgid "A :class:`Popen` ``creationflags`` parameter to specify that a new process will not create a window."
+#, fuzzy
+#| msgid "A :class:`Popen` ``creationflags`` parameter to specify that a new process will not create a window."
+msgid "A :class:`Popen` ``creationflags`` parameter to specify that a new process will not create a window. See :ref:`subprocess-hide-window`."
 msgstr "یک پارامتر ``creationflags`` برای :class:`Popen` جهت مشخص کردن اینکه یک فرایند جدید پنجره‌ای ایجاد نمی‌کند."
 
 msgid "A :class:`Popen` ``creationflags`` parameter to specify that a new process will not inherit its parent's console. This value cannot be used with CREATE_NEW_CONSOLE."
@@ -1146,6 +1161,24 @@ msgstr ":mod:`shlex`"
 msgid "Module which provides function to parse and escape command lines."
 msgstr "ماژولی که تابعی برای تجزیه و خنثی‌سازی سطرهای فرمان ارائه می‌کند."
 
+msgid "Hiding the window of a child process on Windows"
+msgstr ""
+
+msgid "On Windows, a console program inherits the console of its parent process. If the parent has no console (for example, a GUI application or a script run by :program:`pythonw.exe`), a new console window is created for the child. To prevent this, pass the :data:`CREATE_NO_WINDOW` flag::"
+msgstr ""
+
+msgid "subprocess.run(args, creationflags=subprocess.CREATE_NO_WINDOW)"
+msgstr ""
+
+msgid "To start a GUI program with a hidden window, pass :data:`SW_HIDE` in *startupinfo*. The program can ignore it::"
+msgstr ""
+
+msgid ""
+"si = subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESHOWWINDOW,\n"
+"                            wShowWindow=subprocess.SW_HIDE)\n"
+"subprocess.run(args, startupinfo=si)"
+msgstr ""
+
 msgid "Disable use of ``posix_spawn()``"
 msgstr "غیرفعال‌سازی استفاده از ``posix_spawn()``"
 
@@ -1169,6 +1202,9 @@ msgstr "سطرهای جدید همگانی"
 
 msgid "subprocess module"
 msgstr "ماژول subprocess"
+
+#~ msgid "Specifying *user* will not drop existing supplementary group memberships! The caller must also pass ``extra_groups=()`` to reduce the group membership of the child process for security purposes."
+#~ msgstr "تعیین *user*، عضویت‌های گروه تکمیلی موجود را حذف نمی‌کند! فراخواننده همچنین باید ``extra_groups=()`` را ارسال کند تا عضویت گروه فرایند فرزند را برای اهداف امنیتی کاهش دهد."
 
 #~ msgid "If specified, *env* must provide any variables required for the program to execute.  On Windows, in order to run a `side-by-side assembly`_ the specified *env* **must** include a valid ``%SystemRoot%``."
 #~ msgstr "اگر مشخص شده باشد، *env* باید هر متغیر مورد نیاز برای اجرای برنامه را فراهم کند. در ویندوز، برای اجرای یک `side-by-side assembly`_، *env* مشخص‌شده **باید** شامل یک ``%SystemRoot%`` معتبر باشد."

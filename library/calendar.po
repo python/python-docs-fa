@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 04:10+0000\n"
+"POT-Creation-Date: 2026-12-22 04:10+0000\n"
 "PO-Revision-Date: 2026-09-14 07:47+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -30,11 +30,25 @@ msgstr ":mod:`!calendar` --- توابع عمومی مرتبط با گاه‌شم
 msgid "**Source code:** :source:`Lib/calendar.py`"
 msgstr "**کد منبع:** :source:`Lib/calendar.py`"
 
-msgid "This module allows you to output calendars like the Unix :program:`cal` program, and provides additional useful functions related to the calendar. By default, these calendars have Monday as the first day of the week, and Sunday as the last (the European convention). Use :func:`setfirstweekday` to set the first day of the week to Sunday (6) or to any other weekday.  Parameters that specify dates are given as integers. For related functionality, see also the :mod:`datetime` and :mod:`time` modules."
+#, fuzzy
+#| msgid "This module allows you to output calendars like the Unix :program:`cal` program, and provides additional useful functions related to the calendar. By default, these calendars have Monday as the first day of the week, and Sunday as the last (the European convention). Use :func:`setfirstweekday` to set the first day of the week to Sunday (6) or to any other weekday.  Parameters that specify dates are given as integers. For related functionality, see also the :mod:`datetime` and :mod:`time` modules."
+msgid "This module allows you to output calendars like the Unix :program:`cal` program, and provides additional useful functions related to the calendar. By default, these calendars have Monday as the first day of the week, and Sunday as the last (the European convention). Use :func:`setfirstweekday` to set the first day of the week to Sunday (6) or to any other weekday.  Parameters that specify dates are given as integers."
 msgstr "این ماژول به شما امکان می‌دهد گاه‌شماری‌هایی مانند برنامه‌ی :program:`cal` یونیکس را خروجی دهید و توابع مفید دیگری مرتبط با گاه‌شماری ارائه می‌کند. به‌طور پیش‌فرض، در این گاه‌شماری‌ها دوشنبه اولین روز هفته و یکشنبه آخرین روز هفته است (بر اساس قرارداد اروپایی). برای تنظیم اولین روز هفته روی یکشنبه (۶) یا هر روز دیگری از هفته، از :func:`setfirstweekday` استفاده کنید. پارامترهایی که تاریخ‌ها را مشخص می‌کنند، به‌صورت عدد صحیح داده می‌شوند. برای قابلیت‌های مرتبط، ماژول‌های :mod:`datetime` و :mod:`time` را نیز ببینید."
 
 msgid "The functions and classes defined in this module use an idealized calendar, the current Gregorian calendar extended indefinitely in both directions.  This matches the definition of the \"proleptic Gregorian\" calendar in Dershowitz and Reingold's book \"Calendrical Calculations\", where it's the base calendar for all computations.  Zero and negative years are interpreted as prescribed by the ISO 8601 standard.  Year 0 is 1 BC, year -1 is 2 BC, and so on."
 msgstr "توابع و کلاس‌های تعریف‌شده در این ماژول از یک گاه‌شماری آرمانی استفاده می‌کنند، یعنی گاه‌شماری میلادی کنونی که به‌طور نامحدود در هر دو جهت گسترش‌یافته است. این با تعریف گاه‌شماری «میلادی تعمیم‌یافته» (proleptic Gregorian) در کتاب «Calendrical Calculations» نوشته‌ی Dershowitz و Reingold مطابقت دارد، که در آن این گاه‌شماری، گاه‌شماری پایه برای همه‌ی محاسبات است. سال‌های صفر و منفی مطابق تجویز استاندارد ISO 8601 تفسیر می‌شوند. سال ۰ برابر با ۱ قبل از میلاد است، سال منفی ۱ برابر با ۲ قبل از میلاد است، و به همین ترتیب."
+
+msgid "Module :mod:`datetime`"
+msgstr "ماژول :mod:`datetime`"
+
+msgid "Object-oriented interface to dates and times with similar functionality to the :mod:`time` module."
+msgstr "رابط شیءگرا برای تاریخ‌ها و زمان‌ها با عملکردی مشابه ماژول :mod:`time`."
+
+msgid "Module :mod:`time`"
+msgstr "ماژول :mod:`time`"
+
+msgid "Low-level time related functions."
+msgstr "توابع سطح پایین مرتبط با زمان."
 
 msgid "Creates a :class:`Calendar` object. *firstweekday* is an integer specifying the first day of the week. :const:`MONDAY` is ``0`` (the default), :const:`SUNDAY` is ``6``."
 msgstr "یک شیء :class:`Calendar` ایجاد می‌کند. *firstweekday* یک عدد صحیح است که اولین روز هفته را مشخص می‌کند. :const:`MONDAY` برابر ``0`` است (پیش‌فرض)، :const:`SUNDAY` برابر ``6`` است."
@@ -111,7 +125,9 @@ msgstr "گاه‌شماری یک هفته را همان‌طور که :meth:`for
 msgid "Return a string representing a single day formatted with the given *width*. If *day* is ``0``, return a string of spaces of the specified width, representing an empty day. The *weekday* parameter is unused."
 msgstr "رشته‌ای را برمی‌گرداند که نمایانگر یک روز واحد است و با *width* داده‌شده قالب‌بندی شده است. اگر *day* برابر ``0`` باشد، رشته‌ای از فاصله‌ها با عرض مشخص‌شده برمی‌گرداند که نمایانگر یک روز خالی است. پارامتر *weekday* استفاده نمی‌شود."
 
-msgid "Return a single week in a string with no newline. *width* specifies the width of the date columns, which are centered. Depends on the first weekday as specified in the constructor or set by the :meth:`setfirstweekday` method."
+#, fuzzy
+#| msgid "Return a single week in a string with no newline. *width* specifies the width of the date columns, which are centered. Depends on the first weekday as specified in the constructor or set by the :meth:`setfirstweekday` method."
+msgid "Return a single week in a string with no newline. *width* specifies the width of the date columns, which are centered. Depends on the first weekday as specified in the constructor or set by the :meth:`~Calendar.setfirstweekday` method."
 msgstr "بازگرداندن یک هفته‌ی منفرد در یک رشته بدون کاراکتر خط جدید. پارامتر *width* عرض ستون‌های تاریخ را تعیین می‌کند که وسط‌چین شده‌اند. این تابع به روز اول هفته بستگی دارد که در سازنده مشخص شده یا توسط متد :meth:`setfirstweekday` تنظیم شده است."
 
 msgid "Return a string representing the name of a single weekday formatted to the specified *width*. The *day* parameter is an integer representing the day of the week, where ``0`` is Monday and ``6`` is Sunday."
@@ -120,7 +136,9 @@ msgstr "رشته‌ای را برمی‌گرداند که نشان‌دهنده�
 msgid "Return a string containing the header row of weekday names, formatted with the given *width* for each column. The names depend on the locale settings and are padded to the specified width."
 msgstr "رشته‌ای حاوی ردیف سرآیند نام روزهای هفته را برمی‌گرداند که با *width* داده‌شده برای هر ستون قالب‌بندی شده است. این نام‌ها به تنظیمات locale بستگی دارند و تا عرض مشخص‌شده پر می‌شوند."
 
-msgid "Return a month's calendar in a multi-line string. If *w* is provided, it specifies the width of the date columns, which are centered. If *l* is given, it specifies the number of lines that each week will use. Depends on the first weekday as specified in the constructor or set by the :meth:`setfirstweekday` method."
+#, fuzzy
+#| msgid "Return a month's calendar in a multi-line string. If *w* is provided, it specifies the width of the date columns, which are centered. If *l* is given, it specifies the number of lines that each week will use. Depends on the first weekday as specified in the constructor or set by the :meth:`setfirstweekday` method."
+msgid "Return a month's calendar in a multi-line string. If *w* is provided, it specifies the width of the date columns, which are centered. If *l* is given, it specifies the number of lines that each week will use. Depends on the first weekday as specified in the constructor or set by the :meth:`~Calendar.setfirstweekday` method."
 msgstr "گاه‌شماری یک ماه را در یک رشته چندخطی برمی‌گرداند. اگر *w* ارائه شود، عرض ستون‌های تاریخ را مشخص می‌کند؛ این ستون‌ها وسط‌چین هستند. اگر *l* داده شود، تعداد سطرهایی را که هر هفته استفاده خواهد کرد مشخص می‌کند. به اولین روز هفته بستگی دارد، همان‌طور که در سازنده مشخص شده یا توسط متد :meth:`setfirstweekday` تنظیم می‌شود."
 
 msgid "Return a string representing the month's name centered within the specified *width*. If *withyear* is ``True``, include the year in the output. The *theyear* and *themonth* parameters specify the year and month for the name to be formatted respectively."
@@ -129,7 +147,9 @@ msgstr "رشته‌ای برمی‌گرداند که نام ماه را به‌�
 msgid "Print a month's calendar as returned by :meth:`formatmonth`."
 msgstr "گاه‌شماری یک ماه را همان‌طور که توسط :meth:`formatmonth` برگردانده می‌شود، چاپ کنید."
 
-msgid "Return a *m*-column calendar for an entire year as a multi-line string. Optional parameters *w*, *l*, and *c* are for date column width, lines per week, and number of spaces between month columns, respectively. Depends on the first weekday as specified in the constructor or set by the :meth:`setfirstweekday` method.  The earliest year for which a calendar can be generated is platform-dependent."
+#, fuzzy
+#| msgid "Return a *m*-column calendar for an entire year as a multi-line string. Optional parameters *w*, *l*, and *c* are for date column width, lines per week, and number of spaces between month columns, respectively. Depends on the first weekday as specified in the constructor or set by the :meth:`setfirstweekday` method.  The earliest year for which a calendar can be generated is platform-dependent."
+msgid "Return an *m*-column calendar for an entire year as a multi-line string. Optional parameters *w*, *l*, and *c* are for date column width, lines per week, and number of spaces between month columns, respectively. Depends on the first weekday as specified in the constructor or set by the :meth:`~Calendar.setfirstweekday` method.  The earliest year for which a calendar can be generated is platform-dependent."
 msgstr "گاه‌شماریی با *m* ستون برای یک سال کامل را به‌عنوان یک رشته‌ی چندخطی برمی‌گرداند. پارامترهای اختیاری *w*، *l* و *c* به‌ترتیب برای عرض ستون تاریخ، تعداد سطرهای هر هفته و تعداد فاصله‌های بین ستون‌های ماه هستند. به اولین روز هفته بستگی دارد، همان‌طور که در سازنده مشخص شده یا با متد :meth:`setfirstweekday` تنظیم شده است. اولین سالی که می‌توان برای آن گاه‌شماری تولید کرد، وابسته به پلتفرم است."
 
 msgid "Print the calendar for an entire year as returned by :meth:`formatyear`."
@@ -189,7 +209,9 @@ msgstr "کلاس CSS برای جدولِ جدول‌های کل سال (که ت�
 msgid "The CSS class for the table head for the whole year (used by :meth:`formatyear`). The default value is ``\"year\"``."
 msgstr "کلاس CSS برای سرآیند جدولِ کل سال (که توسط :meth:`formatyear` استفاده می‌شود). مقدار پیش‌فرض ``\"year\"`` است."
 
-msgid "Note that although the naming for the above described class attributes is singular (e.g. ``cssclass_month`` ``cssclass_noday``), one can replace the single CSS class with a space separated list of CSS classes, for example::"
+#, fuzzy
+#| msgid "Note that although the naming for the above described class attributes is singular (e.g. ``cssclass_month`` ``cssclass_noday``), one can replace the single CSS class with a space separated list of CSS classes, for example::"
+msgid "Note that although the naming for the above described class attributes is singular (for example, ``cssclass_month`` or ``cssclass_noday``), one can replace the single CSS class with a space-separated list of CSS classes, for example::"
 msgstr "توجه داشته باشید که اگرچه نام‌گذاری ویژگی‌های کلاس توصیف‌شده در بالا به‌صورت مفرد است (مثلاً ``cssclass_month`` ``cssclass_noday``)، می‌توانید کلاس CSS تکی را با فهرستی از کلاس‌های CSS جداشده با فاصله جایگزین کنید، برای مثال::"
 
 msgid "\"text-bold text-red\""
@@ -247,7 +269,9 @@ msgstr "تعداد سال‌های کبیسه در بازه‌ای از *y1* ت�
 msgid "This function works for ranges spanning a century change."
 msgstr "این تابع برای بازه‌هایی که تغییر قرن را دربرمی‌گیرند، کار می‌کند."
 
-msgid "Returns the day of the week (``0`` is Monday) for *year* (``1970``--...), *month* (``1``--``12``), *day* (``1``--``31``)."
+#, fuzzy
+#| msgid "Returns the day of the week (``0`` is Monday) for *year* (``1970``--...), *month* (``1``--``12``), *day* (``1``--``31``)."
+msgid "Returns the day of the week (``0`` is Monday) for *year*, *month* (``1``--``12``), *day* (``1``--``31``)."
 msgstr "روز هفته (``0`` دوشنبه است) را برای *year* (``1970``--...)، *month* (``1``--``12``)، *day* (``1``--``31``) برمی‌گرداند."
 
 msgid "Return a header containing abbreviated weekday names. *width* specifies the width in characters for one weekday."
@@ -268,7 +292,9 @@ msgstr "گاه‌شماری یک ماه را به‌صورت یک رشته‌ی 
 msgid "Prints the calendar for an entire year as returned by :func:`~calendar.calendar`."
 msgstr "گاه‌شماری یک سال کامل را به‌همان‌صورتی که :func:`~calendar.calendar` برمی‌گرداند، چاپ می‌کند."
 
-msgid "Returns a 3-column calendar for an entire year as a multi-line string using the :meth:`~TextCalendar.formatyear` of the :class:`TextCalendar` class."
+#, fuzzy
+#| msgid "Returns a 3-column calendar for an entire year as a multi-line string using the :meth:`~TextCalendar.formatyear` of the :class:`TextCalendar` class."
+msgid "Returns an *m*-column calendar for an entire year as a multi-line string using the :meth:`~TextCalendar.formatyear` of the :class:`TextCalendar` class."
 msgstr "یک گاه‌شماری سه‌ستونه برای کل سال را به‌عنوان یک رشته چندخطی با استفاده از :meth:`~TextCalendar.formatyear` از کلاس :class:`TextCalendar` برمی‌گرداند."
 
 msgid "An unrelated but handy function that takes a time tuple such as returned by the :func:`~time.gmtime` function in the :mod:`time` module, and returns the corresponding Unix timestamp value, assuming an epoch of 1970, and the POSIX encoding.  In fact, :func:`time.gmtime` and :func:`timegm` are each other's inverse."
@@ -292,13 +318,19 @@ msgstr "شمارشی که روزهای هفته را به‌عنوان ثابت�
 msgid "A sequence that represents the months of the year in the current locale.  This follows normal convention of January being month number 1, so it has a length of 13 and ``month_name[0]`` is the empty string."
 msgstr "یک دنباله که ماه‌های سال را در locale فعلی نشان می‌دهد. این دنباله از قرارداد معمول پیروی می‌کند که بر اساس آن ژانویه ماه شماره‌ی ۱ است، بنابراین طول آن ۱۳ است و ``month_name[0]`` رشته‌ی خالی است."
 
-msgid "In locales with alternative month names forms, the :data:`!month_name` sequence may not be suitable when a month name stands by itself and not as part of a date. For instance, in Greek and in many Slavic and Baltic languages, :data:`!month_name` will produce the month in genitive case. Use :data:`standalone_month_name` for a form suitable for standalone use."
+#, fuzzy
+#| msgid "In locales with alternative month names forms, the :data:`!month_name` sequence may not be suitable when a month name stands by itself and not as part of a date. For instance, in Greek and in many Slavic and Baltic languages, :data:`!month_name` will produce the month in genitive case. Use :data:`standalone_month_name` for a form suitable for standalone use."
+msgid "In locales with alternative month name forms, the :data:`!month_name` sequence may not be suitable when a month name stands by itself and not as part of a date. For instance, in Greek and in many Slavic and Baltic languages, :data:`!month_name` will produce the month in genitive case. Use :data:`standalone_month_name` for a form suitable for standalone use."
 msgstr "در localeهایی با شکل‌های جایگزین برای نام ماه‌ها، ممکن است دنباله‌ی :data:`!month_name` زمانی که نام ماه به‌تنهایی و نه به عنوان بخشی از یک تاریخ می‌آید، مناسب نباشد. برای نمونه، در زبان یونانی و بسیاری از زبان‌های اسلاو و بالتیک، :data:`!month_name` ماه را در حالت مضاف‌الیه تولید می‌کند. از :data:`standalone_month_name` برای شکلی استفاده کنید که برای استفاده‌ی مستقل مناسب است."
 
-msgid "A sequence that represents the abbreviated months of the year in the current locale.  This follows normal convention of January being month number 1, so it has a length of 13 and  ``month_abbr[0]`` is the empty string."
+#, fuzzy
+#| msgid "A sequence that represents the abbreviated months of the year in the current locale.  This follows normal convention of January being month number 1, so it has a length of 13 and  ``month_abbr[0]`` is the empty string."
+msgid "A sequence that represents the abbreviated months of the year in the current locale.  This follows normal convention of January being month number 1, so it has a length of 13 and ``month_abbr[0]`` is the empty string."
 msgstr "دنباله‌ای که نام‌های مخفف ماه‌های سال را در locale فعلی نشان می‌دهد. این از قرارداد معمول پیروی می‌کند که ژانویه ماه شماره‌ی ۱ است، بنابراین طول آن ۱۳ است و ``month_abbr[0]`` رشته‌ی خالی است."
 
-msgid "In locales with alternative month names forms, the :data:`!month_abbr` sequence may not be suitable when a month name stands by itself and not as part of a date. Use :data:`standalone_month_abbr` for a form suitable for standalone use."
+#, fuzzy
+#| msgid "In locales with alternative month names forms, the :data:`!month_abbr` sequence may not be suitable when a month name stands by itself and not as part of a date. Use :data:`standalone_month_abbr` for a form suitable for standalone use."
+msgid "In locales with alternative month name forms, the :data:`!month_abbr` sequence may not be suitable when a month name stands by itself and not as part of a date. Use :data:`standalone_month_abbr` for a form suitable for standalone use."
 msgstr "در localeهایی با شکل‌های جایگزین برای نام ماه‌ها، ممکن است دنباله‌ی :data:`!month_abbr` زمانی که نام ماه به‌تنهایی و نه به عنوان بخشی از یک تاریخ می‌آید، مناسب نباشد. از :data:`standalone_month_abbr` برای شکلی استفاده کنید که برای استفاده‌ی مستقل مناسب است."
 
 msgid "A sequence that represents the months of the year in the current locale in the standalone form if the locale provides one. Else it is equivalent to :data:`month_name`."
@@ -319,7 +351,9 @@ msgstr "ماژول :mod:`!calendar` استثناهای زیر را تعریف م
 msgid "A subclass of :exc:`ValueError` and :exc:`IndexError`, raised when the given month number is outside of the range 1-12 (inclusive)."
 msgstr "زیرکلاسی از :exc:`ValueError` و :exc:`IndexError`، زمانی پرتاب می‌شود که شماره ماه داده‌شده خارج از بازه‌ی ۱ تا ۱۲ (شامل هر دو) باشد."
 
-msgid ":exc:`IllegalMonthError` is now also a subclass of :exc:`ValueError`. New code should avoid catching :exc:`IndexError`."
+#, fuzzy
+#| msgid ":exc:`IllegalMonthError` is now also a subclass of :exc:`ValueError`. New code should avoid catching :exc:`IndexError`."
+msgid ":exc:`IllegalMonthError` is now also a subclass of :exc:`IndexError`. New code should avoid catching :exc:`IndexError`."
 msgstr ":exc:`IllegalMonthError` اکنون نیز یک زیرکلاس از :exc:`ValueError` است. کد جدید باید از گرفتن :exc:`IndexError` خودداری کند."
 
 msgid "The invalid month number."
@@ -330,18 +364,6 @@ msgstr "زیرکلاسی از :exc:`ValueError` که زمانی پرتاب می�
 
 msgid "The invalid weekday number."
 msgstr "شماره‌ی نامعتبر روز هفته."
-
-msgid "Module :mod:`datetime`"
-msgstr "ماژول :mod:`datetime`"
-
-msgid "Object-oriented interface to dates and times with similar functionality to the :mod:`time` module."
-msgstr "رابط شیءگرا برای تاریخ‌ها و زمان‌ها با عملکردی مشابه ماژول :mod:`time`."
-
-msgid "Module :mod:`time`"
-msgstr "ماژول :mod:`time`"
-
-msgid "Low-level time related functions."
-msgstr "توابع سطح پایین مرتبط با زمان."
 
 msgid "Command-line usage"
 msgstr "استفاده از خط فرمان"
