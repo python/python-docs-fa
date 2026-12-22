@@ -1,7 +1,7 @@
 | User | Role | Translated Count |
 |:-----|:------:|:------------------:|
 | Revisto | coordinator | 3984 |
-| sepehr-rs | coordinator | 41818 |
+| sepehr-rs | coordinator | 42430 |
 | danialbehzadi | reviewer | 677 |
 | invincible627 | translator | 358 |
 | khosro_o | reviewer | 63 |
