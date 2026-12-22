@@ -34,10 +34,8 @@ msgstr "یک دستور ساده در یک خط منطقی جای می‌گیر�
 msgid "Expression statements"
 msgstr "دستورهای عبارت"
 
-#, fuzzy
-#| msgid "Expression statements are used (mostly interactively) to compute and write a value, or (usually) to call a procedure (a function that returns no meaningful result; in Python, procedures return the value ``None``).  Other uses of expression statements are allowed and occasionally useful.  The syntax for an expression statement is:"
 msgid "Expression statements are used (mostly interactively) to compute and write a value, or (usually) to call a procedure (a function that returns no meaningful result; in Python, procedures return the value ``None``).  Other uses of expression statements are allowed and occasionally useful. An expression statement evaluates the expression list (which may be a single expression)."
-msgstr "دستورهای عبارت (بیشتر به‌صورت تعاملی) برای محاسبه و نوشتن یک مقدار، یا (معمولاً) برای فراخوانی یک رویه (تابعی که هیچ نتیجه‌ی معناداری برنمی‌گرداند؛ در پایتون، رویه‌ها مقدار ``None`` را برمی‌گردانند) استفاده می‌شوند. سایر کاربردهای دستورهای عبارت مجاز هستند و گاهی مفیدند. سینتکس یک دستور عبارت به این صورت است:"
+msgstr "دستورهای عبارت (بیشتر به‌صورت تعاملی) برای محاسبه و نوشتن یک مقدار، یا (معمولاً) برای فراخوانی یک رویه (تابعی که هیچ نتیجه‌ی معناداری برنمی‌گرداند؛ در پایتون، رویه‌ها مقدار ``None`` را برمی‌گردانند) استفاده می‌شوند. سایر کاربردهای دستورهای عبارت مجاز هستند و گاهی مفیدند. یک دستور عبارت، فهرست عبارت را (که می‌تواند یک عبارت تنها باشد) ارزیابی می‌کند."
 
 msgid "In interactive mode, if the value is not ``None``, it is converted to a string using the built-in :func:`repr` function and the resulting string is written to standard output on a line by itself (except if the result is ``None``, so that procedure calls do not cause any output.)"
 msgstr "در حالت تعاملی، اگر مقدار ``None`` نباشد، با استفاده از تابع توکار :func:`repr` به یک رشته تبدیل می‌شود و رشته حاصل در یک خط جداگانه در خروجی استاندارد نوشته می‌شود (مگر اینکه نتیجه ``None`` باشد، تا فراخوانی‌های رویه هیچ خروجی ایجاد نکنند.)"
@@ -544,10 +542,8 @@ msgstr "ایمپورت‌های تنبل"
 msgid "The :keyword:`lazy` keyword is a :ref:`soft keyword <soft-keywords>` that only has special meaning when it appears immediately before an :keyword:`import` or :keyword:`from` statement. When an import statement is preceded by the :keyword:`lazy` keyword, the import becomes *lazy*: the module is not loaded immediately at the import statement. Instead, a lazy proxy object is created and bound to the name. The actual module is loaded on first use of that name."
 msgstr "کلیدواژه‌ی :keyword:`lazy` یک :ref:`کلیدواژه‌ی نرم <soft-keywords>` است که تنها زمانی معنای ویژه‌ای دارد که بلافاصله پیش از یک دستور :keyword:`import` یا :keyword:`from` ظاهر شود. هنگامی که یک دستور import با کلیدواژه‌ی :keyword:`lazy` پیشوند شود، آن import به صورت *تنبل (lazy)* درمی‌آید: ماژول بلافاصله در دستور import بارگذاری نمی‌شود. در عوض، یک شیء پراکسی تنبل ایجاد شده و به نام کران می‌شود. ماژول واقعی در اولین استفاده از آن نام بارگذاری می‌شود."
 
-#, fuzzy
-#| msgid "Lazy imports are only permitted at module scope. Using :keyword:`lazy` inside a function, class body, or :keyword:`try`/:keyword:`except`/:keyword:`finally` block raises a :exc:`SyntaxError`. Star imports cannot be lazy (``lazy from module import *`` is a syntax error), and :ref:`future statements <future>` cannot be lazy."
 msgid "Lazy imports are only permitted at module scope. Using :keyword:`lazy` inside a function, class body, or :keyword:`try`/:keyword:`except`/:keyword:`finally` block raises a :exc:`SyntaxError`. Star imports cannot be lazy (``lazy from module import *`` is a syntax error). Explicit :keyword:`lazy` syntax is also invalid for :ref:`future statements <future>`."
-msgstr "ایمپورت‌های تنبل تنها در محدوده‌ی ماژول مجاز هستند. استفاده از :keyword:`lazy` درون یک تابع، بدنه‌ی کلاس، یا بلوک :keyword:`try`/:keyword:`except`/:keyword:`finally` خطای :exc:`SyntaxError` ایجاد می‌کند. ایمپورت‌های ستاره‌ای نمی‌توانند تنبل باشند (عبارت ``lazy from module import *`` یک خطای نحوی است)، و :ref:`بیانیه‌های آینده <future>` نمی‌توانند تنبل باشند."
+msgstr "ایمپورت‌های تنبل تنها در محدوده‌ی ماژول مجاز هستند. استفاده از :keyword:`lazy` درون یک تابع، بدنه‌ی کلاس، یا بلوک :keyword:`try`/:keyword:`except`/:keyword:`finally` خطای :exc:`SyntaxError` ایجاد می‌کند. ایمپورت‌های ستاره‌ای نمی‌توانند تنبل باشند (عبارت ``lazy from module import *`` یک خطای نحوی است). نحو صریح :keyword:`lazy` برای :ref:`بیانیه‌های آینده <future>` نیز نامعتبر است."
 
 msgid "With ``lazy from ... import``, each imported name can have its own proxy. If the module is already initialized, Python can bind an attribute without a proxy. Otherwise, the first access loads the module and resolves the requested name. Other names remain unresolved until access. If a name refers to a submodule, access loads that submodule and its dependencies."
 msgstr ""
@@ -582,10 +578,8 @@ msgstr "اگر خطایی در طول بارگذاری ماژول رخ دهد (�
 msgid "The sections below describe name resolution and runtime controls."
 msgstr ""
 
-#, fuzzy
-#| msgid "See :pep:`810` for the full specification of lazy imports."
 msgid ":pep:`810` provides the rationale and initial specification for lazy imports."
-msgstr "برای مشخصات کامل ایمپورت‌های تنبل، به :pep:`810` مراجعه کنید."
+msgstr ":pep:`810` دلیل‌ها و مشخصات اولیه‌ی ایمپورت‌های تنبل را ارائه می‌دهد."
 
 msgid "Resolution and side effects"
 msgstr ""

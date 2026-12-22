@@ -484,10 +484,8 @@ msgstr ""
 msgid "**Not started**: The coroutine of the task never starts executing."
 msgstr ""
 
-#, fuzzy
-#| msgid "Shielding from cancellation"
 msgid "Cleaning up on cancellation"
-msgstr "محافظت در برابر لغو"
+msgstr "پاک‌سازی هنگام لغو"
 
 msgid "A coroutine should use :keyword:`try` ... :keyword:`finally` blocks and context managers to release its resources, which then works for cancellation in the same way as for any other exception. :exc:`asyncio.CancelledError` directly subclasses :exc:`BaseException`, so an ``except Exception`` clause does not catch it and most code does not need to be aware of it. If it is caught explicitly, or by a bare ``except`` or an ``except BaseException`` clause, it should be re-raised once the clean-up is complete."
 msgstr ""
@@ -495,10 +493,8 @@ msgstr ""
 msgid "The clean-up code can itself ``await``. It is not interrupted by the request which is already being handled, however it is interrupted if the task is cancelled again in the meantime. :func:`asyncio.shield` can be used for clean-up which must run to completion."
 msgstr ""
 
-#, fuzzy
-#| msgid "Task cancellation"
 msgid "Sources of cancellation"
-msgstr "لغو وظیفه"
+msgstr "منابع لغو"
 
 msgid "It is important to understand that tasks are not only cancelled by explicit calls to :meth:`Task.cancel`. asyncio itself cancels tasks in the following cases:"
 msgstr ""
@@ -518,10 +514,8 @@ msgstr ""
 msgid "Hence any ``await`` can raise :exc:`asyncio.CancelledError`, even in a program which never calls :meth:`Task.cancel`."
 msgstr ""
 
-#, fuzzy
-#| msgid "Shielding from cancellation"
 msgid "Suppressing cancellation"
-msgstr "محافظت در برابر لغو"
+msgstr "سرکوب لغو"
 
 msgid "A coroutine which catches :exc:`asyncio.CancelledError` and does not re-raise it continues to run, so :meth:`Task.cancel` does not guarantee that the task will be cancelled. The asyncio components that enable structured concurrency, like :class:`asyncio.TaskGroup` and :func:`asyncio.timeout`, are implemented using cancellation internally and misbehave if a coroutine swallows the exception."
 msgstr ""
@@ -546,10 +540,8 @@ msgid ""
 "asyncio.run(main())"
 msgstr ""
 
-#, fuzzy
-#| msgid "Shielding from cancellation"
 msgid "poll: ignoring cancellation"
-msgstr "محافظت در برابر لغو"
+msgstr "poll: نادیده گرفتن لغو"
 
 msgid "The message is printed after 2 seconds, but the program never exits. :func:`asyncio.timeout` cancels the task only once when the deadline passes, and since ``poll()`` swallowed that request, nothing interrupts the loop anymore."
 msgstr ""
