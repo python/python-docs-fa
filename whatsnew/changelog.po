@@ -42,10 +42,10 @@ msgid ":cve:`2026-147483`, :gh:`163335`: :class:`http.client.HTTPResponse` now r
 msgstr ":cve:`2026-147483`، :gh:`163335`: :class:`http.client.HTTPResponse` اکنون اگر پاسخ سرور چندین مقدار متفاوت ``Content-Length`` داشته باشد، :class:`~http.client.HTTPException` را پرتاب می‌کند. این رفتار با RFC 9112 سازگار است تا به پیشگیری از حملات شکافتن پاسخ کمک کند."
 
 msgid ":cve:`2026-19552`, :gh:`161503`: :func:`ssl.get_server_certificate` now verifies that the server hostname matches its certificate when the caller specifies *ca_certs*."
-msgstr ""
+msgstr ":cve:`2026-19552`, :gh:`161503`: اکنون تابع :func:`ssl.get_server_certificate`، در صورتی که فراخواننده *ca_certs* را مشخص کرده باشد، تطابق نام میزبان سرور با گواهی آن را بررسی می‌کند."
 
 msgid ":gh:`160279`: Prevent :mod:`venv` from importing modules from the root of an existing virtual environment when installing or upgrading pip."
-msgstr ""
+msgstr ":gh:`160279`: جلوگیری از این‌که :mod:`venv` هنگام نصب یا ارتقای pip، ماژول‌هایی را از ریشهٔ یک محیط مجازی موجود وارد کند."
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
@@ -153,7 +153,7 @@ msgid ":gh:`118416`: :mod:`xml.etree.ElementTree` no longer writes namespace-qua
 msgstr ""
 
 msgid ":gh:`108931`: Fix :meth:`http.cookiejar.CookieJar.extract_cookies` not clearing expired cookies stored without a leading dot in their domain."
-msgstr ""
+msgstr ":gh:`108931`: رفع اشکال در :meth:`http.cookiejar.CookieJar.extract_cookies` که باعث می‌شد کوکی‌های منقضی‌شده‌ای را که دامنه‌شان بدون نقطهٔ ابتدایی ذخیره شده بود، پاک نکند."
 
 msgid ":gh:`163636`: Fix :meth:`asyncio.Future.add_done_callback` and :meth:`asyncio.Task.add_done_callback` in the C implementation. An explicit ``context=None`` now behaves like omitting *context*. The current context is copied when the callback is registered, not when the future completes."
 msgstr ":gh:`163636`: رفع اشکال :meth:`asyncio.Future.add_done_callback` و :meth:`asyncio.Task.add_done_callback` در پیاده‌سازی C. یک ``context=None`` صریح اکنون مانند حذف *context* رفتار می‌کند. زمینه‌ی جاری هنگام ثبت کال‌بک کپی می‌شود، نه هنگام کامل شدن future."
@@ -199,10 +199,10 @@ msgid ":gh:`163901`: Fix :func:`turtle.shapetransform` when only some matrix ent
 msgstr ""
 
 msgid ":gh:`127050`: Fix :meth:`subprocess.Popen.poll` returning ``None`` for an exited child when another thread is blocked in :meth:`~subprocess.Popen.wait` on POSIX platforms with :func:`os.waitid`."
-msgstr ""
+msgstr ":gh:`127050`: رفع اشکال برگرداندن ``None`` توسط :meth:`subprocess.Popen.poll` برای فرایند فرزندی که خاتمه یافته است، هنگامی که نخ دیگری در پلتفرم‌های POSIX دارای :func:`os.waitid`، در فراخوانی :meth:`~subprocess.Popen.wait` مسدود است."
 
 msgid ":gh:`162438`: Fix :meth:`subprocess.Popen.wait` raising :exc:`subprocess.TimeoutExpired` early, and losing the child's exit status, when the pidfd or kqueue fast path reports an exit but the first non-blocking ``waitpid()`` cannot reap the child yet."
-msgstr ""
+msgstr ":gh:`162438`: رفع اشکال در :meth:`subprocess.Popen.wait` که هنگام گزارش خروج فرایند از سوی مسیر سریع pidfd یا kqueue، اگر نخستین فراخوانی غیرمسدودکنندهٔ ``waitpid()`` هنوز نتواند فرایند فرزند را جمع‌آوری کند، استثنای :exc:`subprocess.TimeoutExpired` را زودتر از موعد بالا می‌آورد و وضعیت خروج فرزند را از دست می‌دهد."
 
 msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
 msgstr ":gh:`162378`: رفع اشکال نادیده گرفتن داده‌های پرونده توسط :func:`os.sendfile` در macOS هنگام فراخوانی با سرآیندها و *count* صفر. وصله توسط Maurycy Pawłowski-Wieroński."
@@ -211,7 +211,7 @@ msgid ":gh:`161912`: Fix :func:`annotationlib.call_annotate_function` will now c
 msgstr ""
 
 msgid ":gh:`162010`: Fix an issue in :mod:`imaplib` where a rejected :meth:`~imaplib.IMAP4.append` command left its message literal pending, causing it to be sent with the subsequent command."
-msgstr ""
+msgstr ":gh:`162010`: رفع اشکال در :mod:`imaplib` که در آن، رد شدن فرمان :meth:`~imaplib.IMAP4.append` باعث می‌شد محتوای literal پیام در حالت انتظار باقی بماند و همراه فرمان بعدی ارسال شود."
 
 msgid ":gh:`161809`: Fix :meth:`xml.etree.ElementTree.Element.itertext` and :func:`xml.etree.ElementTree.tostring` with ``method=\"text\"``, which lost the text of elements whose tag is a :class:`~xml.etree.ElementTree.QName`. Only comments and processing instructions are now skipped."
 msgstr ""
@@ -235,7 +235,7 @@ msgid ":gh:`61290`: :mod:`xml.etree.ElementTree` no longer refuses to serialize 
 msgstr ""
 
 msgid ":gh:`156365`: Fix a socket leak in :mod:`asyncio` when ``protocol_factory()`` or transport creation fails for a connection accepted by a proactor-based server (the default event loop on Windows). The accepted socket is now closed and the error no longer stops the server from accepting new connections."
-msgstr ""
+msgstr ":gh:`156365`: رفع نشت سوکت در :mod:`asyncio` هنگامی که ``protocol_factory()`` یا ایجاد ترابری برای اتصالی که یک سرور مبتنی بر proactor پذیرفته است (حلقهٔ رویداد پیش‌فرض در Windows) با شکست مواجه می‌شود. اکنون سوکت پذیرفته‌شده بسته می‌شود و این خطا دیگر مانع پذیرش اتصال‌های جدید توسط سرور نمی‌شود."
 
 msgid ":gh:`156287`: Fix a memory leak and a leak of buffer exports in :func:`os.sendfile` on macOS, FreeBSD and DragonFly when arguments are invalid."
 msgstr ""
@@ -255,13 +255,13 @@ msgid ":gh:`150544`: Fix ``pdb._pyrepl_available()`` to check whether the given 
 msgstr ""
 
 msgid ":gh:`149578`: Fix :func:`tarfile.open` failing with :exc:`~tarfile.ReadError` when opening a PAX format tar archive that contains only global headers and no regular members."
-msgstr ""
+msgstr ":gh:`149578`: رفع اشکال شکست خوردن :func:`tarfile.open` با استثنای :exc:`~tarfile.ReadError` هنگام باز کردن یک بایگانی tar با قالب PAX که فقط شامل سرآیندهای سراسری است و هیچ عضو معمولی ندارد."
 
 msgid ":gh:`67407`: Improve IDLE Find, Replace and Find in Files dialogs."
 msgstr ""
 
 msgid ":gh:`61448`: Fix :func:`inspect.formatargvalues` raising :exc:`KeyError` for deleted arguments, including ``*args`` and ``**kwargs``, by displaying ``<deleted>``. Patch by Ezio Melotti and Furkan Onder."
-msgstr ""
+msgstr ":gh:`61448`: رفع اشکال بالا آوردن :exc:`KeyError` توسط :func:`inspect.formatargvalues` برای آرگومان‌های حذف‌شده، از جمله ``*args`` و ``**kwargs``؛ اکنون برای این آرگومان‌ها ``<deleted>`` نمایش داده می‌شود. وصله توسط Ezio Melotti و Furkan Onder."
 
 msgid "Tests"
 msgstr "آزمون‌ها"
@@ -303,7 +303,7 @@ msgid ":gh:`163803`: Fix :func:`locale.setlocale` on Windows for locale names th
 msgstr ""
 
 msgid ":gh:`128424`: Fix the child process of :class:`subprocess.Popen` on Windows failing to write to a standard stream that was not redirected while another one was, when the parent has no standard streams (for example, under :program:`pythonw.exe`)."
-msgstr ""
+msgstr ":gh:`128424`: رفع اشکال ناتوانی فرایند فرزندِ :class:`subprocess.Popen` در Windows از نوشتن در یک جریان استانداردِ هدایت‌نشده، در شرایطی که جریان استاندارد دیگری هدایت شده و فرایند والد هیچ جریان استانداردی ندارد (برای مثال، در :program:`pythonw.exe`)."
 
 msgid ":gh:`155016`: Fix encoding to Windows code pages which only support conversion with ``dwFlags`` set to 0: ISO-2022 (50220, 50221, 50222, 50225, 50227 and 50229), HZ-GB2312 (52936), GB18030 (54936) and ISCII (57002--57011). Previously encoding to them always failed with :exc:`OSError`."
 msgstr ""
