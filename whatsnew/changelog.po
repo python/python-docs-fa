@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 04:10+0000\n"
+"POT-Creation-Date: 2026-12-23 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -44,11 +44,22 @@ msgstr ":cve:`2026-147483`، :gh:`163335`: :class:`http.client.HTTPResponse` ا�
 msgid ":cve:`2026-19552`, :gh:`161503`: :func:`ssl.get_server_certificate` now verifies that the server hostname matches its certificate when the caller specifies *ca_certs*."
 msgstr ""
 
+msgid ":gh:`160280`: Fix a command injection in :mod:`venv` activation scripts when an environment path contains a template placeholder such as ``__VENV_PYTHON__``."
+msgstr ""
+
 msgid ":gh:`160279`: Prevent :mod:`venv` from importing modules from the root of an existing virtual environment when installing or upgrading pip."
 msgstr ""
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`164243`: Fix a :exc:`SystemError` in :func:`__import__` when a :data:`sys.modules` lookup fails for a submodule that was lazily imported."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`124375`: Fix a crash in the free threading build when the GC runs concurrently with a new thread starting."
+msgid ":gh:`164210`: Fix a crash in the :term:`free-threaded build` when concurrently closing or starting a newly created generator."
+msgstr ":gh:`124375`: رفع یک فروپاشی در ساخت نخ‌بندی آزاد هنگامی که GC به صورت همگام با شروع یک نخ جدید اجرا می‌شود."
 
 msgid ":gh:`155151`: Enforce the recursion limit when resuming a generator through the specialized ``SEND_GEN`` and ``FOR_ITER_GEN`` instructions. A long chain of generators delegating with ``yield from`` or a ``for`` loop could ignore the limit and crash the interpreter."
 msgstr ""
@@ -126,6 +137,9 @@ msgstr ""
 msgid ":gh:`164122`: Fix a race condition in :meth:`socket.socket.close` and :meth:`socket.socket.detach` in the :term:`free-threaded build`."
 msgstr ":gh:`154523`: رفع رقابت داده‌ای (data-race) هنگام فراخوانی :meth:`io.TextIOBase.detach` در :term:`ساخت نخ‌آزاد <free-threaded build>`."
 
+msgid ":gh:`164102`: Fix :func:`annotationlib.call_evaluate_function` raising :exc:`AttributeError` for ``Format.STRING`` when the evaluator only supports ``Format.VALUE``."
+msgstr ""
+
 msgid ":gh:`164120`: Fix a use-after-free in the C implementation of :meth:`asyncio.Task.cancel` when the task is stepped while it cancels the future it awaits, for example when the garbage collector finalizes a coroutine outside the event loop thread."
 msgstr ""
 
@@ -161,6 +175,11 @@ msgstr ""
 msgid ":gh:`108931`: Fix :meth:`http.cookiejar.CookieJar.extract_cookies` not clearing expired cookies stored without a leading dot in their domain."
 msgstr ""
 
+#, fuzzy
+#| msgid ":gh:`125008`: Fix :func:`tokenize.untokenize` producing invalid syntax for double braces preceded by certain escape characters."
+msgid ":gh:`163849`: Fix :func:`ast.unparse` producing invalid syntax for complex constants used as keys in mapping patterns in optimized ASTs."
+msgstr ":gh:`125008`: رفع مشکل تابع :func:`tokenize.untokenize` که برای آکولادهای دوتایی که پیش از آن‌ها کاراکترهای گریز خاصی آمده است، سینتکس نامعتبر تولید می‌کند."
+
 msgid ":gh:`163636`: Fix :meth:`asyncio.Future.add_done_callback` and :meth:`asyncio.Task.add_done_callback` in the C implementation. An explicit ``context=None`` now behaves like omitting *context*. The current context is copied when the callback is registered, not when the future completes."
 msgstr ":gh:`163636`: رفع اشکال :meth:`asyncio.Future.add_done_callback` و :meth:`asyncio.Task.add_done_callback` در پیاده‌سازی C. یک ``context=None`` صریح اکنون مانند حذف *context* رفتار می‌کند. زمینه‌ی جاری هنگام ثبت کال‌بک کپی می‌شود، نه هنگام کامل شدن future."
 
@@ -195,6 +214,9 @@ msgstr ""
 msgid ":gh:`163064`: Reusing a single-use context manager created by :func:`contextlib.contextmanager` or :func:`contextlib.asynccontextmanager` now raises the documented :exc:`RuntimeError` instead of an :exc:`AttributeError`."
 msgstr ""
 
+msgid ":gh:`161560`: Fix :mod:`asyncio` TLS transports getting stuck when the peer closes the connection while reading is paused, for example during :meth:`loop.sendfile() <asyncio.loop.sendfile>`. :meth:`~asyncio.BaseTransport.is_closing` now returns ``True``, :meth:`~asyncio.BaseTransport.close` completes, and ``sendfile()`` raises :exc:`ConnectionError` instead of reporting dropped data as sent. Patch by cornopaez and Tarik Džaka."
+msgstr ""
+
 msgid ":gh:`162867`: Fixed quadratic parsing time in :mod:`ftplib` when parsing the ``227`` reply to a ``PASV`` command. Parsing is now linear in the length of the reply, while the result for valid replies is unchanged."
 msgstr ""
 
@@ -205,6 +227,9 @@ msgid ":gh:`163901`: Fix :func:`turtle.shapetransform` when only some matrix ent
 msgstr ""
 
 msgid ":gh:`127050`: Fix :meth:`subprocess.Popen.poll` returning ``None`` for an exited child when another thread is blocked in :meth:`~subprocess.Popen.wait` on POSIX platforms with :func:`os.waitid`."
+msgstr ""
+
+msgid ":gh:`163819`: Fix :meth:`unittest.TestCase.assertCountEqual` miscounting elements such as NaNs when a sequence includes an unhashable element."
 msgstr ""
 
 msgid ":gh:`162438`: Fix :meth:`subprocess.Popen.wait` raising :exc:`subprocess.TimeoutExpired` early, and losing the child's exit status, when the pidfd or kqueue fast path reports an exit but the first non-blocking ``waitpid()`` cannot reap the child yet."
@@ -229,6 +254,9 @@ msgid ":gh:`158006`: Fix :meth:`subprocess.Popen.communicate` on Windows returni
 msgstr ""
 
 msgid ":gh:`160683`: Fix remote debugging with :mod:`pdb` on Windows: interrupting the debugged process with :kbd:`Ctrl-C` no longer stops working after the session was idle for two minutes."
+msgstr ""
+
+msgid ":gh:`160643`: Fix :func:`breakpoint` and :func:`pdb.set_trace` being ignored after a previous debugger session was ended by an exception, for example by quitting with ``q`` in the interactive interpreter."
 msgstr ""
 
 msgid ":gh:`158841`: Fix a crash and reading of uninitialized memory in :func:`pickle.load` and :class:`pickle.Unpickler` when reading a large amount of data from a file object without the ``readinto()`` method, if its ``read()`` method returns an instance of a :class:`bytes` subclass or less data than requested."
