@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 04:10+0000\n"
+"POT-Creation-Date: 2026-12-25 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -63,6 +63,11 @@ msgstr ""
 #| msgid ":gh:`124375`: Fix a crash in the free threading build when the GC runs concurrently with a new thread starting."
 msgid ":gh:`164210`: Fix a crash in the :term:`free-threaded build` when concurrently closing or starting a newly created generator."
 msgstr ":gh:`124375`: رفع یک فروپاشی در ساخت نخ‌بندی آزاد هنگامی که GC به صورت همگام با شروع یک نخ جدید اجرا می‌شود."
+
+#, fuzzy
+#| msgid ":gh:`128640`: Fix a crash when using threads inside of a subinterpreter."
+msgid ":gh:`164130`: Fix a crash when compiling certain async comprehensions."
+msgstr ":gh:`128640`: رفع یک فروپاشی هنگام استفاده از نخ‌ها در داخل یک زیرتفسیرگر."
 
 msgid ":gh:`155151`: Enforce the recursion limit when resuming a generator through the specialized ``SEND_GEN`` and ``FOR_ITER_GEN`` instructions. A long chain of generators delegating with ``yield from`` or a ``for`` loop could ignore the limit and crash the interpreter."
 msgstr ""
@@ -336,6 +341,9 @@ msgstr "ساخت"
 msgid ":gh:`148260`: Fix the ``configure`` thread stack size check on musl when run by a shell that does not support ``&>``, such as dash."
 msgstr ""
 
+msgid ":gh:`164135`: When cross compiling for Linux with the musl C library, use a 1 MiB thread stack by default as native builds do, and treat ``pthread_getattr_np()`` as unreliable for the main thread. A preset ``ac_cv_thread_stack_size`` value is now applied in cross builds."
+msgstr ""
+
 msgid ":gh:`163701`: Add the missing ``PyExpat_`` prefixes to global symbols of the bundled Expat library, fixing duplicate symbol errors when it is statically linked into a program together with another copy of libexpat. ``make smelly`` now also checks the symbols of the bundled Expat and HACL* libraries."
 msgstr ""
 
@@ -344,6 +352,11 @@ msgstr ""
 
 msgid "Windows"
 msgstr "Windows"
+
+#, fuzzy
+#| msgid ":gh:`124111`: Updated Windows builds to use Tcl/Tk 9.0.4."
+msgid ":gh:`164395`: Update bundled liblzma to version 5.8.5 (from XZ Utils). Patch by Hugo van Kemenade."
+msgstr ":gh:`124111`: به‌روزرسانی نسخه‌های ساخت ویندوز برای استفاده از Tcl/Tk 9.0.4."
 
 msgid ":gh:`85785`: A Python executable in a virtual environment started with :data:`subprocess.DETACHED_PROCESS` no longer opens a console window."
 msgstr ""
@@ -365,6 +378,11 @@ msgstr ""
 
 msgid "iOS"
 msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`124111`: Updated Windows builds to use Tcl/Tk 9.0.4."
+msgid ":gh:`164395`: Update iOS build to use liblzma from XZ Utils 5.8.5. Patch by Hugo van Kemenade."
+msgstr ":gh:`124111`: به‌روزرسانی نسخه‌های ساخت ویندوز برای استفاده از Tcl/Tk 9.0.4."
 
 msgid ":gh:`163947`: The iOS testbed now initializes the Python interpreter in non-isolated mode. This ensures content in the ``app`` folder is on the path at runtime."
 msgstr ""
