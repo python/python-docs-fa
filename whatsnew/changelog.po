@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 04:10+0000\n"
+"POT-Creation-Date: 2026-12-26 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -38,6 +38,9 @@ msgstr "*تاریخ انتشار: XXXX-XX-XX*"
 msgid "Security"
 msgstr "امنیت"
 
+msgid ":cve:`2026-159501`, :gh:`164495`: :meth:`asyncio.StreamWriter.start_tls` now rejects plaintext buffered before a client-side TLS upgrade, preventing it from being read as TLS-protected data."
+msgstr ""
+
 msgid ":cve:`2026-147483`, :gh:`163335`: :class:`http.client.HTTPResponse` now raises :class:`~http.client.HTTPException` if the server's response contains multiple different ``Content-Length`` values.  This complies with RFC 9112 to help prevent response splitting attacks."
 msgstr ":cve:`2026-147483`، :gh:`163335`: :class:`http.client.HTTPResponse` اکنون اگر پاسخ سرور چندین مقدار متفاوت ``Content-Length`` داشته باشد، :class:`~http.client.HTTPException` را پرتاب می‌کند. این رفتار با RFC 9112 سازگار است تا به پیشگیری از حملات شکافتن پاسخ کمک کند."
 
@@ -50,10 +53,16 @@ msgstr ""
 msgid ":gh:`160279`: Prevent :mod:`venv` from importing modules from the root of an existing virtual environment when installing or upgrading pip."
 msgstr ""
 
+msgid ":gh:`150726`: :class:`wsgiref.headers.Headers` now rejects control characters in header names and values passed to its constructor even when Python is run with :option:`-O`, where the check was previously skipped."
+msgstr ""
+
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
 
 msgid ":gh:`164370`: Fix a :exc:`SystemError` when hashing a :class:`types.GenericAlias` whose origin and argument hashes XOR to ``-1``."
+msgstr ""
+
+msgid ":gh:`164294`: Fix a crash or incorrect generated code when a memory allocation failure occurred while the compiler was optimizing jumps."
 msgstr ""
 
 msgid ":gh:`164243`: Fix a :exc:`SystemError` in :func:`__import__` when a :data:`sys.modules` lookup fails for a submodule that was lazily imported."
@@ -252,6 +261,9 @@ msgstr ""
 msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
 msgstr ":gh:`162378`: رفع اشکال نادیده گرفتن داده‌های پرونده توسط :func:`os.sendfile` در macOS هنگام فراخوانی با سرآیندها و *count* صفر. وصله توسط Maurycy Pawłowski-Wieroński."
 
+msgid ":gh:`80669`: Fix :func:`os.sendfile` sending duplicate data on macOS, FreeBSD and DragonFly BSD when interrupted by a signal after a partial transfer. On macOS, retries after an interruption also preserve the requested byte count."
+msgstr ""
+
 msgid ":gh:`161912`: Fix :func:`annotationlib.call_annotate_function` will now call annotate functions with ``Format.VALUE`` before trying to call the function in the fake globals context. This is faster in the case where ``VALUE`` annotations would succeed, especially in cases with large numbers of elements in globals."
 msgstr ""
 
@@ -314,6 +326,11 @@ msgstr ""
 msgid ":gh:`61448`: Fix :func:`inspect.formatargvalues` raising :exc:`KeyError` for deleted arguments, including ``*args`` and ``**kwargs``, by displaying ``<deleted>``. Patch by Ezio Melotti and Furkan Onder."
 msgstr ""
 
+#, fuzzy
+#| msgid ":issue:`40882`: Fix a memory leak in :class:`multiprocessing.shared_memory.SharedMemory` on Windows."
+msgid ":issue:`26180`: Fixed memory leak in :class:`!multiprocessing.util.ForkAwareLocal` when used by multiple threads."
+msgstr ":issue:`40882`: رفع نشت حافظه در :class:`multiprocessing.shared_memory.SharedMemory` روی ویندوز."
+
 msgid "Tests"
 msgstr "آزمون‌ها"
 
@@ -373,7 +390,13 @@ msgstr ""
 msgid ":gh:`128424`: Fix the child process of :class:`subprocess.Popen` on Windows failing to write to a standard stream that was not redirected while another one was, when the parent has no standard streams (for example, under :program:`pythonw.exe`)."
 msgstr ""
 
+msgid ":gh:`79125`: :func:`shutil.disk_usage` now accepts a path to a file longer than ``MAX_PATH`` characters on Windows."
+msgstr ""
+
 msgid ":gh:`155016`: Fix encoding to Windows code pages which only support conversion with ``dwFlags`` set to 0: ISO-2022 (50220, 50221, 50222, 50225, 50227 and 50229), HZ-GB2312 (52936), GB18030 (54936) and ISCII (57002--57011). Previously encoding to them always failed with :exc:`OSError`."
+msgstr ""
+
+msgid ":gh:`77085`: Fix a potential crash in os.chdir() and os.getcwd() if another thread is calling os.chdir() concurrently."
 msgstr ""
 
 msgid "iOS"
