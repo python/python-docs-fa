@@ -45,13 +45,13 @@ msgid ":cve:`2026-147483`, :gh:`163335`: :class:`http.client.HTTPResponse` now r
 msgstr ":cve:`2026-147483`، :gh:`163335`: :class:`http.client.HTTPResponse` اکنون اگر پاسخ سرور چندین مقدار متفاوت ``Content-Length`` داشته باشد، :class:`~http.client.HTTPException` را پرتاب می‌کند. این رفتار با RFC 9112 سازگار است تا به پیشگیری از حملات شکافتن پاسخ کمک کند."
 
 msgid ":cve:`2026-19552`, :gh:`161503`: :func:`ssl.get_server_certificate` now verifies that the server hostname matches its certificate when the caller specifies *ca_certs*."
-msgstr ""
+msgstr ":cve:`2026-19552`, :gh:`161503`: اکنون تابع :func:`ssl.get_server_certificate`، در صورتی که فراخواننده *ca_certs* را مشخص کرده باشد، تطابق نام میزبان سرور با گواهی آن را بررسی می‌کند."
 
 msgid ":gh:`160280`: Fix a command injection in :mod:`venv` activation scripts when an environment path contains a template placeholder such as ``__VENV_PYTHON__``."
 msgstr ""
 
 msgid ":gh:`160279`: Prevent :mod:`venv` from importing modules from the root of an existing virtual environment when installing or upgrading pip."
-msgstr ""
+msgstr ":gh:`160279`: جلوگیری از این‌که :mod:`venv` هنگام نصب یا ارتقای pip، ماژول‌هایی را از ریشهٔ یک محیط مجازی موجود وارد کند."
 
 msgid ":gh:`150726`: :class:`wsgiref.headers.Headers` now rejects control characters in header names and values passed to its constructor even when Python is run with :option:`-O`, where the check was previously skipped."
 msgstr ""
@@ -120,18 +120,14 @@ msgstr ""
 msgid ":gh:`95710`: Instances of a class that inherits from a variable-size built-in type (such as :class:`int` or :class:`tuple`) and from a class supporting weak references now support weak references too."
 msgstr ""
 
-#, fuzzy
-#| msgid ":gh:`158803`: Fix a crash in :meth:`bytes.join` and :meth:`bytearray.join` in the :term:`free-threaded build` when another thread concurrently mutates the list being joined. Patch by Christian Aurich Zanettini Martins."
 msgid ":gh:`159399`: Fix a crash in :func:`codecs.encode` and :func:`codecs.decode` in the :term:`free-threaded build` when another thread concurrently unregisters a codec search function. Patch by Christian Aurich Zanettini Martins."
-msgstr ":gh:`158803`: رفع یک فروپاشی در :meth:`bytes.join` و :meth:`bytearray.join` در :term:`ساخت نخ‌آزاد <free-threaded build>` زمانی که یک نخ دیگر هم‌زمان فهرست در حال پیوند را تغییر می‌دهد. وصله توسط Christian Aurich Zanettini Martins."
+msgstr ":gh:`159399`: رفع فروپاشی در :func:`codecs.encode` و :func:`codecs.decode` در :term:`ساخت نخ‌آزاد <free-threaded build>`، هنگامی که نخ دیگری هم‌زمان یک تابع جست‌وجوی کُدک را از ثبت خارج می‌کند. وصله توسط Christian Aurich Zanettini Martins."
 
 msgid ":gh:`157443`: The argument of :func:`sys.unraisablehook` is now tracked by the garbage collector, so that a reference cycle through it (for example via the traceback) can be collected."
 msgstr ""
 
-#, fuzzy
-#| msgid ":gh:`144777`: Fix data races in :class:`io.IncrementalNewlineDecoder` in the :term:`free-threaded build`."
 msgid ":gh:`154044`: Fix a data race on a descriptor's ``__qualname__`` cache in the :term:`free-threaded build`."
-msgstr ":gh:`144777`: رفع رقابت‌های داده‌ای در :class:`io.IncrementalNewlineDecoder` در :term:`ساخت نخ‌آزاد <free-threaded build>`."
+msgstr ":gh:`154044`: رفع رقابت داده‌ای بر سر نهانگاه ``__qualname__`` یک توصیف‌گر در :term:`ساخت نخ‌آزاد <free-threaded build>`."
 
 #, fuzzy
 #| msgid ":gh:`121860`: Fix crash when rematerializing a managed dictionary after it was deleted."
@@ -184,19 +180,17 @@ msgstr ":gh:`141473`: هنگامی که :meth:`subprocess.Popen.communicate` ب�
 msgid ":gh:`163973`: Fix :meth:`datetime.datetime.fromisoformat` and :meth:`datetime.time.fromisoformat` accepting a NUL character after ``Z``."
 msgstr ":gh:`126883`: افزودن بررسی اینکه فیلدهای منطقه‌ی زمانی در محدوده معتبر برای :meth:`datetime.datetime.fromisoformat` و :meth:`datetime.time.fromisoformat` قرار دارند. وصله توسط Semyon Moroz."
 
-msgid ":gh:`163883`: Fix NaN's unpacking with :func:`struct.unpack` on RISC-V: preserve sign and payload with ``'f'``/``'Zf'`` type codes.  Patch by Sergey B Kirpichev."
+msgid ":gh:`163883`: Fix NaN's unpacking with :func:`struct.unpack` on RISC-V: preserve sign and payload with ``'f'``/``'Zf'`` type codes. Patch by Sergey B Kirpichev."
 msgstr ""
 
-#, fuzzy
-#| msgid ":gh:`116738`: Fix thread safety of :func:`contextvars.Context.run`."
 msgid ":gh:`163860`: Fix :meth:`asyncio.Runner.close` to release its embedded :class:`contextvars.Context`."
-msgstr ":gh:`116738`: رفع امنیت نخ در :func:`contextvars.Context.run`."
+msgstr ":gh:`163860`: اصلاح :meth:`asyncio.Runner.close` برای آزادسازی :class:`contextvars.Context` تعبیه‌شده در آن."
 
 msgid ":gh:`118416`: :mod:`xml.etree.ElementTree` no longer writes namespace-qualified attribute names without a prefix when the empty prefix is registered with :func:`~xml.etree.ElementTree.register_namespace`."
 msgstr ""
 
 msgid ":gh:`108931`: Fix :meth:`http.cookiejar.CookieJar.extract_cookies` not clearing expired cookies stored without a leading dot in their domain."
-msgstr ""
+msgstr ":gh:`108931`: رفع اشکال در :meth:`http.cookiejar.CookieJar.extract_cookies` که باعث می‌شد کوکی‌های منقضی‌شده‌ای را که دامنه‌شان بدون نقطهٔ ابتدایی ذخیره شده بود، پاک نکند."
 
 #, fuzzy
 #| msgid ":gh:`125008`: Fix :func:`tokenize.untokenize` producing invalid syntax for double braces preceded by certain escape characters."
@@ -250,13 +244,13 @@ msgid ":gh:`163901`: Fix :func:`turtle.shapetransform` when only some matrix ent
 msgstr ""
 
 msgid ":gh:`127050`: Fix :meth:`subprocess.Popen.poll` returning ``None`` for an exited child when another thread is blocked in :meth:`~subprocess.Popen.wait` on POSIX platforms with :func:`os.waitid`."
-msgstr ""
+msgstr ":gh:`127050`: رفع اشکال برگرداندن ``None`` توسط :meth:`subprocess.Popen.poll` برای فرایند فرزندی که خاتمه یافته است، هنگامی که نخ دیگری در پلتفرم‌های POSIX دارای :func:`os.waitid`، در فراخوانی :meth:`~subprocess.Popen.wait` مسدود است."
 
 msgid ":gh:`163819`: Fix :meth:`unittest.TestCase.assertCountEqual` miscounting elements such as NaNs when a sequence includes an unhashable element."
 msgstr ""
 
 msgid ":gh:`162438`: Fix :meth:`subprocess.Popen.wait` raising :exc:`subprocess.TimeoutExpired` early, and losing the child's exit status, when the pidfd or kqueue fast path reports an exit but the first non-blocking ``waitpid()`` cannot reap the child yet."
-msgstr ""
+msgstr ":gh:`162438`: رفع اشکال در :meth:`subprocess.Popen.wait` که هنگام گزارش خروج فرایند از سوی مسیر سریع pidfd یا kqueue، اگر نخستین فراخوانی غیرمسدودکنندهٔ ``waitpid()`` هنوز نتواند فرایند فرزند را جمع‌آوری کند، استثنای :exc:`subprocess.TimeoutExpired` را زودتر از موعد بالا می‌آورد و وضعیت خروج فرزند را از دست می‌دهد."
 
 msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
 msgstr ":gh:`162378`: رفع اشکال نادیده گرفتن داده‌های پرونده توسط :func:`os.sendfile` در macOS هنگام فراخوانی با سرآیندها و *count* صفر. وصله توسط Maurycy Pawłowski-Wieroński."
@@ -268,7 +262,7 @@ msgid ":gh:`161912`: Fix :func:`annotationlib.call_annotate_function` will now c
 msgstr ""
 
 msgid ":gh:`162010`: Fix an issue in :mod:`imaplib` where a rejected :meth:`~imaplib.IMAP4.append` command left its message literal pending, causing it to be sent with the subsequent command."
-msgstr ""
+msgstr ":gh:`162010`: رفع اشکال در :mod:`imaplib` که در آن، رد شدن فرمان :meth:`~imaplib.IMAP4.append` باعث می‌شد محتوای لفظی پیام در حالت انتظار باقی بماند و همراه فرمان بعدی ارسال شود."
 
 msgid ":gh:`161809`: Fix :meth:`xml.etree.ElementTree.Element.itertext` and :func:`xml.etree.ElementTree.tostring` with ``method=\"text\"``, which lost the text of elements whose tag is a :class:`~xml.etree.ElementTree.QName`. Only comments and processing instructions are now skipped."
 msgstr ""
@@ -298,7 +292,7 @@ msgid ":gh:`61290`: :mod:`xml.etree.ElementTree` no longer refuses to serialize 
 msgstr ""
 
 msgid ":gh:`156365`: Fix a socket leak in :mod:`asyncio` when ``protocol_factory()`` or transport creation fails for a connection accepted by a proactor-based server (the default event loop on Windows). The accepted socket is now closed and the error no longer stops the server from accepting new connections."
-msgstr ""
+msgstr ":gh:`156365`: رفع نشت سوکت در :mod:`asyncio` هنگامی که ``protocol_factory()`` یا ایجاد ترابری برای اتصالی که یک سرور مبتنی بر proactor پذیرفته است (حلقهٔ رویداد پیش‌فرض در Windows) با شکست مواجه می‌شود. اکنون سوکت پذیرفته‌شده بسته می‌شود و این خطا دیگر مانع پذیرش اتصال‌های جدید توسط سرور نمی‌شود."
 
 msgid ":gh:`156287`: Fix a memory leak and a leak of buffer exports in :func:`os.sendfile` on macOS, FreeBSD and DragonFly when arguments are invalid."
 msgstr ""
@@ -318,13 +312,13 @@ msgid ":gh:`150544`: Fix ``pdb._pyrepl_available()`` to check whether the given 
 msgstr ""
 
 msgid ":gh:`149578`: Fix :func:`tarfile.open` failing with :exc:`~tarfile.ReadError` when opening a PAX format tar archive that contains only global headers and no regular members."
-msgstr ""
+msgstr ":gh:`149578`: رفع اشکال شکست خوردن :func:`tarfile.open` با استثنای :exc:`~tarfile.ReadError` هنگام باز کردن یک بایگانی tar با قالب PAX که فقط شامل سرآیندهای سراسری است و هیچ عضو معمولی ندارد."
 
 msgid ":gh:`67407`: Improve IDLE Find, Replace and Find in Files dialogs."
 msgstr ""
 
 msgid ":gh:`61448`: Fix :func:`inspect.formatargvalues` raising :exc:`KeyError` for deleted arguments, including ``*args`` and ``**kwargs``, by displaying ``<deleted>``. Patch by Ezio Melotti and Furkan Onder."
-msgstr ""
+msgstr ":gh:`61448`: رفع اشکال بالا آوردن :exc:`KeyError` توسط :func:`inspect.formatargvalues` برای آرگومان‌های حذف‌شده، از جمله ``*args`` و ``**kwargs``؛ اکنون برای این آرگومان‌ها ``<deleted>`` نمایش داده می‌شود. وصله توسط Ezio Melotti و Furkan Onder."
 
 #, fuzzy
 #| msgid ":issue:`40882`: Fix a memory leak in :class:`multiprocessing.shared_memory.SharedMemory` on Windows."
@@ -388,7 +382,7 @@ msgid ":gh:`163803`: Fix :func:`locale.setlocale` on Windows for locale names th
 msgstr ""
 
 msgid ":gh:`128424`: Fix the child process of :class:`subprocess.Popen` on Windows failing to write to a standard stream that was not redirected while another one was, when the parent has no standard streams (for example, under :program:`pythonw.exe`)."
-msgstr ""
+msgstr ":gh:`128424`: رفع اشکال ناتوانی فرایند فرزندِ :class:`subprocess.Popen` در Windows از نوشتن در یک جریان استانداردِ هدایت‌نشده، در شرایطی که جریان استاندارد دیگری هدایت شده و فرایند والد هیچ جریان استانداردی ندارد (برای مثال، در :program:`pythonw.exe`)."
 
 msgid ":gh:`79125`: :func:`shutil.disk_usage` now accepts a path to a file longer than ``MAX_PATH`` characters on Windows."
 msgstr ""
