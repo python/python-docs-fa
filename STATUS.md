@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-26)
+(به‌روزرسانی: 2026-12-27)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -390,7 +390,6 @@
 | library/selectors.po | 100.0% | 0.0% | 58 | 0 | 0 |
 | library/shelve.po | 100.0% | 0.0% | 52 | 0 | 0 |
 | library/shlex.po | 100.0% | 0.0% | 77 | 0 | 0 |
-| library/shutil.po | 100.0% | 0.0% | 196 | 0 | 0 |
 | library/signal.po | 100.0% | 0.0% | 145 | 0 | 0 |
 | library/site.po | 100.0% | 0.0% | 106 | 0 | 0 |
 | library/smtpd.po | 100.0% | 0.0% | 4 | 0 | 0 |
@@ -407,7 +406,6 @@
 | library/stringprep.po | 100.0% | 0.0% | 25 | 0 | 0 |
 | library/struct.po | 100.0% | 0.0% | 206 | 0 | 0 |
 | library/sunau.po | 100.0% | 0.0% | 3 | 0 | 0 |
-| library/superseded.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/symtable.po | 100.0% | 0.0% | 76 | 0 | 0 |
 | library/sys.monitoring.po | 100.0% | 0.0% | 122 | 0 | 0 |
 | library/sys.po | 100.0% | 0.0% | 521 | 0 | 0 |
@@ -543,10 +541,11 @@
 | library/inspect.po | 99.8% | 0.0% | 436 | 0 | 1 |
 | library/threading.po | 99.7% | 0.3% | 307 | 1 | 0 |
 | library/typing.po | 99.7% | 0.3% | 858 | 3 | 0 |
+| library/shutil.po | 99.5% | 0.0% | 195 | 0 | 1 |
 | library/xml.dom.po | 99.3% | 0.7% | 300 | 2 | 0 |
 | howto/asyncio.po | 99.0% | 1.0% | 104 | 1 | 0 |
 | library/test.po | 98.7% | 0.0% | 385 | 0 | 5 |
-| whatsnew/changelog.po | 97.6% | 0.6% | 15732 | 91 | 290 |
+| whatsnew/changelog.po | 97.6% | 0.6% | 15732 | 91 | 291 |
 | glossary.po | 96.7% | 1.6% | 495 | 8 | 9 |
 | library/ssl.po | 96.5% | 2.1% | 557 | 12 | 8 |
 | builtins/stdtypes.po | 96.2% | 2.1% | 1627 | 36 | 29 |
@@ -559,5 +558,6 @@
 | library/asyncio-task.po | 89.8% | 1.3% | 281 | 4 | 28 |
 | library/marshal.po | 87.9% | 1.5% | 58 | 1 | 7 |
 | library/pickle.po | 75.5% | 6.5% | 197 | 17 | 47 |
-| **مجموع** | **99.2%** | **0.2%** | **90990** | **229** | **486** |
+| library/superseded.po | 50.0% | 50.0% | 2 | 2 | 0 |
+| **مجموع** | **99.2%** | **0.3%** | **90987** | **231** | **488** |
 <!-- TRANSLATION_STATUS_END -->
