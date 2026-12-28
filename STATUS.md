@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-27)
+(به‌روزرسانی: 2026-12-28)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -131,7 +131,6 @@
 | faq/programming.po | 100.0% | 0.0% | 503 | 0 | 0 |
 | faq/windows.po | 100.0% | 0.0% | 57 | 0 | 0 |
 | howto/a-conceptual-overview-of-asyncio.po | 100.0% | 0.0% | 95 | 0 | 0 |
-| howto/abi3t-migration.po | 100.0% | 0.0% | 179 | 0 | 0 |
 | howto/annotations.po | 100.0% | 0.0% | 52 | 0 | 0 |
 | howto/argparse-optparse.po | 100.0% | 0.0% | 20 | 0 | 0 |
 | howto/argparse.po | 100.0% | 0.0% | 144 | 0 | 0 |
@@ -144,7 +143,6 @@
 | howto/free-threading-python.po | 100.0% | 0.0% | 67 | 0 | 0 |
 | howto/functional.po | 100.0% | 0.0% | 247 | 0 | 0 |
 | howto/gdb_helpers.po | 100.0% | 0.0% | 86 | 0 | 0 |
-| howto/index.po | 100.0% | 0.0% | 31 | 0 | 0 |
 | howto/instrumentation.po | 100.0% | 0.0% | 96 | 0 | 0 |
 | howto/ipaddress.po | 100.0% | 0.0% | 62 | 0 | 0 |
 | howto/isolating-extensions.po | 100.0% | 0.0% | 134 | 0 | 0 |
@@ -542,12 +540,14 @@
 | library/threading.po | 99.7% | 0.3% | 307 | 1 | 0 |
 | library/typing.po | 99.7% | 0.3% | 858 | 3 | 0 |
 | library/shutil.po | 99.5% | 0.0% | 195 | 0 | 1 |
+| howto/abi3t-migration.po | 99.4% | 0.6% | 178 | 1 | 0 |
 | library/xml.dom.po | 99.3% | 0.7% | 300 | 2 | 0 |
 | howto/asyncio.po | 99.0% | 1.0% | 104 | 1 | 0 |
 | library/test.po | 98.7% | 0.0% | 385 | 0 | 5 |
-| whatsnew/changelog.po | 97.6% | 0.6% | 15732 | 91 | 291 |
+| whatsnew/changelog.po | 97.6% | 0.6% | 15732 | 92 | 296 |
+| howto/index.po | 96.9% | 0.0% | 31 | 0 | 1 |
 | glossary.po | 96.7% | 1.6% | 495 | 8 | 9 |
-| library/ssl.po | 96.5% | 2.1% | 557 | 12 | 8 |
+| library/ssl.po | 96.4% | 2.1% | 557 | 12 | 9 |
 | builtins/stdtypes.po | 96.2% | 2.1% | 1627 | 36 | 29 |
 | library/asyncio-exceptions.po | 94.7% | 5.3% | 18 | 1 | 0 |
 | reference/simple_stmts.po | 94.2% | 1.0% | 295 | 3 | 15 |
@@ -559,5 +559,5 @@
 | library/marshal.po | 87.9% | 1.5% | 58 | 1 | 7 |
 | library/pickle.po | 75.5% | 6.5% | 197 | 17 | 47 |
 | library/superseded.po | 50.0% | 50.0% | 2 | 2 | 0 |
-| **مجموع** | **99.2%** | **0.3%** | **90987** | **231** | **488** |
+| **مجموع** | **99.2%** | **0.3%** | **90986** | **233** | **495** |
 <!-- TRANSLATION_STATUS_END -->
