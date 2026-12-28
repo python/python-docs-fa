@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 04:10+0000\n"
+"POT-Creation-Date: 2026-12-28 04:12+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -68,6 +68,9 @@ msgstr ""
 msgid ":gh:`164243`: Fix a :exc:`SystemError` in :func:`__import__` when a :data:`sys.modules` lookup fails for a submodule that was lazily imported."
 msgstr ""
 
+msgid ":gh:`164204`: Fix attribute and method lookup on ``super(type, None)``, and on zero-argument :func:`super` when the first argument is ``None``, after interpreter specialization."
+msgstr ""
+
 #, fuzzy
 #| msgid ":gh:`124375`: Fix a crash in the free threading build when the GC runs concurrently with a new thread starting."
 msgid ":gh:`164210`: Fix a crash in the :term:`free-threaded build` when concurrently closing or starting a newly created generator."
@@ -97,6 +100,11 @@ msgstr ":gh:`154937`: رفع رقابت داده روی شناسه‌های دس
 
 msgid ":gh:`155151`: Fix runaway recursion, which could crash the interpreter, when calling a Python function with ``*args`` or ``**kwargs`` unpacking, or a bound method with keyword arguments."
 msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`112729`: Fix crash when calling :func:`concurrent.interpreters.create` when the process is out of memory."
+msgid ":gh:`163848`: Fix a crash in :meth:`concurrent.interpreters.Interpreter.prepare_main` when a key is a :class:`str` subclass with an inconsistent hash. A :exc:`ValueError` is now raised instead."
+msgstr ":gh:`112729`: رفع فروپاشی هنگام فراخوانی :func:`concurrent.interpreters.create` در صورتی که فرایند با کمبود حافظه مواجه شود."
 
 #, fuzzy
 #| msgid ":gh:`150146`: Fix a crash on a complex type variable substitution."
@@ -149,6 +157,12 @@ msgstr "کتابخانه"
 msgid ":gh:`164665`: Fix a :exc:`SystemError` when passing an empty string to :meth:`array.array.fromunicode` on an empty array."
 msgstr ""
 
+msgid ":gh:`164408`: Fix a :exc:`SystemError` when hashing a :class:`sqlite3.Row` whose description and data hashes XOR to ``-1``."
+msgstr ""
+
+msgid ":gh:`164345`: Fix :func:`ast.unparse` raising :exc:`AssertionError` for a template string whose literal contains both triple-quote sequences and whose interpolation contains a newline."
+msgstr ""
+
 msgid ":gh:`58993`: Fix :mod:`pdb` stopping in its own code when the program was interrupted with Ctrl-C while a breakpoint was set."
 msgstr ""
 
@@ -188,6 +202,9 @@ msgid ":gh:`163973`: Fix :meth:`datetime.datetime.fromisoformat` and :meth:`date
 msgstr ":gh:`126883`: افزودن بررسی اینکه فیلدهای منطقه‌ی زمانی در محدوده معتبر برای :meth:`datetime.datetime.fromisoformat` و :meth:`datetime.time.fromisoformat` قرار دارند. وصله توسط Semyon Moroz."
 
 msgid ":gh:`163883`: Fix NaN's unpacking with :func:`struct.unpack` on RISC-V: preserve sign and payload with ``'f'``/``'Zf'`` type codes.  Patch by Sergey B Kirpichev."
+msgstr ""
+
+msgid ":gh:`163916`: The :mod:`ssl` module now builds against OpenSSL configured with ``no-sock``, as used on targets without BSD sockets such as WASI. Wrapping a raw socket file descriptor raises :exc:`NotImplementedError` on such a build; :class:`ssl.SSLObject` with memory BIOs remains available. Patch by PAzter1101."
 msgstr ""
 
 #, fuzzy
@@ -372,6 +389,9 @@ msgstr ""
 
 msgid "Windows"
 msgstr "Windows"
+
+msgid ":gh:`82369`: Fix sharing handles between processes with :mod:`multiprocessing` on Windows: the duplicated handle now keeps the access rights of the original handle instead of being created with only write-data access."
+msgstr ""
 
 #, fuzzy
 #| msgid ":gh:`124111`: Updated Windows builds to use Tcl/Tk 9.0.4."
