@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-28)
+(به‌روزرسانی: 2026-12-29)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -169,26 +169,13 @@
 | library/allos.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/annotationlib.po | 100.0% | 0.0% | 158 | 0 | 0 |
 | library/archiving.po | 100.0% | 0.0% | 2 | 0 | 0 |
-| library/argparse.po | 100.0% | 0.0% | 432 | 0 | 0 |
 | library/array.po | 100.0% | 0.0% | 102 | 0 | 0 |
 | library/ast.po | 100.0% | 0.0% | 348 | 0 | 0 |
 | library/asynchat.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/asyncio-api-index.po | 100.0% | 0.0% | 100 | 0 | 0 |
-| library/asyncio-dev.po | 100.0% | 0.0% | 84 | 0 | 0 |
-| library/asyncio-eventloop.po | 100.0% | 0.0% | 429 | 0 | 0 |
-| library/asyncio-extending.po | 100.0% | 0.0% | 27 | 0 | 0 |
-| library/asyncio-future.po | 100.0% | 0.0% | 66 | 0 | 0 |
-| library/asyncio-graph.po | 100.0% | 0.0% | 32 | 0 | 0 |
 | library/asyncio-llapi-index.po | 100.0% | 0.0% | 238 | 0 | 0 |
-| library/asyncio-platforms.po | 100.0% | 0.0% | 27 | 0 | 0 |
+| library/asyncio-platforms.po | 100.0% | 0.0% | 23 | 0 | 0 |
 | library/asyncio-policy.po | 100.0% | 0.0% | 36 | 0 | 0 |
-| library/asyncio-protocol.po | 100.0% | 0.0% | 194 | 0 | 0 |
-| library/asyncio-queue.po | 100.0% | 0.0% | 49 | 0 | 0 |
-| library/asyncio-runner.po | 100.0% | 0.0% | 41 | 0 | 0 |
-| library/asyncio-stream.po | 100.0% | 0.0% | 107 | 0 | 0 |
-| library/asyncio-subprocess.po | 100.0% | 0.0% | 80 | 0 | 0 |
-| library/asyncio-sync.po | 100.0% | 0.0% | 100 | 0 | 0 |
-| library/asyncio-threading.po | 100.0% | 0.0% | 21 | 0 | 0 |
 | library/asyncio-tools.po | 100.0% | 0.0% | 23 | 0 | 0 |
 | library/asyncio.po | 100.0% | 0.0% | 36 | 0 | 0 |
 | library/asyncore.po | 100.0% | 0.0% | 4 | 0 | 0 |
@@ -284,7 +271,6 @@
 | library/getopt.po | 100.0% | 0.0% | 37 | 0 | 0 |
 | library/getpass.po | 100.0% | 0.0% | 25 | 0 | 0 |
 | library/gettext.po | 100.0% | 0.0% | 129 | 0 | 0 |
-| library/glob.po | 100.0% | 0.0% | 46 | 0 | 0 |
 | library/graphlib.po | 100.0% | 0.0% | 40 | 0 | 0 |
 | library/grp.po | 100.0% | 0.0% | 27 | 0 | 0 |
 | library/gzip.po | 100.0% | 0.0% | 72 | 0 | 0 |
@@ -318,7 +304,6 @@
 | library/json.po | 100.0% | 0.0% | 183 | 0 | 0 |
 | library/keyword.po | 100.0% | 0.0% | 7 | 0 | 0 |
 | library/language.po | 100.0% | 0.0% | 3 | 0 | 0 |
-| library/linecache.po | 100.0% | 0.0% | 17 | 0 | 0 |
 | library/locale.po | 100.0% | 0.0% | 166 | 0 | 0 |
 | library/logging.config.po | 100.0% | 0.0% | 172 | 0 | 0 |
 | library/logging.handlers.po | 100.0% | 0.0% | 277 | 0 | 0 |
@@ -393,7 +378,6 @@
 | library/smtpd.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/smtplib.po | 100.0% | 0.0% | 131 | 0 | 0 |
 | library/sndhdr.po | 100.0% | 0.0% | 4 | 0 | 0 |
-| library/socket.po | 100.0% | 0.0% | 392 | 0 | 0 |
 | library/socketserver.po | 100.0% | 0.0% | 100 | 0 | 0 |
 | library/spwd.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/sqlite3.po | 100.0% | 0.0% | 481 | 0 | 0 |
@@ -525,7 +509,6 @@
 | whatsnew/3.11.po | 100.0% | 0.0% | 776 | 0 | 0 |
 | whatsnew/3.12.po | 100.0% | 0.0% | 909 | 0 | 0 |
 | whatsnew/3.13.po | 100.0% | 0.0% | 991 | 0 | 0 |
-| whatsnew/3.14.po | 100.0% | 0.0% | 1117 | 0 | 0 |
 | whatsnew/3.15.po | 100.0% | 0.0% | 835 | 0 | 0 |
 | whatsnew/3.2.po | 100.0% | 0.0% | 576 | 0 | 0 |
 | whatsnew/3.3.po | 100.0% | 0.0% | 682 | 0 | 0 |
@@ -535,6 +518,7 @@
 | whatsnew/3.8.po | 100.0% | 0.0% | 513 | 0 | 0 |
 | whatsnew/3.9.po | 100.0% | 0.0% | 380 | 0 | 0 |
 | whatsnew/index.po | 100.0% | 0.0% | 3 | 0 | 0 |
+| whatsnew/3.14.po | 99.9% | 0.0% | 1105 | 0 | 1 |
 | whatsnew/3.7.po | 99.8% | 0.0% | 567 | 0 | 1 |
 | library/inspect.po | 99.8% | 0.0% | 436 | 0 | 1 |
 | library/threading.po | 99.7% | 0.3% | 307 | 1 | 0 |
@@ -542,22 +526,38 @@
 | library/shutil.po | 99.5% | 0.0% | 195 | 0 | 1 |
 | howto/abi3t-migration.po | 99.4% | 0.6% | 178 | 1 | 0 |
 | library/xml.dom.po | 99.3% | 0.7% | 300 | 2 | 0 |
+| library/argparse.po | 99.3% | 0.7% | 429 | 3 | 0 |
+| library/socket.po | 99.2% | 0.0% | 392 | 0 | 3 |
 | howto/asyncio.po | 99.0% | 1.0% | 104 | 1 | 0 |
+| library/asyncio-sync.po | 99.0% | 1.0% | 98 | 1 | 0 |
 | library/test.po | 98.7% | 0.0% | 385 | 0 | 5 |
-| whatsnew/changelog.po | 97.6% | 0.6% | 15732 | 92 | 296 |
+| library/asyncio-protocol.po | 98.5% | 0.5% | 191 | 1 | 2 |
+| library/asyncio-queue.po | 98.0% | 2.0% | 48 | 1 | 0 |
+| library/glob.po | 97.8% | 2.2% | 45 | 1 | 0 |
+| library/asyncio-subprocess.po | 97.5% | 2.5% | 78 | 2 | 0 |
+| whatsnew/changelog.po | 97.4% | 0.6% | 15732 | 93 | 326 |
 | howto/index.po | 96.9% | 0.0% | 31 | 0 | 1 |
 | glossary.po | 96.7% | 1.6% | 495 | 8 | 9 |
+| library/asyncio-stream.po | 96.4% | 0.0% | 107 | 0 | 4 |
 | library/ssl.po | 96.4% | 2.1% | 557 | 12 | 9 |
 | builtins/stdtypes.po | 96.2% | 2.1% | 1627 | 36 | 29 |
+| library/asyncio-future.po | 95.5% | 4.5% | 63 | 3 | 0 |
+| library/asyncio-eventloop.po | 95.4% | 1.8% | 419 | 8 | 12 |
+| library/asyncio-runner.po | 95.1% | 4.9% | 39 | 2 | 0 |
 | library/asyncio-exceptions.po | 94.7% | 5.3% | 18 | 1 | 0 |
 | reference/simple_stmts.po | 94.2% | 1.0% | 295 | 3 | 15 |
+| library/linecache.po | 94.1% | 5.9% | 16 | 1 | 0 |
 | library/security_warnings.po | 94.1% | 5.9% | 16 | 1 | 0 |
 | library/subprocess.po | 93.6% | 4.0% | 305 | 13 | 8 |
 | library/calendar.po | 91.1% | 8.9% | 112 | 11 | 0 |
 | reference/expressions.po | 90.9% | 3.5% | 623 | 24 | 38 |
-| library/asyncio-task.po | 89.8% | 1.3% | 281 | 4 | 28 |
+| library/asyncio-dev.po | 90.6% | 7.1% | 77 | 6 | 2 |
 | library/marshal.po | 87.9% | 1.5% | 58 | 1 | 7 |
+| library/asyncio-task.po | 87.6% | 2.9% | 275 | 9 | 30 |
+| library/asyncio-graph.po | 78.1% | 15.6% | 25 | 5 | 2 |
 | library/pickle.po | 75.5% | 6.5% | 197 | 17 | 47 |
 | library/superseded.po | 50.0% | 50.0% | 2 | 2 | 0 |
-| **مجموع** | **99.2%** | **0.3%** | **90986** | **233** | **495** |
+| library/asyncio-threading.po | 45.5% | 36.4% | 10 | 8 | 4 |
+| library/asyncio-extending.po | 21.3% | 19.1% | 10 | 9 | 28 |
+| **مجموع** | **99.0%** | **0.3%** | **90894** | **290** | **585** |
 <!-- TRANSLATION_STATUS_END -->
