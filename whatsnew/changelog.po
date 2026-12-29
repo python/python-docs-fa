@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 04:12+0000\n"
+"POT-Creation-Date: 2026-12-29 04:20+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -58,6 +58,9 @@ msgstr ""
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`164748`: Preserve the :const:`~inspect.CO_METHOD` code flag on generic synchronous and asynchronous methods (defined with :pep:`695` type parameters), ensuring they receive deferred reference counting and free-threaded bytecode specialization."
+msgstr ""
 
 msgid ":gh:`164370`: Fix a :exc:`SystemError` when hashing a :class:`types.GenericAlias` whose origin and argument hashes XOR to ``-1``."
 msgstr ""
@@ -154,13 +157,66 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 msgid "Library"
 msgstr "کتابخانه"
 
+msgid ":gh:`164808`: Allow :mod:`pprint` to format a :class:`~collections.Counter` with values that cannot be ordered."
+msgstr ""
+
+msgid ":gh:`164744`: Fix the C implementation of :class:`zoneinfo.ZoneInfo` and :meth:`zoneinfo.ZoneInfo.from_file` handling a tuple input differently from the pure-Python implementation."
+msgstr ""
+
 msgid ":gh:`164665`: Fix a :exc:`SystemError` when passing an empty string to :meth:`array.array.fromunicode` on an empty array."
 msgstr ""
+
+msgid ":gh:`164474`: Fix :class:`collections.OrderedDict` raising an incorrect :exc:`KeyError` when the missing key is a tuple, ``None`` or a :exc:`KeyError` instance."
+msgstr ""
+
+msgid ":gh:`164513`: :func:`termios.tcgetattr` and :mod:`termios` flag constants with the high bit set (for example, :data:`!termios.CRTSCTS`) are no longer negative on platforms with 32-bit C ``long``. :func:`termios.tcsetattr` now accepts such non-negative values."
+msgstr ""
+
+msgid ":gh:`72402`: Fix unsigned 32-bit constants in the :mod:`socket`, :mod:`select`, :mod:`fcntl`, :mod:`os`, :mod:`stat` and :mod:`termios` modules (for example, :data:`!socket.INADDR_NONE` and :data:`!select.EPOLLET`) being negative on platforms with 32-bit C ``long``, such as Windows and 32-bit Linux."
+msgstr ""
+
+msgid ":gh:`70050`: Fix :meth:`io.TextIOWrapper.seek` for ISO-2022 encodings: the CJK incremental decoders now report their initial state as ``(b\"\", 0)``."
+msgstr ""
+
+msgid ":gh:`53856`: :func:`os.confstr` now repeats the call with a larger buffer if the configuration value grows between calls, instead of reading past the end of the buffer.  Based on patch by David Watson."
+msgstr ""
+
+msgid ":gh:`52619`: Fix reading past the end of an :data:`~socket.AF_UNIX` address without the terminating NUL byte, as returned by :meth:`~socket.socket.accept`, :meth:`~socket.socket.recvfrom` and similar methods."
+msgstr ""
+
+msgid ":gh:`127116`: Fix a circular import error in :class:`importlib.util.LazyLoader` if a custom finder wraps the loader of the :mod:`threading` module with it."
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`111856`: Fixes :func:`~os.fstat` on file systems that do not support file ID requests. This includes FAT32 and exFAT."
+msgid ":gh:`164453`: Fix :mod:`mailbox` on filesystems that do not support hard links on Windows, for example FAT32 and exFAT."
+msgstr ":gh:`111856`: رفع مشکل :func:`~os.fstat` روی سامانه‌های پرونده‌ای که از درخواست‌های شناسه پرونده پشتیبانی نمی‌کنند. این موارد شامل FAT32 و exFAT می‌شود."
 
 msgid ":gh:`164408`: Fix a :exc:`SystemError` when hashing a :class:`sqlite3.Row` whose description and data hashes XOR to ``-1``."
 msgstr ""
 
+msgid ":gh:`76978`: :mod:`linecache` now looks up a relative filename in :data:`sys.path` also if the module loader's ``get_source()`` returns ``None``.  This restores source lines in tracebacks for Cython modules installed together with their sources."
+msgstr ""
+
 msgid ":gh:`164345`: Fix :func:`ast.unparse` raising :exc:`AssertionError` for a template string whose literal contains both triple-quote sequences and whose interpolation contains a newline."
+msgstr ""
+
+msgid ":gh:`66196`: Stepping in :mod:`pdb` started with :func:`breakpoint` or :func:`pdb.set_trace` no longer continues in the code which executed the outermost frame (for example interpreter shutdown code or the basic interactive interpreter) after returning from that frame. Execution now continues to the next breakpoint."
+msgstr ""
+
+msgid ":gh:`164230`: Fix executing a statement twice in :mod:`pdb` if it creates a function or generator expression and raises an exception."
+msgstr ""
+
+msgid ":gh:`126958`: Fix running statements which create functions or generator expressions in :mod:`pdb`.  Values of expression statements are now printed, names declared global are supported, and string literals spanning multiple lines are no longer modified."
+msgstr ""
+
+msgid ":gh:`77639`: When :mod:`pdb` runs a script or a module, objects referenced by its global variables are now destroyed when the program finishes, while it is still debugged, so that their destructors can be stepped into and stop at breakpoints."
+msgstr ""
+
+msgid ":gh:`77627`: :mod:`bdb` and :mod:`pdb` no longer keep the frame of a finished function alive.  This allows stepping into and stopping at breakpoints in destructors of its local variables."
+msgstr ""
+
+msgid ":gh:`75261`: The recursive debugger created by the :mod:`pdb` ``debug`` command now uses raw input if the parent debugger uses it, so readline editing and completion work in it."
 msgstr ""
 
 msgid ":gh:`58993`: Fix :mod:`pdb` stopping in its own code when the program was interrupted with Ctrl-C while a breakpoint was set."
@@ -260,6 +316,9 @@ msgstr ""
 msgid ":gh:`161560`: Fix :mod:`asyncio` TLS transports getting stuck when the peer closes the connection while reading is paused, for example during :meth:`loop.sendfile() <asyncio.loop.sendfile>`. :meth:`~asyncio.BaseTransport.is_closing` now returns ``True``, :meth:`~asyncio.BaseTransport.close` completes, and ``sendfile()`` raises :exc:`ConnectionError` instead of reporting dropped data as sent. Patch by cornopaez and Tarik Džaka."
 msgstr ""
 
+msgid ":gh:`126315`: Fix crashes in the :term:`free-threaded build` when :func:`tracemalloc.start` and :func:`tracemalloc.stop` are called concurrently from several threads, or while other threads allocate memory."
+msgstr ""
+
 msgid ":gh:`162867`: Fixed quadratic parsing time in :mod:`ftplib` when parsing the ``227`` reply to a ``PASV`` command. Parsing is now linear in the length of the reply, while the result for valid replies is unchanged."
 msgstr ""
 
@@ -269,13 +328,37 @@ msgstr ""
 msgid ":gh:`163901`: Fix :func:`turtle.shapetransform` when only some matrix entries are given."
 msgstr ""
 
+msgid ":gh:`73344`: Fix :meth:`multiprocessing.managers.BaseManager.connect`: proxies created after reconnecting to a restarted manager server no longer reuse the broken connection cached for the previous server."
+msgstr ""
+
 msgid ":gh:`127050`: Fix :meth:`subprocess.Popen.poll` returning ``None`` for an exited child when another thread is blocked in :meth:`~subprocess.Popen.wait` on POSIX platforms with :func:`os.waitid`."
+msgstr ""
+
+msgid ":gh:`80848`: A second SIGINT received by a program being debugged with :mod:`pdb` before it stops after the first one no longer stops in the pdb SIGINT handler."
+msgstr ""
+
+msgid ":gh:`79423`: Fix :class:`multiprocessing.Queue` silently dropping the remaining items and leaving a wrong :meth:`~multiprocessing.Queue.qsize` when an item fails to pickle while the process is exiting."
+msgstr ""
+
+msgid ":gh:`80569`: The ``debug`` command of :mod:`pdb` no longer enables tracing when used in post-mortem debugging."
+msgstr ""
+
+msgid ":gh:`78740`: :mod:`multiprocessing.managers`: Fix :exc:`~multiprocessing.AuthenticationError` when accessing a nested proxy of a manager that uses a non-default *authkey*."
+msgstr ""
+
+msgid ":gh:`61228`: The post-mortem debugging session entered by ``python -m pdb`` on an uncaught exception no longer shows the frames of :mod:`pdb` and :mod:`bdb` in the traceback and the stack."
+msgstr ""
+
+msgid ":gh:`108735`: Fix :mod:`pdb` crash when a :pdbcmd:`display` expression evaluates to an object whose comparison result has no truth value, such as a NumPy array."
 msgstr ""
 
 msgid ":gh:`163819`: Fix :meth:`unittest.TestCase.assertCountEqual` miscounting elements such as NaNs when a sequence includes an unhashable element."
 msgstr ""
 
 msgid ":gh:`162438`: Fix :meth:`subprocess.Popen.wait` raising :exc:`subprocess.TimeoutExpired` early, and losing the child's exit status, when the pidfd or kqueue fast path reports an exit but the first non-blocking ``waitpid()`` cannot reap the child yet."
+msgstr ""
+
+msgid ":gh:`162353`: Fix :func:`binascii.a2b_base32` accepting invalid padding when padding characters are included in ``ignorechars``."
 msgstr ""
 
 msgid ":gh:`162378`: Fix :func:`os.sendfile` skipping file data on macOS when called with headers and a zero *count*. Patch by Maurycy Pawłowski-Wieroński."
@@ -300,6 +383,9 @@ msgid ":gh:`158006`: Fix :meth:`subprocess.Popen.communicate` on Windows returni
 msgstr ""
 
 msgid ":gh:`160683`: Fix remote debugging with :mod:`pdb` on Windows: interrupting the debugged process with :kbd:`Ctrl-C` no longer stops working after the session was idle for two minutes."
+msgstr ""
+
+msgid ":gh:`69121`: Fix :meth:`socket.socket.recv`, :meth:`socket.socket.recvfrom` and :meth:`socket.socket.recvmsg` for the :data:`!socket.MSG_TRUNC` flag: if the datagram is larger than *bufsize*, the returned data is truncated to *bufsize* bytes."
 msgstr ""
 
 msgid ":gh:`160643`: Fix :func:`breakpoint` and :func:`pdb.set_trace` being ignored after a previous debugger session was ended by an exception, for example by quitting with ``q`` in the interactive interpreter."
@@ -354,6 +440,9 @@ msgstr ":issue:`40882`: رفع نشت حافظه در :class:`multiprocessing.sh
 msgid "Tests"
 msgstr "آزمون‌ها"
 
+msgid ":gh:`164448`: Worker processes of the test runner now create their working directory in the directory specified by the ``--tempdir`` option."
+msgstr ""
+
 msgid ":gh:`163817`: Add ``--peak-memory-usage`` command line option to regrtest for logging the peak memory usage. The option is enabled by ``--slow-ci`` and ``--fast-ci``. Patch by Victor Stinner."
 msgstr ""
 
@@ -393,6 +482,9 @@ msgstr "Windows"
 msgid ":gh:`82369`: Fix sharing handles between processes with :mod:`multiprocessing` on Windows: the duplicated handle now keeps the access rights of the original handle instead of being created with only write-data access."
 msgstr ""
 
+msgid ":gh:`74337`: Fix a race condition which could make a Ctrl-C ignored in :meth:`multiprocessing.Lock.acquire` and :func:`!_winapi.WaitForMultipleObjects` on Windows if it arrived just before the wait."
+msgstr ""
+
 #, fuzzy
 #| msgid ":gh:`124111`: Updated Windows builds to use Tcl/Tk 9.0.4."
 msgid ":gh:`164395`: Update bundled liblzma to version 5.8.5 (from XZ Utils). Patch by Hugo van Kemenade."
@@ -414,6 +506,9 @@ msgid ":gh:`128424`: Fix the child process of :class:`subprocess.Popen` on Windo
 msgstr ""
 
 msgid ":gh:`79125`: :func:`shutil.disk_usage` now accepts a path to a file longer than ``MAX_PATH`` characters on Windows."
+msgstr ""
+
+msgid ":gh:`157611`: Fix automatic library selection for Windows debug extensions targeting the free-threaded stable ABI."
 msgstr ""
 
 msgid ":gh:`155016`: Fix encoding to Windows code pages which only support conversion with ``dwFlags`` set to 0: ISO-2022 (50220, 50221, 50222, 50225, 50227 and 50229), HZ-GB2312 (52936), GB18030 (54936) and ISCII (57002--57011). Previously encoding to them always failed with :exc:`OSError`."

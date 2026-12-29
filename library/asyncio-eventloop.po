@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:13+0000\n"
+"POT-Creation-Date: 2026-12-29 04:20+0000\n"
 "PO-Revision-Date: 2026-09-12 16:50+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -70,8 +70,8 @@ msgstr "از آنجا که این تابع رفتار نسبتاً پیچیده�
 msgid "As noted above, consider using the higher-level :func:`asyncio.run` function, instead of using these lower level functions to manually create and close an event loop."
 msgstr "همان‌طور که در بالا اشاره شد، به‌جای استفاده از این توابع سطح پایین برای ایجاد و بستن دستی حلقه رویداد، استفاده از تابع سطح بالاتر :func:`asyncio.run` را در نظر بگیرید."
 
-msgid "Raises a :exc:`RuntimeError` if there is no current event loop."
-msgstr "اگر حلقه رویداد جاری وجود نداشته باشد، یک :exc:`RuntimeError` پرتاب می‌شود."
+msgid "Raises a :exc:`RuntimeError` if there is no current event loop. See :ref:`Replacing get_event_loop() <asyncio-replacing-get-event-loop>` for how to update code which relied on the event loop being created implicitly."
+msgstr ""
 
 msgid "The :mod:`!asyncio` policy system is deprecated and will be removed in Python 3.16; from there on, this function will return the current running event loop if present else it will return the loop set by :func:`set_event_loop`."
 msgstr "سیستم سیاست‌گذاری :mod:`!asyncio` منسوخ شده است و در Python 3.16 حذف خواهد شد؛ از آن پس، این تابع در صورت وجود، حلقه رویداد در حال اجرای فعلی را برمی‌گرداند، در غیر این صورت حلقه تنظیم‌شده توسط :func:`set_event_loop` را برمی‌گرداند."
@@ -84,6 +84,105 @@ msgstr "یک شیء حلقه رویداد جدید ایجاد و برمی‌گر
 
 msgid "Note that the behaviour of :func:`get_event_loop`, :func:`set_event_loop`, and :func:`new_event_loop` functions can be altered by :ref:`setting a custom event loop policy <asyncio-policies>`."
 msgstr "توجه داشته باشید که رفتار توابع :func:`get_event_loop`، :func:`set_event_loop` و :func:`new_event_loop` می‌تواند با :ref:`تنظیم یک سیاست حلقه رویداد سفارشی <asyncio-policies>` تغییر کند."
+
+msgid "Replacing get_event_loop()"
+msgstr ""
+
+msgid "Since Python 3.14, :func:`get_event_loop` no longer implicitly creates an event loop.  There are a few patterns which relied on that, and most of them can be replaced with :func:`asyncio.run`."
+msgstr ""
+
+#, fuzzy
+#| msgid "Note that there is no need to call this function when :func:`asyncio.run` is used."
+msgid "To run an async function, use :func:`asyncio.run`."
+msgstr "توجه داشته باشید که هنگامی که از :func:`asyncio.run` استفاده می‌شود، نیازی به فراخوانی این تابع نیست."
+
+msgid "Before::"
+msgstr ""
+
+#, fuzzy
+#| msgid ""
+#| "try:\n"
+#| "    loop.run_forever()\n"
+#| "finally:\n"
+#| "    loop.run_until_complete(loop.shutdown_asyncgens())\n"
+#| "    loop.close()"
+msgid ""
+"async def main():\n"
+"    ...\n"
+"\n"
+"loop = asyncio.get_event_loop()\n"
+"try:\n"
+"    loop.run_until_complete(main())\n"
+"finally:\n"
+"    loop.close()"
+msgstr ""
+"try:\n"
+"    loop.run_forever()\n"
+"finally:\n"
+"    loop.run_until_complete(loop.shutdown_asyncgens())\n"
+"    loop.close()"
+
+msgid "After::"
+msgstr ""
+
+msgid ""
+"async def main():\n"
+"    ...\n"
+"\n"
+"asyncio.run(main())"
+msgstr ""
+
+msgid "To start something, for example a server listening on a socket, and then run forever, use :func:`asyncio.run` and an :class:`asyncio.Event`."
+msgstr ""
+
+msgid ""
+"def start_server(loop): ...\n"
+"\n"
+"loop = asyncio.get_event_loop()\n"
+"try:\n"
+"    start_server(loop)\n"
+"    loop.run_forever()\n"
+"finally:\n"
+"    loop.close()"
+msgstr ""
+
+msgid ""
+"def start_server(loop): ...\n"
+"\n"
+"async def main():\n"
+"    start_server(asyncio.get_running_loop())\n"
+"    await asyncio.Event().wait()\n"
+"\n"
+"asyncio.run(main())"
+msgstr ""
+
+msgid "To run something in an event loop and then run some blocking code around it, use :class:`asyncio.Runner`."
+msgstr ""
+
+msgid ""
+"async def operation_one(): ...\n"
+"def blocking_code(): ...\n"
+"async def operation_two(): ...\n"
+"\n"
+"loop = asyncio.get_event_loop()\n"
+"try:\n"
+"    loop.run_until_complete(operation_one())\n"
+"    blocking_code()\n"
+"    loop.run_until_complete(operation_two())\n"
+"finally:\n"
+"    loop.close()"
+msgstr ""
+
+msgid ""
+"async def operation_one(): ...\n"
+"def blocking_code(): ...\n"
+"async def operation_two(): ...\n"
+"\n"
+"with asyncio.Runner() as runner:\n"
+"    runner.run(operation_one())\n"
+"    blocking_code()\n"
+"    runner.run(operation_two())"
+msgstr ""
 
 msgid "Contents"
 msgstr "فهرست"
@@ -281,9 +380,6 @@ msgstr "در پایتون 3.7 و نسخه‌های پیشین، در پیاده�
 msgid "Return the current time, as a :class:`float` value, according to the event loop's internal monotonic clock."
 msgstr "زمان جاری را به‌عنوان یک مقدار :class:`float`، بر اساس ساعت یکنواخت داخلی حلقه رویداد برمی‌گرداند."
 
-msgid "In Python 3.7 and earlier timeouts (relative *delay* or absolute *when*) should not exceed one day.  This has been fixed in Python 3.8."
-msgstr "در پایتون 3.7 و نسخه‌های پیش از آن، مهلت‌های زمانی (*delay* نسبی یا *when* مطلق) نباید از یک روز بیشتر باشند. این مورد در پایتون 3.8 اصلاح شده است."
-
 msgid "The :func:`asyncio.sleep` function."
 msgstr "تابع :func:`asyncio.sleep`."
 
@@ -434,12 +530,6 @@ msgstr "پارامتر *ssl_handshake_timeout* اضافه شد."
 msgid "Added the *happy_eyeballs_delay* and *interleave* parameters."
 msgstr "پارامترهای *happy_eyeballs_delay* و *interleave* افزوده شدند."
 
-msgid "Happy Eyeballs Algorithm: Success with Dual-Stack Hosts. When a server's IPv4 path and protocol are working, but the server's IPv6 path and protocol are not working, a dual-stack client application experiences significant connection delay compared to an IPv4-only client.  This is undesirable because it causes the dual-stack client to have a worse user experience.  This document specifies requirements for algorithms that reduce this user-visible delay and provides an algorithm."
-msgstr "الگوریتم Happy Eyeballs: موفقیت با میزبان‌های دو پشته‌ای. هنگامی که مسیر و پروتکل IPv4 یک سرور کار می‌کنند، اما مسیر و پروتکل IPv6 آن سرور کار نمی‌کنند، یک برنامه کلاینت دو پشته‌ای در مقایسه با یک کلاینت فقط IPv4 با تأخیر قابل‌توجهی در اتصال مواجه می‌شود. این وضعیت نامطلوب است، زیرا باعث می‌شود کلاینت دو پشته‌ای تجربه کاربری بدتری داشته باشد. این سند الزامات الگوریتم‌هایی را که این تأخیر قابل‌مشاهده برای کاربر را کاهش می‌دهند، مشخص می‌کند و یک الگوریتم ارائه می‌دهد."
-
-msgid "For more information: https://datatracker.ietf.org/doc/html/rfc6555"
-msgstr "برای اطلاعات بیشتر: https://datatracker.ietf.org/doc/html/rfc6555"
-
 msgid "Added the *ssl_shutdown_timeout* parameter."
 msgstr "پارامتر *ssl_shutdown_timeout* اضافه شد."
 
@@ -455,7 +545,9 @@ msgstr "تابع :func:`open_connection` یک API جایگزین سطح‌بال
 msgid "Create a datagram connection."
 msgstr "یک اتصال دیتاگرام ایجاد کنید."
 
-msgid "The socket family can be either :py:const:`~socket.AF_INET`, :py:const:`~socket.AF_INET6`, or :py:const:`~socket.AF_UNIX`, depending on *host* (or the *family* argument, if provided)."
+#, fuzzy
+#| msgid "The socket family can be either :py:const:`~socket.AF_INET`, :py:const:`~socket.AF_INET6`, or :py:const:`~socket.AF_UNIX`, depending on *host* (or the *family* argument, if provided)."
+msgid "The socket family can be either :py:const:`~socket.AF_INET`, :py:const:`~socket.AF_INET6`, or :py:const:`~socket.AF_UNIX`, depending on *local_addr* and *remote_addr* (or the *family* argument, if provided)."
 msgstr "خانواده سوکت می‌تواند یکی از :py:const:`~socket.AF_INET`، :py:const:`~socket.AF_INET6` یا :py:const:`~socket.AF_UNIX` باشد، بسته به *host* (یا آرگومان *family*، در صورت ارائه)."
 
 msgid "The socket type will be :py:const:`~socket.SOCK_DGRAM`."
@@ -476,7 +568,9 @@ msgstr "در ویندوز، هنگام استفاده از حلقه رویداد
 msgid "*remote_addr*, if given, is a ``(remote_host, remote_port)`` tuple used to connect the socket to a remote address.  The *remote_host* and *remote_port* are looked up using :meth:`getaddrinfo`."
 msgstr "*remote_addr*، در صورت ارائه، یک تاپل به شکل ``(remote_host, remote_port)`` است که برای اتصال سوکت به یک نشانی دوردست استفاده می‌شود. *remote_host* و *remote_port* با استفاده از :meth:`getaddrinfo` جستجو می‌شوند."
 
-msgid "*family*, *proto*, *flags* are the optional address family, protocol and flags to be passed through to :meth:`getaddrinfo` for *host* resolution. If given, these should all be integers from the corresponding :mod:`socket` module constants."
+#, fuzzy
+#| msgid "*family*, *proto*, *flags* are the optional address family, protocol and flags to be passed through to :meth:`getaddrinfo` for *host* resolution. If given, these should all be integers from the corresponding :mod:`socket` module constants."
+msgid "*family*, *proto*, *flags* are the optional address family, protocol and flags to be passed through to :meth:`getaddrinfo` for address resolution. If given, these should all be integers from the corresponding :mod:`socket` module constants."
 msgstr "*family*، *proto* و *flags* خانواده‌ی نشانی، پروتکل و پرچم‌های اختیاری هستند که باید برای وضوح *host* به :meth:`getaddrinfo` ارسال شوند. در صورت ارائه، همه‌ی این موارد باید اعداد صحیحی از ثابت‌های متناظر ماژول :mod:`socket` باشند."
 
 msgid "*reuse_port* tells the kernel to allow this endpoint to be bound to the same port as other existing endpoints are bound to, so long as they all set this flag when being created. This option is not supported on Windows and some Unixes. If the :ref:`socket.SO_REUSEPORT <socket-unix-constants>` constant is not defined then this capability is unsupported."
@@ -581,9 +675,6 @@ msgstr "*reuse_port* به هسته می‌گوید که اجازه دهد این
 msgid "*keep_alive* set to ``True`` keeps connections active by enabling the periodic transmission of messages."
 msgstr "با تنظیم *keep_alive* روی ``True``، اتصال‌ها با فعال‌سازی ارسال دوره‌ای پیام‌ها فعال نگه داشته می‌شوند."
 
-msgid "Added the *keep_alive* parameter."
-msgstr "پارامتر *keep_alive* اضافه شد."
-
 msgid "*ssl_handshake_timeout* is (for a TLS server) the time in seconds to wait for the TLS handshake to complete before aborting the connection. ``60.0`` seconds if ``None`` (default)."
 msgstr "*ssl_handshake_timeout* (برای یک سرور TLS) مدت‌زمان انتظار به ثانیه برای کامل‌شدن دست‌دهی TLS پیش از قطع اتصال است. اگر ``None`` (پیش‌فرض) باشد، ``60.0`` ثانیه است."
 
@@ -596,7 +687,12 @@ msgstr "پارامتر *host* می‌تواند دنباله‌ای از رشت�
 msgid "Added *ssl_handshake_timeout* and *start_serving* parameters. The socket option :ref:`socket.TCP_NODELAY <socket-unix-constants>` is set by default for all TCP connections."
 msgstr "پارامترهای *ssl_handshake_timeout* و *start_serving* افزوده شدند. گزینه‌ی سوکت :ref:`socket.TCP_NODELAY <socket-unix-constants>` به‌طور پیش‌فرض برای تمام اتصالات TCP تنظیم می‌شود."
 
-msgid "The :func:`start_server` function is a higher-level alternative API that returns a pair of :class:`StreamReader` and :class:`StreamWriter` that can be used in an async/await code."
+msgid "Added the *keep_alive* parameter."
+msgstr "پارامتر *keep_alive* اضافه شد."
+
+#, fuzzy
+#| msgid "The :func:`start_server` function is a higher-level alternative API that returns a pair of :class:`StreamReader` and :class:`StreamWriter` that can be used in an async/await code."
+msgid "The :func:`start_server` function is a higher-level alternative API that calls a callback with a pair of :class:`StreamReader` and :class:`StreamWriter` for each client connection, which can be used in async/await code."
 msgstr "تابع :func:`start_server` یک API جایگزین سطح بالاتر است که یک جفت :class:`StreamReader` و :class:`StreamWriter` را برمی‌گرداند و می‌توان از آن‌ها در کد ناهمگام/await استفاده کرد."
 
 msgid "Similar to :meth:`loop.create_server` but works with the :py:const:`~socket.AF_UNIX` socket family."
@@ -1268,7 +1364,9 @@ msgstr "شیء Server از پایتون 3.7، یک مدیر زمینه ناهم�
 msgid "This class was exposed publicly as ``asyncio.Server`` in Python 3.9.11, 3.10.3 and 3.11."
 msgstr "این کلاس در پایتون 3.9.11، 3.10.3 و 3.11 به‌صورت عمومی با عنوان ``asyncio.Server`` در دسترس قرار گرفت."
 
-msgid "Stop serving: close listening sockets and set the :attr:`sockets` attribute to ``None``."
+#, fuzzy
+#| msgid "Stop serving: close listening sockets and set the :attr:`sockets` attribute to ``None``."
+msgid "Stop serving: close listening sockets, after which the :attr:`sockets` attribute is empty."
 msgstr "توقف سرویس‌دهی: سوکت‌های شنونده را ببندید و ویژگی :attr:`sockets` را روی ``None`` قرار دهید."
 
 msgid "The sockets that represent existing incoming client connections are left open."
@@ -1347,7 +1445,9 @@ msgstr "صبر کنید تا متد :meth:`close` کامل شود و تمام ا
 msgid "``wait_closed()`` now waits until the server is closed and all active connections have finished.  Previously, it returned immediately if the server was already closed, even if connections were still active."
 msgstr "``wait_closed()`` اکنون صبر می‌کند تا سرور بسته شود و تمام اتصال‌های فعال به پایان برسند. پیش از این، اگر سرور از قبل بسته شده بود، حتی اگر اتصال‌ها هنوز فعال بودند، بلافاصله بازمی‌گشت."
 
-msgid "List of socket-like objects, ``asyncio.trsock.TransportSocket``, which the server is listening on."
+#, fuzzy
+#| msgid "List of socket-like objects, ``asyncio.trsock.TransportSocket``, which the server is listening on."
+msgid "Tuple of socket-like objects, ``asyncio.trsock.TransportSocket``, which the server is listening on.  It is empty if the server is closed."
 msgstr "فهرستی از اشیاء شبه‌سوکت، ``asyncio.trsock.TransportSocket``، که سرور به آن‌ها گوش می‌دهد."
 
 msgid "Prior to Python 3.7 ``Server.sockets`` used to return an internal list of server sockets directly.  In 3.7 a copy of that list is returned."
@@ -1605,27 +1705,54 @@ msgstr "(این مثال ``signal`` فقط در یونیکس کار می‌کن�
 msgid "Register handlers for signals :const:`~signal.SIGINT` and :const:`~signal.SIGTERM` using the :meth:`loop.add_signal_handler` method::"
 msgstr "با استفاده از متد :meth:`loop.add_signal_handler`، هندلرهایی برای سیگنال‌های :const:`~signal.SIGINT` و :const:`~signal.SIGTERM` ثبت کنید::"
 
+#, fuzzy
+#| msgid ""
+#| "import asyncio\n"
+#| "import functools\n"
+#| "import os\n"
+#| "import signal\n"
+#| "\n"
+#| "def ask_exit(signame, loop):\n"
+#| "    print(\"got signal %s: exit\" % signame)\n"
+#| "    loop.stop()\n"
+#| "\n"
+#| "async def main():\n"
+#| "    loop = asyncio.get_running_loop()\n"
+#| "\n"
+#| "    for signame in {'SIGINT', 'SIGTERM'}:\n"
+#| "        loop.add_signal_handler(\n"
+#| "            getattr(signal, signame),\n"
+#| "            functools.partial(ask_exit, signame, loop))\n"
+#| "\n"
+#| "    await asyncio.sleep(3600)\n"
+#| "\n"
+#| "print(\"Event loop running for 1 hour, press Ctrl+C to interrupt.\")\n"
+#| "print(f\"pid {os.getpid()}: send SIGINT or SIGTERM to exit.\")\n"
+#| "\n"
+#| "asyncio.run(main())"
 msgid ""
 "import asyncio\n"
 "import functools\n"
 "import os\n"
 "import signal\n"
 "\n"
-"def ask_exit(signame, loop):\n"
-"    print(\"got signal %s: exit\" % signame)\n"
-"    loop.stop()\n"
+"def ask_exit(signame, stop):\n"
+"    print(f\"got signal {signame}: exit\")\n"
+"    stop.set()\n"
 "\n"
 "async def main():\n"
 "    loop = asyncio.get_running_loop()\n"
+"    stop = asyncio.Event()\n"
 "\n"
 "    for signame in {'SIGINT', 'SIGTERM'}:\n"
 "        loop.add_signal_handler(\n"
 "            getattr(signal, signame),\n"
-"            functools.partial(ask_exit, signame, loop))\n"
+"            functools.partial(ask_exit, signame, stop))\n"
 "\n"
-"    await asyncio.sleep(3600)\n"
+"    # Wait until one of the signals is received.\n"
+"    await stop.wait()\n"
 "\n"
-"print(\"Event loop running for 1 hour, press Ctrl+C to interrupt.\")\n"
+"print(\"Event loop running, press Ctrl+C to interrupt.\")\n"
 "print(f\"pid {os.getpid()}: send SIGINT or SIGTERM to exit.\")\n"
 "\n"
 "asyncio.run(main())"
@@ -1653,6 +1780,18 @@ msgstr ""
 "print(f\"pid {os.getpid()}: send SIGINT or SIGTERM to exit.\")\n"
 "\n"
 "asyncio.run(main())"
+
+#~ msgid "Raises a :exc:`RuntimeError` if there is no current event loop."
+#~ msgstr "اگر حلقه رویداد جاری وجود نداشته باشد، یک :exc:`RuntimeError` پرتاب می‌شود."
+
+#~ msgid "In Python 3.7 and earlier timeouts (relative *delay* or absolute *when*) should not exceed one day.  This has been fixed in Python 3.8."
+#~ msgstr "در پایتون 3.7 و نسخه‌های پیش از آن، مهلت‌های زمانی (*delay* نسبی یا *when* مطلق) نباید از یک روز بیشتر باشند. این مورد در پایتون 3.8 اصلاح شده است."
+
+#~ msgid "Happy Eyeballs Algorithm: Success with Dual-Stack Hosts. When a server's IPv4 path and protocol are working, but the server's IPv6 path and protocol are not working, a dual-stack client application experiences significant connection delay compared to an IPv4-only client.  This is undesirable because it causes the dual-stack client to have a worse user experience.  This document specifies requirements for algorithms that reduce this user-visible delay and provides an algorithm."
+#~ msgstr "الگوریتم Happy Eyeballs: موفقیت با میزبان‌های دو پشته‌ای. هنگامی که مسیر و پروتکل IPv4 یک سرور کار می‌کنند، اما مسیر و پروتکل IPv6 آن سرور کار نمی‌کنند، یک برنامه کلاینت دو پشته‌ای در مقایسه با یک کلاینت فقط IPv4 با تأخیر قابل‌توجهی در اتصال مواجه می‌شود. این وضعیت نامطلوب است، زیرا باعث می‌شود کلاینت دو پشته‌ای تجربه کاربری بدتری داشته باشد. این سند الزامات الگوریتم‌هایی را که این تأخیر قابل‌مشاهده برای کاربر را کاهش می‌دهند، مشخص می‌کند و یک الگوریتم ارائه می‌دهد."
+
+#~ msgid "For more information: https://datatracker.ietf.org/doc/html/rfc6555"
+#~ msgstr "برای اطلاعات بیشتر: https://datatracker.ietf.org/doc/html/rfc6555"
 
 #~ msgid "the exception."
 #~ msgstr "استثنا."

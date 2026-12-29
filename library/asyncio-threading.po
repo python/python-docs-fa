@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 04:13+0000\n"
+"POT-Creation-Date: 2026-12-29 04:20+0000\n"
 "PO-Revision-Date: 2026-09-15 12:28+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: none\n"
@@ -20,19 +20,28 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-msgid "asyncio and free-threaded Python"
-msgstr "asyncio و پایتون نخ‌آزاد"
+#, fuzzy
+#| msgid "Using asyncio with threads"
+msgid "asyncio and threads"
+msgstr "استفاده از asyncio با نخ‌ها"
 
-msgid "asyncio uses an event loop as a scheduler to enable highly efficient concurrency by switching between tasks to allow non-blocking I/O operations. This results in better performance for :term:`I/O-bound` use cases. It also allows off-loading :term:`CPU-bound` work to a thread or process pool, but that is still limited by the :term:`global interpreter lock` in CPython."
+#, fuzzy
+#| msgid "asyncio uses an event loop as a scheduler to enable highly efficient concurrency by switching between tasks to allow non-blocking I/O operations. This results in better performance for :term:`I/O-bound` use cases. It also allows off-loading :term:`CPU-bound` work to a thread or process pool, but that is still limited by the :term:`global interpreter lock` in CPython."
+msgid "asyncio uses an event loop as a scheduler to enable highly efficient concurrency by switching between tasks to allow non-blocking I/O operations. This results in better performance for :term:`I/O-bound` use cases."
 msgstr "asyncio از یک حلقه رویداد به‌عنوان زمان‌بند استفاده می‌کند تا با جابه‌جایی بین وظایف و امکان‌پذیر ساختن عملیات ورودی/خروجی غیرمسدودکننده، هم‌روندی بسیار کارآمدی را فراهم کند. این امر باعث عملکرد بهتر در موارد استفاده‌ی :term:`محدود به ورودی/خروجی I/O-bound <I/O-bound>` می‌شود. همچنین امکان واگذاری کارهای :term:`محدود به CPU CPU-bound <CPU-bound>` به یک استخر نخ یا فرایند را فراهم می‌کند، اما این کار در CPython همچنان محدود به :term:`قفل مفسر سراسری global interpreter lock <global interpreter lock>` است."
 
-msgid "However, in :ref:`free-threaded Python <freethreading-python-howto>`, the GIL is disabled and Python can run true multi-threaded code. This means that asyncio can now take advantage of multiple CPU cores without the limitations imposed by the GIL."
-msgstr "با این حال، در :ref:`free-threaded Python <freethreading-python-howto>`، GIL غیرفعال است و پایتون می‌تواند کد چندنخی واقعی را اجرا کند. این بدان معناست که asyncio اکنون می‌تواند از چندین هسته CPU بدون محدودیت‌های اعمال‌شده توسط GIL بهره ببرد."
+msgid "An event loop runs in a single thread, but asyncio can be combined with threads: blocking or :term:`CPU-bound` work can be off-loaded to a thread (see :ref:`asyncio-handle-blocking`), and each thread can run its own event loop. This guide describes how to use asyncio together with threads safely."
+msgstr ""
+
+msgid "With the :term:`global interpreter lock`, only one thread executes Python code at a time, so threads help with blocking calls but not with CPU-bound Python code. In :ref:`free-threaded Python <freethreading-python-howto>`, the GIL is disabled and asyncio can take advantage of multiple CPU cores."
+msgstr ""
 
 msgid "Since Python 3.14, asyncio has first-class support for free-threaded Python, and the implementation of asyncio is safe to use in a multi-threaded environment."
 msgstr "از پایتون ۳.۱۴، asyncio پشتیبانی درجه‌یک از پایتون نخ‌آزاد دارد و پیاده‌سازی asyncio برای استفاده در محیط چندنخی ایمن است."
 
-msgid "A single event loop on one core can handle many connections concurrently, but the Python code that runs to handle each one still executes serially. Once requests involve a non-trivial amount of per-request computation, that handling becomes the bottleneck, and a single core can no longer keep up. Combining asyncio with threads is most useful here: by running an event loop per thread, the handling of different requests can run in parallel across multiple CPU cores. It is also useful when you need to run blocking or CPU-bound code from an asyncio application."
+#, fuzzy
+#| msgid "A single event loop on one core can handle many connections concurrently, but the Python code that runs to handle each one still executes serially. Once requests involve a non-trivial amount of per-request computation, that handling becomes the bottleneck, and a single core can no longer keep up. Combining asyncio with threads is most useful here: by running an event loop per thread, the handling of different requests can run in parallel across multiple CPU cores. It is also useful when you need to run blocking or CPU-bound code from an asyncio application."
+msgid "A single event loop on one core can handle many connections concurrently, but the Python code that runs to handle each one still executes serially. Once requests involve a non-trivial amount of per-request computation, that handling becomes the bottleneck, and a single core can no longer keep up. Combining asyncio with threads is most useful here: by running an event loop per thread, the handling of different requests can run in parallel across multiple CPU cores in the free-threaded build. It is also useful when you need to run blocking or CPU-bound code from an asyncio application."
 msgstr "یک حلقه رویداد واحد روی یک هسته می‌تواند اتصال‌های زیادی را به‌طور همروند مدیریت کند، اما کد پایتونی که برای مدیریت هر یک اجرا می‌شود همچنان به‌صورت متوالی اجرا می‌شود. هنگامی که درخواست‌ها شامل مقدار قابل‌توجهی محاسبه به‌ازای هر درخواست شوند، مدیریت آن‌ها به گلوگاه تبدیل می‌شود و یک هسته دیگر نمی‌تواند پاسخگو باشد. ترکیب asyncio با نخ‌ها در اینجا بیشترین کاربرد را دارد: با اجرای یک حلقه رویداد به‌ازای هر نخ، مدیریت درخواست‌های مختلف می‌تواند به‌صورت موازی روی چندین هسته CPU اجرا شود. همچنین زمانی که نیاز دارید کد مسدودکننده یا محدود به CPU را از یک برنامه asyncio اجرا کنید، مفید است."
 
 msgid "`Scaling asyncio on Free-Threaded Python <https://labs.quansight.org/blog/scaling-asyncio-on-free-threaded-python>`__, a blog post by Kumar Aditya which explains the internal changes that make asyncio safe and efficient under free-threaded Python, together with benchmarks of the resulting improvements."
@@ -41,10 +50,12 @@ msgstr "`Scaling asyncio on Free-Threaded Python <https://labs.quansight.org/blo
 msgid "Thread safety considerations"
 msgstr "ملاحظات ایمنی نخ‌ها"
 
-msgid "While asyncio is designed to be thread-safe in a free-threaded Python environment, there are still some considerations to keep in mind when using asyncio with threads:"
-msgstr "هرچند asyncio به‌گونه‌ای طراحی شده است که در یک محیط پایتون نخ‌آزاد (free-threaded) امن از نظر نخ‌ها (thread-safe) باشد، اما همچنان هنگام استفاده از asyncio با نخ‌ها ملاحظاتی وجود دارد که باید آن‌ها را در نظر داشته باشید:"
+msgid "The following considerations apply when using asyncio with threads, on both the default and the free-threaded build:"
+msgstr ""
 
-msgid "**Event loop**: Each thread should have its own event loop which should not be shared across threads. This ensures that the event loop can manage its own tasks and callbacks without interference from other threads."
+#, fuzzy
+#| msgid "**Event loop**: Each thread should have its own event loop which should not be shared across threads. This ensures that the event loop can manage its own tasks and callbacks without interference from other threads."
+msgid "**Event loop**: Each thread should have its own event loop which should not be shared across threads. This ensures that the event loop can manage its own tasks and callbacks without interference from other threads. For example, creating a task with :meth:`loop.create_task` in one thread and then running the loop in another thread is not supported."
 msgstr "**حلقه رویداد**: هر نخ باید حلقه رویداد مخصوص به خود را داشته باشد که نباید بین نخ‌ها به اشتراک گذاشته شود. این امر تضمین می‌کند که حلقه رویداد می‌تواند وظایف و کال‌بک‌های خود را بدون تداخل از سوی نخ‌های دیگر مدیریت کند."
 
 msgid "**Task management**: Tasks and futures created in one thread should not be awaited or manipulated from another thread."
@@ -56,10 +67,12 @@ msgstr "**APIهای ایمن برای نخ**: هنگام تعامل با asyncio
 msgid "**Synchronization**: The synchronization primitives provided by asyncio (like :class:`asyncio.Lock` and :class:`asyncio.Event`) are not designed to be used across threads. If you need to synchronize between threads, you should use the synchronization primitives from the :mod:`threading` module instead."
 msgstr "**همگام‌سازی**: ابزارهای همگام‌سازی ارائه‌شده توسط asyncio (مانند :class:`asyncio.Lock` و :class:`asyncio.Event`) برای استفاده در میان نخ‌ها طراحی نشده‌اند. اگر نیاز به همگام‌سازی بین نخ‌ها دارید، باید به‌جای آن از ابزارهای همگام‌سازی ماژول :mod:`threading` استفاده کنید."
 
-msgid "Using asyncio with threads"
-msgstr "استفاده از asyncio با نخ‌ها"
+msgid "Running an event loop per thread"
+msgstr ""
 
-msgid "asyncio supports running one event loop per thread, which allows you to take advantage of multiple CPU cores in a free-threaded Python environment. Each thread can run its own event loop, and tasks can be scheduled on those loops independently."
+#, fuzzy
+#| msgid "asyncio supports running one event loop per thread, which allows you to take advantage of multiple CPU cores in a free-threaded Python environment. Each thread can run its own event loop, and tasks can be scheduled on those loops independently."
+msgid "asyncio supports running one event loop per thread. In a free-threaded Python environment this allows you to take advantage of multiple CPU cores. Each thread can run its own event loop, and tasks can be scheduled on those loops independently."
 msgstr "asyncio از اجرای یک حلقه رویداد به ازای هر نخ پشتیبانی می‌کند، که به شما امکان می‌دهد در یک محیط پایتون نخ‌آزادی از چندین هسته CPU بهره ببرید. هر نخ می‌تواند حلقه رویداد خود را اجرا کند، و وظایف می‌توانند به‌طور مستقل روی آن حلقه‌ها زمان‌بندی شوند."
 
 msgid "Here's an example of how to use asyncio with threads::"
@@ -112,9 +125,42 @@ msgstr "در این مثال، هر نخ حلقه رویداد خود را با 
 msgid "Producer/consumer across threads"
 msgstr "تولیدکننده/مصرف‌کننده بین نخ‌ها"
 
-msgid "When a regular (non-asyncio) thread needs to hand work to an asyncio event loop running in another thread, use a thread-safe primitive such as :class:`queue.Queue` rather than :class:`asyncio.Queue`, which is only safe within a single event loop.::"
+#, fuzzy
+#| msgid "When a regular (non-asyncio) thread needs to hand work to an asyncio event loop running in another thread, use a thread-safe primitive such as :class:`queue.Queue` rather than :class:`asyncio.Queue`, which is only safe within a single event loop.::"
+msgid "When a regular (non-asyncio) thread needs to hand work to an asyncio event loop running in another thread, use a thread-safe primitive such as :class:`queue.Queue` rather than :class:`asyncio.Queue`, which is only safe within a single event loop::"
 msgstr "هنگامی که یک نخ معمولی (غیر asyncio) نیاز دارد کاری را به یک حلقه‌ی رویداد asyncio که در نخ دیگری اجرا می‌شود بسپارد، از یک سازوکار اولیه‌ی ایمن برای نخ مانند :class:`queue.Queue` استفاده کنید، نه از :class:`asyncio.Queue`، که فقط درون یک حلقه‌ی رویداد واحد ایمن است.::"
 
+#, fuzzy
+#| msgid ""
+#| "import asyncio\n"
+#| "import queue\n"
+#| "import threading\n"
+#| "\n"
+#| "def producer(q: queue.Queue[int]) -> None:\n"
+#| "    for i in range(5):\n"
+#| "        print(f\"Producing {i}\")\n"
+#| "        q.put(i)\n"
+#| "    q.shutdown()\n"
+#| "\n"
+#| "async def consumer(q: queue.Queue[int]) -> None:\n"
+#| "    while True:\n"
+#| "        try:\n"
+#| "            item = q.get_nowait()\n"
+#| "        except queue.Empty:\n"
+#| "            await asyncio.sleep(0.1)\n"
+#| "            continue\n"
+#| "        except queue.ShutDown:\n"
+#| "            break\n"
+#| "        print(f\"Consumed {item}\")\n"
+#| "        await asyncio.sleep(item)\n"
+#| "\n"
+#| "q: queue.Queue[int] = queue.Queue()\n"
+#| "consumer_thread = threading.Thread(\n"
+#| "    target=lambda: asyncio.run(consumer(q))\n"
+#| ")\n"
+#| "consumer_thread.start()\n"
+#| "producer(q)\n"
+#| "consumer_thread.join()"
 msgid ""
 "import asyncio\n"
 "import queue\n"
@@ -129,10 +175,7 @@ msgid ""
 "async def consumer(q: queue.Queue[int]) -> None:\n"
 "    while True:\n"
 "        try:\n"
-"            item = q.get_nowait()\n"
-"        except queue.Empty:\n"
-"            await asyncio.sleep(0.1)\n"
-"            continue\n"
+"            item = await asyncio.to_thread(q.get)\n"
 "        except queue.ShutDown:\n"
 "            break\n"
 "        print(f\"Consumed {item}\")\n"
@@ -176,5 +219,16 @@ msgstr ""
 "producer(q)\n"
 "consumer_thread.join()"
 
-msgid "The producer runs on the main thread while the consumer runs inside an event loop on its own thread, yet they communicate safely through ``queue.Queue``. When the queue is empty the consumer sleeps briefly and tries again. When the producer is done it calls :meth:`~queue.Queue.shutdown`, which causes subsequent :meth:`~queue.Queue.get_nowait` calls to raise :exc:`queue.ShutDown` so the consumer can exit cleanly."
+#, fuzzy
+#| msgid "The producer runs on the main thread while the consumer runs inside an event loop on its own thread, yet they communicate safely through ``queue.Queue``. When the queue is empty the consumer sleeps briefly and tries again. When the producer is done it calls :meth:`~queue.Queue.shutdown`, which causes subsequent :meth:`~queue.Queue.get_nowait` calls to raise :exc:`queue.ShutDown` so the consumer can exit cleanly."
+msgid "The producer runs on the main thread while the consumer runs inside an event loop on its own thread, yet they communicate safely through ``queue.Queue``. Since :meth:`~queue.Queue.get` blocks while the queue is empty, the consumer calls it with :func:`asyncio.to_thread` so that the event loop is not blocked while waiting for an item. When the producer is done it calls :meth:`~queue.Queue.shutdown`, which causes :meth:`~queue.Queue.get` to raise :exc:`queue.ShutDown` once the queue is empty so the consumer can exit cleanly."
 msgstr "تولیدکننده روی نخ اصلی اجرا می‌شود، در حالی که مصرف‌کننده درون یک حلقه رویداد روی نخ اختصاصی خود اجرا می‌شود، با این حال آن‌ها به‌صورت امن از طریق ``queue.Queue`` با یکدیگر ارتباط برقرار می‌کنند. وقتی صف خالی است، مصرف‌کننده برای مدت کوتاهی متوقف میشود و دوباره تلاش می‌کند. هنگامی که تولیدکننده کارش را تمام کرد، :meth:`~queue.Queue.shutdown` را فراخوانی می‌کند، که باعث می‌شود فراخوانی‌های بعدی :meth:`~queue.Queue.get_nowait` استثنا :exc:`queue.ShutDown` را پرتاب کنند تا مصرف‌کننده بتواند به‌صورت تمیز خارج شود."
+
+#~ msgid "asyncio and free-threaded Python"
+#~ msgstr "asyncio و پایتون نخ‌آزاد"
+
+#~ msgid "However, in :ref:`free-threaded Python <freethreading-python-howto>`, the GIL is disabled and Python can run true multi-threaded code. This means that asyncio can now take advantage of multiple CPU cores without the limitations imposed by the GIL."
+#~ msgstr "با این حال، در :ref:`free-threaded Python <freethreading-python-howto>`، GIL غیرفعال است و پایتون می‌تواند کد چندنخی واقعی را اجرا کند. این بدان معناست که asyncio اکنون می‌تواند از چندین هسته CPU بدون محدودیت‌های اعمال‌شده توسط GIL بهره ببرد."
+
+#~ msgid "While asyncio is designed to be thread-safe in a free-threaded Python environment, there are still some considerations to keep in mind when using asyncio with threads:"
+#~ msgstr "هرچند asyncio به‌گونه‌ای طراحی شده است که در یک محیط پایتون نخ‌آزاد (free-threaded) امن از نظر نخ‌ها (thread-safe) باشد، اما همچنان هنگام استفاده از asyncio با نخ‌ها ملاحظاتی وجود دارد که باید آن‌ها را در نظر داشته باشید:"

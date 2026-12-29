@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 04:13+0000\n"
+"POT-Creation-Date: 2026-12-29 04:20+0000\n"
 "PO-Revision-Date: 2026-09-15 13:25+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: none\n"
@@ -113,25 +113,35 @@ msgstr "گراف فراخوانی ناهمگام برای وظیفه جاری ی
 msgid "The function receives an optional *future* argument. If not passed, the current running task will be used. If there's no current task in the running event loop, the function returns ``None``. If *future* is ``None`` and there's no running event loop, the function raises :exc:`RuntimeError`."
 msgstr "این تابع یک آرگومان اختیاری *future* دریافت می‌کند. اگر ارسال نشود، از وظیفه‌ی در حال اجرای فعلی استفاده می‌شود. اگر هیچ وظیفه‌ی جاری‌ای در حلقه‌ی رویدادِ در حال اجرا وجود نداشته باشد، تابع ``None`` را برمی‌گرداند. اگر *future* برابر ``None`` باشد و هیچ حلقه‌ی رویداد در حال اجرایی وجود نداشته باشد، تابع :exc:`RuntimeError` را برمی‌افزاید."
 
-msgid "Returns a ``FutureCallGraph`` data class object:"
+#, fuzzy
+#| msgid "Returns a ``FutureCallGraph`` data class object:"
+msgid "Returns a :class:`FutureCallGraph` object."
 msgstr "یک شیء از دیتاکلاس ``FutureCallGraph`` برمی‌گرداند:"
 
-msgid "``FutureCallGraph(future, call_stack, awaited_by)``"
-msgstr "``FutureCallGraph(future, call_stack, awaited_by)``"
+msgid "A frozen data class holding the async call graph of a future, as returned by :func:`capture_call_graph`."
+msgstr ""
 
-msgid "Where *future* is a reference to a :class:`Future` or a :class:`Task` (or their subclasses.)"
+#, fuzzy
+#| msgid "Where *future* is a reference to a :class:`Future` or a :class:`Task` (or their subclasses.)"
+msgid "A reference to a :class:`Future` or a :class:`Task` (or their subclasses.)"
 msgstr "که در آن *future* ارجاعی به یک :class:`Future` یا :class:`Task` (یا زیرکلاس‌های آن‌ها) است."
 
-msgid "``call_stack`` is a tuple of ``FrameCallGraphEntry`` objects."
+#, fuzzy
+#| msgid "``call_stack`` is a tuple of ``FrameCallGraphEntry`` objects."
+msgid "A tuple of :class:`FrameCallGraphEntry` objects."
 msgstr "``call_stack`` یک تاپل از اشیای ``FrameCallGraphEntry`` است."
 
-msgid "``awaited_by`` is a tuple of ``FutureCallGraph`` objects."
+#, fuzzy
+#| msgid "``awaited_by`` is a tuple of ``FutureCallGraph`` objects."
+msgid "A tuple of :class:`FutureCallGraph` objects."
 msgstr "``awaited_by`` تاپلی از اشیای ``FutureCallGraph`` است."
 
-msgid "``FrameCallGraphEntry(frame)``"
-msgstr "``FrameCallGraphEntry(frame)``"
+msgid "A frozen data class holding an entry of the call stack."
+msgstr ""
 
-msgid "Where *frame* is a frame object of a regular Python function in the call stack."
+#, fuzzy
+#| msgid "Where *frame* is a frame object of a regular Python function in the call stack."
+msgid "A frame object of a regular Python function in the call stack."
 msgstr "که در آن *frame* یک شیء فریم از یک تابع معمولی پایتون در پشته فراخوانی است."
 
 msgid "Low level utility functions"
@@ -151,3 +161,9 @@ msgstr "فراخوانی ``future_add_to_awaited_by()`` باید در نهایت
 
 msgid "Record that *future* is no longer awaited on by *waiter*."
 msgstr "ثبت کنید که *future* دیگر توسط *waiter* await نمی‌شود."
+
+#~ msgid "``FutureCallGraph(future, call_stack, awaited_by)``"
+#~ msgstr "``FutureCallGraph(future, call_stack, awaited_by)``"
+
+#~ msgid "``FrameCallGraphEntry(frame)``"
+#~ msgstr "``FrameCallGraphEntry(frame)``"

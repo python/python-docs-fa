@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 04:10+0000\n"
+"POT-Creation-Date: 2026-12-29 04:20+0000\n"
 "PO-Revision-Date: 2026-10-06 20:43+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -822,7 +822,9 @@ msgstr "اگر *return_exceptions* نادرست باشد، لغو gather() پس 
 msgid "If the *gather* itself is cancelled, the cancellation is propagated regardless of *return_exceptions*."
 msgstr "اگر خود *gather* لغو شود، لغو صرف‌نظر از *return_exceptions* انتشار می‌یابد."
 
-msgid "Deprecation warning is emitted if no positional arguments are provided or not all positional arguments are Future-like objects and there is no running event loop."
+#, fuzzy
+#| msgid "Deprecation warning is emitted if no positional arguments are provided or not all positional arguments are Future-like objects and there is no running event loop."
+msgid "Raises :exc:`RuntimeError` if no positional arguments are provided or not all positional arguments are Future-like objects and there is no current event loop."
 msgstr "در صورتی که هیچ آرگومان جایگاهی ارائه نشده باشد یا همه‌ی آرگومان‌های جایگاهی اشیای Future-مانند نباشند و هیچ حلقه‌ی رویدادی در حال اجرا وجود نداشته باشد، هشدار از رده خارج شدن نشان داده می‌شود."
 
 msgid "Eager task factory"
@@ -880,14 +882,24 @@ msgstr "*به جز* اینکه اگر هم‌روال حاوی آن لغو شو�
 msgid "If ``something()`` is cancelled by other means (i.e. from within itself) that would also cancel ``shield()``."
 msgstr "اگر ``something()`` به روش‌های دیگر لغو شود (یعنی از درون خودش)، این موضوع ``shield()`` را نیز لغو می‌کند."
 
-msgid "If it is desired to completely ignore cancellation (not recommended) the ``shield()`` function should be combined with a try/except clause, as follows::"
+#, fuzzy
+#| msgid "If it is desired to completely ignore cancellation (not recommended) the ``shield()`` function should be combined with a try/except clause, as follows::"
+msgid "If it is desired to completely ignore cancellation (not recommended) the ``shield()`` function should be combined with a try/except clause and a call to :meth:`Task.uncancel`, as follows::"
 msgstr "اگر مطلوب باشد که لغو (cancellation) به‌طور کامل نادیده گرفته شود (توصیه نمی‌شود)، باید تابع ``shield()`` را با یک بند try/except ترکیب کرد، به‌صورت زیر::"
 
+#, fuzzy
+#| msgid ""
+#| "task = asyncio.create_task(something())\n"
+#| "try:\n"
+#| "    res = await shield(task)\n"
+#| "except CancelledError:\n"
+#| "    res = None"
 msgid ""
 "task = asyncio.create_task(something())\n"
 "try:\n"
 "    res = await shield(task)\n"
 "except CancelledError:\n"
+"    asyncio.current_task().uncancel()\n"
 "    res = None"
 msgstr ""
 "task = asyncio.create_task(something())\n"
@@ -896,10 +908,15 @@ msgstr ""
 "except CancelledError:\n"
 "    res = None"
 
+msgid "See :ref:`asyncio-cancellation` for why suppressing cancellation is discouraged."
+msgstr ""
+
 msgid "Save a reference to tasks passed to this function, to avoid a task disappearing mid-execution. The event loop only keeps weak references to tasks. A task that isn't referenced elsewhere may get garbage collected at any time, even before it's done."
 msgstr "برای جلوگیری از ناپدید شدن یک وظیفه در میانه‌ی اجرا، ارجاعی به وظایف داده‌شده به این تابع ذخیره کنید. حلقه‌ی رویداد فقط ارجاع‌های ضعیف به وظایف را نگه می‌دارد. وظیفهی که در جای دیگری به آن ارجاع داده نشده است، ممکن است در هر زمانی، حتی پیش از آنکه به پایان برسد، زباله‌روبی شود."
 
-msgid "Deprecation warning is emitted if *aw* is not Future-like object and there is no running event loop."
+#, fuzzy
+#| msgid "Deprecation warning is emitted if *aw* is not Future-like object and there is no running event loop."
+msgid "Raises :exc:`RuntimeError` if *aw* is not a Future-like object and there is no current event loop."
 msgstr "اگر *aw* یک شیء شبیه Future نباشد و حلقه رویدادی در حال اجرا وجود نداشته باشد، هشدار از رده خارج شدن نشان داده می‌شود."
 
 msgid "Timeouts"
@@ -1224,8 +1241,8 @@ msgstr "اگر مهلت زمانی پیش از آنکه همه‌ی awaitableه�
 msgid "``as_completed()`` does not cancel the tasks running the supplied awaitables: if a timeout occurs or the iteration is cancelled, the remaining tasks continue to run."
 msgstr "``as_completed()`` وظایف در حال اجرای awaitableهای ارائه‌شده را لغو نمی‌کند: اگر مهلت به پایان برسد یا پیمایش لغو شود، وظایف باقی‌مانده به اجرا ادامه می‌دهند."
 
-msgid "Deprecation warning is emitted if not all awaitable objects in the *aws* iterable are Future-like objects and there is no running event loop."
-msgstr "اگر تمام اشیای awaitable در پیمایش‌پذیر *aws* اشیای شبه-Future نباشند و حلقه رویدادی در حال اجرا وجود نداشته باشد، هشدار از رده خارج شدن نشان داده می‌شود."
+msgid "Raises :exc:`RuntimeError` if there is no current event loop."
+msgstr ""
 
 msgid "The result can now be used as either an :term:`asynchronous iterator` or as a plain :term:`iterator` (previously it was only a plain iterator)."
 msgstr "نتیجه اکنون می‌تواند هم به‌عنوان یک :term:`پیمایش‌گر ناهمگام <asynchronous iterator>` و هم به‌عنوان یک :term:`پیمایش‌گر <iterator>` ساده استفاده شود (پیش‌تر فقط یک پیمایش‌گر ساده بود)."
@@ -1509,7 +1526,9 @@ msgstr "وظایف نسبت به نوع برگشتی هم‌روال‌های د
 msgid "Added support for the :mod:`contextvars` module."
 msgstr "پشتیبانی از ماژول :mod:`contextvars` افزوده شد."
 
-msgid "Deprecation warning is emitted if *loop* is not specified and there is no running event loop."
+#, fuzzy
+#| msgid "Deprecation warning is emitted if *loop* is not specified and there is no running event loop."
+msgid "Raises :exc:`RuntimeError` if *loop* is not specified and there is no current event loop."
 msgstr "اگر *loop* مشخص نشده باشد و هیچ حلقه رویدادی در حال اجرا وجود نداشته باشد، هشدار منسوخ‌شدن نشان داده می‌شود."
 
 msgid "Added the *eager_start* parameter."
@@ -1768,6 +1787,9 @@ msgstr "توجه داشته باشید که اگر این عدد بزرگ‌تر
 
 msgid "This method is mostly used by asyncio's internals.  In end-user code, it can be used to check whether the current task is being cancelled after catching :exc:`CancelledError` raised by awaiting on another task, see :ref:`asyncio-cancellation`.  See :meth:`uncancel` for more details."
 msgstr ""
+
+#~ msgid "Deprecation warning is emitted if not all awaitable objects in the *aws* iterable are Future-like objects and there is no running event loop."
+#~ msgstr "اگر تمام اشیای awaitable در پیمایش‌پذیر *aws* اشیای شبه-Future نباشند و حلقه رویدادی در حال اجرا وجود نداشته باشد، هشدار از رده خارج شدن نشان داده می‌شود."
 
 #~ msgid "Tasks can easily and safely be cancelled. When a task is cancelled, :exc:`asyncio.CancelledError` will be raised in the task at the next opportunity."
 #~ msgstr "وظایف را می‌توان به‌آسانی و به‌صورت امن لغو کرد. هنگامی که یک وظیفه لغو می‌شود، :exc:`asyncio.CancelledError` در اولین فرصت در آن وظیفه پرتاب خواهد شد."

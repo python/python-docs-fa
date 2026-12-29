@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 04:11+0000\n"
+"POT-Creation-Date: 2026-12-29 04:20+0000\n"
 "PO-Revision-Date: 2026-09-13 15:47+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -971,8 +971,14 @@ msgstr "در ویندوز، نمی‌توان از شیء شبه‌پرونده 
 msgid "Receive data from the socket.  The return value is a bytes object representing the data received.  The maximum amount of data to be received at once is specified by *bufsize*. A returned empty bytes object indicates that the client has disconnected. See the Unix manual page :manpage:`recv(2)` for the meaning of the optional argument *flags*; it defaults to zero."
 msgstr "داده‌ها را از سوکت دریافت می‌کند. مقدار بازگشتی یک شیء bytes است که داده‌های دریافت‌شده را نشان می‌دهد. حداکثر مقدار داده‌ای که یکجا دریافت می‌شود، با *bufsize* مشخص می‌شود. بازگشت یک شیء bytes خالی نشان می‌دهد که کلاینت قطع شده است. برای معنای آرگومان اختیاری *flags*، صفحه راهنمای Unix :manpage:`recv(2)` را ببینید؛ مقدار پیش‌فرض آن صفر است."
 
+msgid "If the :data:`!socket.MSG_TRUNC` flag is used and the datagram is larger than *bufsize*, the returned data is truncated to *bufsize* bytes. Use :meth:`recv_into` to get the real datagram length."
+msgstr ""
+
 msgid "Receive data from the socket.  The return value is a pair ``(bytes, address)`` where *bytes* is a bytes object representing the data received and *address* is the address of the socket sending the data.  See the Unix manual page :manpage:`recv(2)` for the meaning of the optional argument *flags*; it defaults to zero. The format of *address* depends on the address family --- see :ref:`socket-addresses`."
 msgstr "داده‌ها را از سوکت دریافت می‌کند. مقدار بازگشتی یک جفت ``(bytes, address)`` است که در آن *bytes* یک شیء bytes است که داده‌های دریافتی را نشان می‌دهد و *address* نشانی سوکت ارسال‌کننده‌ی داده‌ها است. برای معنای آرگومان اختیاری *flags*، صفحه‌ی راهنمای Unix :manpage:`recv(2)` را ببینید؛ مقدار پیش‌فرض آن ۰ است. قالب *address* به خانواده‌ی نشانی بستگی دارد --- :ref:`socket-addresses` را ببینید."
+
+msgid "If the :data:`!socket.MSG_TRUNC` flag is used and the datagram is larger than *bufsize*, the returned data is truncated to *bufsize* bytes. Use :meth:`recvfrom_into` to get the real datagram length."
+msgstr ""
 
 msgid "For multicast IPv6 address, first item of *address* does not contain ``%scope_id`` part anymore. In order to get full IPv6 address use :func:`getnameinfo`."
 msgstr "برای نشانی چندپخشی IPv6، اولین آیتم *address* دیگر شامل بخش ``%scope_id`` نمی‌شود. برای دریافت نشانی کامل IPv6 از :func:`getnameinfo` استفاده کنید."
@@ -982,6 +988,9 @@ msgstr "داده‌های عادی (تا *bufsize* بایت) و داده‌ها�
 
 msgid "The return value is a 4-tuple: ``(data, ancdata, msg_flags, address)``.  The *data* item is a :class:`bytes` object holding the non-ancillary data received.  The *ancdata* item is a list of zero or more tuples ``(cmsg_level, cmsg_type, cmsg_data)`` representing the ancillary data (control messages) received: *cmsg_level* and *cmsg_type* are integers specifying the protocol level and protocol-specific type respectively, and *cmsg_data* is a :class:`bytes` object holding the associated data.  The *msg_flags* item is the bitwise OR of various flags indicating conditions on the received message; see your system documentation for details. If the receiving socket is unconnected, *address* is the address of the sending socket, if available; otherwise, its value is unspecified."
 msgstr "مقدار بازگشتی یک تاپل ۴تایی است: ``(data, ancdata, msg_flags, address)``. آیتم *data* یک شیء :class:`bytes` حاوی داده‌های غیرجانبی دریافت‌شده است. آیتم *ancdata* فهرستی از صفر یا چند تاپل ``(cmsg_level, cmsg_type, cmsg_data)`` است که داده‌های جانبی (پیام‌های کنترلی) دریافت‌شده را نشان می‌دهد: *cmsg_level* و *cmsg_type* اعداد صحیحی هستند که به ترتیب سطح پروتکل و نوع مختص پروتکل را مشخص می‌کنند، و *cmsg_data* یک شیء :class:`bytes` حاوی داده مرتبط است. آیتم *msg_flags* حاصل یای بیتی (bitwise OR) پرچم‌های مختلفی است که شرایط پیام دریافتی را نشان می‌دهند؛ برای جزئیات، مستندات سیستم خود را ببینید. اگر سوکت دریافت‌کننده متصل نباشد، *address* نشانی سوکت فرستنده است، در صورتی که در دسترس باشد؛ در غیر این صورت، مقدار آن نامشخص است."
+
+msgid "If the :data:`!socket.MSG_TRUNC` flag is used and the datagram is larger than *bufsize*, the returned data is truncated to *bufsize* bytes. Use :meth:`recvmsg_into` to get the real datagram length."
+msgstr ""
 
 msgid "On some systems, :meth:`sendmsg` and :meth:`recvmsg` can be used to pass file descriptors between processes over an :const:`AF_UNIX` socket.  When this facility is used (it is often restricted to :const:`SOCK_STREAM` sockets), :meth:`recvmsg` will return, in its ancillary data, items of the form ``(socket.SOL_SOCKET, socket.SCM_RIGHTS, fds)``, where *fds* is a :class:`bytes` object representing the new file descriptors as a binary array of the native C :c:expr:`int` type.  If :meth:`recvmsg` raises an exception after the system call returns, it will first attempt to close any file descriptors received via this mechanism."
 msgstr "در برخی از سیستم‌ها، می‌توان از :meth:`sendmsg` و :meth:`recvmsg` برای انتقال توصیف‌گرهای پرونده بین فرآیندها از طریق یک سوکت :const:`AF_UNIX` استفاده کرد. هنگامی که از این قابلیت استفاده شود (که اغلب به سوکت‌های :const:`SOCK_STREAM` محدود است)، :meth:`recvmsg` در داده‌های جانبی خود، آیتم‌هایی را به شکل ``(socket.SOL_SOCKET, socket.SCM_RIGHTS, fds)`` برمی‌گرداند، که در آن *fds* یک شیء :class:`bytes` است که توصیف‌گرهای پرونده جدید را به‌صورت یک آرایه دودویی از نوع بومی :c:expr:`int` در C نشان می‌دهد. اگر :meth:`recvmsg` پس از بازگشت فراخوانی سیستم، استثنایی پرتاب کند، ابتدا تلاش می‌کند هر توصیف‌گر پرونده دریافت‌شده از طریق این سازوکار را ببندد."

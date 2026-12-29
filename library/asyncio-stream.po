@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:13+0000\n"
+"POT-Creation-Date: 2026-12-29 04:20+0000\n"
 "PO-Revision-Date: 2026-09-14 12:05+0330\n"
 "Last-Translator: Sepehr Rasouli <sepehrrasouli06@gmail.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -202,6 +202,9 @@ msgstr "اگر EOF دریافت شود و ``\\n`` یافت نشود، متد د�
 msgid "If EOF is received and the internal buffer is empty, return an empty ``bytes`` object."
 msgstr "در صورتی که EOF دریافت شود و بافر داخلی خالی باشد، یک شیء ``bytes`` خالی برمی‌گرداند."
 
+msgid "If the line is longer than the configured stream limit, a :exc:`ValueError` is raised.  In that case the line is removed from the internal buffer, or the whole buffer is cleared if ``\\n`` was not found yet."
+msgstr ""
+
 msgid "Read exactly *n* bytes."
 msgstr "دقیقاً *n* بایت را بخوانید."
 
@@ -244,6 +247,9 @@ msgstr "این متد تلاش می‌کند *data* را بلافاصله در �
 msgid "The *data* buffer should be a bytes, bytearray, or C-contiguous one-dimensional memoryview object."
 msgstr "بافر *data* باید یک شیء bytes، bytearray یا memoryview یک‌بعدی با چیدمان پیوسته در C (C-contiguous) باشد."
 
+msgid "The underlying transport may keep a reference to *data* rather than copying it.  Mutable buffers such as a :class:`bytearray` or a :class:`memoryview` of one must not be modified until the data has been sent; attempting to resize a queued :class:`bytearray` may raise :exc:`BufferError`."
+msgstr ""
+
 msgid "The method should be used along with the ``drain()`` method::"
 msgstr "این متد باید همراه با متد ``drain()`` استفاده شود::"
 
@@ -256,6 +262,9 @@ msgstr ""
 
 msgid "The method writes a list (or any iterable) of bytes to the underlying socket immediately. If that fails, the data is queued in an internal write buffer until it can be sent."
 msgstr "این متد بلافاصله یک فهرست (یا هر پیمایش‌پذیری) از بایت‌ها را در سوکت زیرین می‌نویسد. اگر این کار با شکست مواجه شود، داده در یک بافر نوشتن داخلی در صف قرار می‌گیرد تا بتواند ارسال شود."
+
+msgid "As with :meth:`write`, the underlying transport may keep references to the items in *data* rather than copying them, so mutable buffers must not be modified until they have been sent."
+msgstr ""
 
 msgid ""
 "stream.writelines(lines)\n"
@@ -301,6 +310,9 @@ msgstr ""
 
 msgid "This is a flow control method that interacts with the underlying IO write buffer.  When the size of the buffer reaches the high watermark, *drain()* blocks until the size of the buffer is drained down to the low watermark and writing can be resumed.  When there is nothing to wait for, the :meth:`drain` returns immediately."
 msgstr "این یک متد کنترل جریان است که با بافر نوشتاری زیربنایی IO تعامل دارد. هنگامی که اندازه‌ی بافر به آستانه‌ی بالا (high watermark) برسد، *drain()* مسدود می‌شود تا زمانی که بافر تخلیه شود و اندازه‌ی آن به آستانه‌ی پایین (low watermark) برسد و بتوان نوشتن را از سر گرفت. هنگامی که چیزی برای انتظار وجود نداشته باشد، :meth:`drain` بلافاصله بازمی‌گردد."
+
+msgid "Because :meth:`drain` returns once the write buffer is below the low watermark (or immediately if it has not reached the high watermark), it does not guarantee that all queued data has been sent. Mutable buffers passed to :meth:`write` or :meth:`writelines` must not be reused or modified until the write buffer has completely emptied."
+msgstr ""
 
 msgid "When the write buffer is below the high watermark, :meth:`drain` returns immediately without yielding to the event loop.  As a result, code which repeatedly calls ``write()`` followed by ``await drain()`` may prevent other tasks from running.  To prevent blocking behavior, yield to the event loop explicitly with ``await asyncio.sleep(0)`` (see :func:`asyncio.sleep`)."
 msgstr "هنگامی که بافر نوشتن کمتر از آستانه بالا باشد، :meth:`drain` بلافاصله و بدون واگذاری کنترل به حلقه رویداد بازمی‌گردد. در نتیجه، کدی که به‌طور مکرر ``write()`` و سپس ``await drain()`` را فراخوانی می‌کند، ممکن است مانع اجرای سایر taskها شود. برای جلوگیری از رفتار مسدودکننده، به‌صراحت با ``await asyncio.sleep(0)`` کنترل را به حلقه رویداد واگذار کنید (به :func:`asyncio.sleep` مراجعه کنید)."
