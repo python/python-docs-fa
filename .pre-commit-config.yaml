@@ -1,0 +1,27 @@
+# Run the .po checks from .github/workflows/lint.yml locally, before
+# pushing, so problems are caught without waiting for CI.
+#
+# The msgfmt hook needs gettext installed on your system; the other
+# hooks run in environments managed by pre-commit.
+repos:
+  - repo: https://github.com/sphinx-contrib/sphinx-lint
+    rev: v1.1.0
+    hooks:
+      - id: sphinx-lint
+        # Same exemption as in lint.yml, see
+        # https://github.com/sphinx-contrib/sphinx-lint/issues/120
+        args: [--disable, trailing-whitespace]
+        types: [pofile]
+  - repo: local
+    hooks:
+      - id: msgfmt-check
+        name: msgfmt --check
+        entry: bash -c 'status=0; for file in "$@"; do msgfmt --check -o /dev/null "$file" || status=1; done; exit $status' --
+        language: system
+        types: [pofile]
+      - id: check-markup
+        name: check markup in .po files
+        entry: python scripts/check_markup.py
+        language: python
+        additional_dependencies: [polib]
+        types: [pofile]
