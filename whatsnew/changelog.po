@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 04:20+0000\n"
+"POT-Creation-Date: 2026-12-30 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -157,8 +157,16 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 msgid "Library"
 msgstr "کتابخانه"
 
+msgid ":gh:`87514`: :class:`http.server.BaseHTTPRequestHandler` no longer fails to handle a request when :data:`sys.stderr` is ``None`` (for example, under :program:`pythonw`)."
+msgstr ""
+
 msgid ":gh:`164808`: Allow :mod:`pprint` to format a :class:`~collections.Counter` with values that cannot be ordered."
 msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`146080`: :mod:`ssl`: fix a crash when an SNI callback tries to use an SSL object that has already been garbage-collected. Patch by Bénédikt Tran."
+msgid ":gh:`164803`: :mod:`ssl`: fix a crash in the message callback when the underlying :class:`~ssl.SSLObject` or socket has been garbage-collected."
+msgstr ":gh:`146080`: ماژول :mod:`ssl`: رفع یک فروپاشی هنگامی که یک کال‌بک SNI تلاش می‌کند از شیء SSLای استفاده کند که از پیش زباله‌روبی (garbage-collected) شده است. اصلاحیه از Bénédikt Tran."
 
 msgid ":gh:`164744`: Fix the C implementation of :class:`zoneinfo.ZoneInfo` and :meth:`zoneinfo.ZoneInfo.from_file` handling a tuple input differently from the pure-Python implementation."
 msgstr ""
@@ -167,6 +175,9 @@ msgid ":gh:`164665`: Fix a :exc:`SystemError` when passing an empty string to :m
 msgstr ""
 
 msgid ":gh:`164474`: Fix :class:`collections.OrderedDict` raising an incorrect :exc:`KeyError` when the missing key is a tuple, ``None`` or a :exc:`KeyError` instance."
+msgstr ""
+
+msgid ":gh:`75754`: Fix a crash in :func:`os.wait3` and :func:`os.wait4` when :class:`!resource.struct_rusage` is replaced with an object that is not a compatible struct sequence type."
 msgstr ""
 
 msgid ":gh:`164513`: :func:`termios.tcgetattr` and :mod:`termios` flag constants with the high bit set (for example, :data:`!termios.CRTSCTS`) are no longer negative on platforms with 32-bit C ``long``. :func:`termios.tcsetattr` now accepts such non-negative values."
@@ -199,6 +210,9 @@ msgid ":gh:`76978`: :mod:`linecache` now looks up a relative filename in :data:`
 msgstr ""
 
 msgid ":gh:`164345`: Fix :func:`ast.unparse` raising :exc:`AssertionError` for a template string whose literal contains both triple-quote sequences and whose interpolation contains a newline."
+msgstr ""
+
+msgid ":gh:`129614`: Pressing :kbd:`Ctrl-C` after the program debugged with :mod:`pdb` has finished, for example in the interactive mode after running a script, no longer starts the debugger, but is handled by the previous SIGINT handler."
 msgstr ""
 
 msgid ":gh:`66196`: Stepping in :mod:`pdb` started with :func:`breakpoint` or :func:`pdb.set_trace` no longer continues in the code which executed the outermost frame (for example interpreter shutdown code or the basic interactive interpreter) after returning from that frame. Execution now continues to the next breakpoint."
@@ -344,6 +358,9 @@ msgid ":gh:`80569`: The ``debug`` command of :mod:`pdb` no longer enables tracin
 msgstr ""
 
 msgid ":gh:`78740`: :mod:`multiprocessing.managers`: Fix :exc:`~multiprocessing.AuthenticationError` when accessing a nested proxy of a manager that uses a non-default *authkey*."
+msgstr ""
+
+msgid ":gh:`76401`: Fix :func:`!multiprocessing.reduction.send_handle` consuming data sent by the peer of a duplex connection on platforms other than macOS."
 msgstr ""
 
 msgid ":gh:`61228`: The post-mortem debugging session entered by ``python -m pdb`` on an uncaught exception no longer shows the frames of :mod:`pdb` and :mod:`bdb` in the traceback and the stack."
@@ -538,6 +555,9 @@ msgstr ":gh:`124111`: به‌روزرسانی نسخه‌های ساخت وین�
 
 msgid "IDLE"
 msgstr "IDLE"
+
+msgid ":gh:`165017`: IDLE's :menuselection:`Check Module` and :menuselection:`Run Module` no longer run :mod:`tabnanny`. Patch by Hugo van Kemenade."
+msgstr ""
 
 msgid ":gh:`67804`: Undo in the IDLE Shell no longer deletes the output and the executed statement while the statement is running."
 msgstr ""
