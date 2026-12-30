@@ -354,15 +354,11 @@ msgstr ""
 "    print(parent_conn.recv())   # prints \"[42, None, 'hello']\"\n"
 "    p.join()"
 
-#, fuzzy
-#| msgid "The two connection objects returned by :func:`Pipe` represent the two ends of the pipe.  Each connection object has :meth:`~Connection.send` and :meth:`~Connection.recv` methods (among others).  Note that data in a pipe may become corrupted if two processes (or threads) try to read from or write to the *same* end of the pipe at the same time.  Of course there is no risk of corruption from processes using different ends of the pipe at the same time."
 msgid "The two connection objects returned by :func:`Pipe` represent the two ends of the pipe.  Each connection object has :meth:`~multiprocessing.connection.Connection.send` and :meth:`~multiprocessing.connection.Connection.recv` methods (among others).  Note that data in a pipe may become corrupted if two processes (or threads) try to read from or write to the *same* end of the pipe at the same time.  Of course there is no risk of corruption from processes using different ends of the pipe at the same time."
-msgstr "دو شیء اتصال برگردانده‌شده توسط :func:`Pipe`، نشان‌دهنده دو سر پایپ هستند. هر شیء اتصال دارای متدهای :meth:`~Connection.send` و :meth:`~Connection.recv` (در میان سایر متدها) است. توجه داشته باشید که اگر دو فرآیند (یا نخ) تلاش کنند همزمان از سر *یکسان* پایپ بخوانند یا در آن بنویسند، ممکن است داده‌های درون پایپ خراب شوند. البته هیچ خطر خرابی ناشی از فرآیندهایی که همزمان از سرهای مختلف پایپ استفاده می‌کنند، وجود ندارد."
+msgstr "دو شیء اتصال برگردانده‌شده توسط :func:`Pipe`، نشان‌دهنده دو سر پایپ هستند. هر شیء اتصال دارای متدهای :meth:`~multiprocessing.connection.Connection.send` و :meth:`~multiprocessing.connection.Connection.recv` (در میان سایر متدها) است. توجه داشته باشید که اگر دو فرآیند (یا نخ) تلاش کنند همزمان از سر *یکسان* پایپ بخوانند یا در آن بنویسند، ممکن است داده‌های درون پایپ خراب شوند. البته هیچ خطر خرابی ناشی از فرآیندهایی که همزمان از سرهای مختلف پایپ استفاده می‌کنند، وجود ندارد."
 
-#, fuzzy
-#| msgid "The :meth:`~multiprocessing.Connection.send` method serializes the object using :mod:`pickle` and the :meth:`~multiprocessing.Connection.recv` re-creates the object."
 msgid "The :meth:`~multiprocessing.connection.Connection.send` method serializes the object and :meth:`~multiprocessing.connection.Connection.recv` re-creates the object."
-msgstr "متد :meth:`~multiprocessing.Connection.send` شیء را با استفاده از :mod:`pickle` سریال‌سازی می‌کند و :meth:`~multiprocessing.Connection.recv` شیء را بازسازی می‌کند."
+msgstr "متد :meth:`~multiprocessing.connection.Connection.send` شیء را سریال‌سازی می‌کند و :meth:`~multiprocessing.connection.Connection.recv` شیء را بازسازی می‌کند."
 
 msgid "Synchronization between processes"
 msgstr "همگام‌سازی میان فرآیندها"
@@ -923,10 +919,8 @@ msgstr ""
 msgid "The base class of all :mod:`!multiprocessing` exceptions."
 msgstr "کلاس پایه‌ی تمام استثناهای :mod:`!multiprocessing`."
 
-#, fuzzy
-#| msgid "Exception raised by :meth:`Connection.recv_bytes_into` when the supplied buffer object is too small for the message read."
 msgid "Exception raised by :meth:`Connection.recv_bytes_into <multiprocessing.connection.Connection.recv_bytes_into>` when the supplied buffer object is too small for the message read."
-msgstr "استثنایی که توسط :meth:`Connection.recv_bytes_into` پرتاب می‌شود؛ زمانی که شیء بافر ارائه‌شده برای پیامی که خوانده می‌شود، بیش از حد کوچک باشد."
+msgstr "استثنایی که توسط :meth:`Connection.recv_bytes_into <multiprocessing.connection.Connection.recv_bytes_into>` پرتاب می‌شود؛ زمانی که شیء بافر ارائه‌شده برای پیامی که خوانده می‌شود، بیش از حد کوچک باشد."
 
 msgid "If ``e`` is an instance of :exc:`BufferTooShort` then ``e.args[0]`` will give the message as a byte string."
 msgstr "اگر ``e`` نمونه‌ای از :exc:`BufferTooShort` باشد، آنگاه ``e.args[0]`` پیام را به‌صورت یک رشته بایتی برمی‌گرداند."
@@ -991,10 +985,8 @@ msgstr "یک جفت ``(conn1, conn2)`` از اشیای :class:`~multiprocessing.
 msgid "If *duplex* is ``True`` (the default) then the pipe is bidirectional.  If *duplex* is ``False`` then the pipe is unidirectional: ``conn1`` can only be used for receiving messages and ``conn2`` can only be used for sending messages."
 msgstr "اگر *duplex* برابر ``True`` باشد (پیش‌فرض)، پایپ دوطرفه است. اگر *duplex* برابر ``False`` باشد، پایپ یک‌طرفه است: از ``conn1`` فقط برای دریافت پیام‌ها و از ``conn2`` فقط برای ارسال پیام‌ها می‌توان استفاده کرد."
 
-#, fuzzy
-#| msgid "The :meth:`~multiprocessing.Connection.send` method serializes the object using :mod:`pickle` and the :meth:`~multiprocessing.Connection.recv` re-creates the object."
 msgid "The :meth:`~multiprocessing.connection.Connection.send` method serializes the object using :mod:`pickle` and the :meth:`~multiprocessing.connection.Connection.recv` re-creates the object."
-msgstr "متد :meth:`~multiprocessing.Connection.send` شیء را با استفاده از :mod:`pickle` سریال‌سازی می‌کند و :meth:`~multiprocessing.Connection.recv` شیء را بازسازی می‌کند."
+msgstr "متد :meth:`~multiprocessing.connection.Connection.send` شیء را با استفاده از :mod:`pickle` سریال‌سازی می‌کند و :meth:`~multiprocessing.connection.Connection.recv` شیء را بازسازی می‌کند."
 
 msgid "Returns a process shared queue implemented using a pipe and a few locks/semaphores.  When a process first puts an item on the queue a feeder thread is started which transfers objects from a buffer into the pipe."
 msgstr "یک صف مشترک بین فرایندها را برمی‌گرداند که با استفاده از یک پایپ و چند قفل/سمافور پیاده‌سازی شده است. هنگامی که یک فرایند برای نخستین بار یک آیتم را در صف قرار می‌دهد، یک نخ تغذیه‌کننده آغاز می‌شود که شیء‌ها را از یک بافر به درون پایپ منتقل می‌کند."
@@ -1207,10 +1199,8 @@ msgstr "یک :term:`شیء شبه‌مسیر <path-like object>` را می‌پ�
 msgid "Set a list of module names for the forkserver main process to attempt to import so that their already imported state is inherited by forked processes. This can be used as a performance enhancement to avoid repeated work in every process."
 msgstr "فهرستی از نام‌های ماژول را برای فرایند اصلی forkserver تنظیم می‌کند تا تلاش کند آن‌ها را ایمپورت کند؛ به طوری که وضعیت ازپیش‌ایمپورت‌شده‌ی آن‌ها توسط فرایند‌های منشعب‌شده به ارث برده شود. از این قابلیت می‌توان به عنوان بهبود کارایی برای جلوگیری از کارهای تکراری در هر فرایند استفاده کرد."
 
-#, fuzzy
-#| msgid "For this to work, it must be called before the forkserver process has been launched (before creating a :class:`Pool` or starting a :class:`Process`)."
 msgid "For this to work, it must be called before the forkserver process has been launched (before creating a :class:`~multiprocessing.pool.Pool` or starting a :class:`Process`)."
-msgstr "برای این که این کار کند، باید پیش از راه‌اندازی فرایند forkserver فراخوانی شود (پیش از ایجاد یک :class:`Pool` یا آغاز یک :class:`Process`)."
+msgstr "برای این که این کار کند، باید پیش از راه‌اندازی فرایند forkserver فراخوانی شود (پیش از ایجاد یک :class:`~multiprocessing.pool.Pool` یا آغاز یک :class:`Process`)."
 
 msgid "The *on_error* parameter controls how :exc:`ImportError` exceptions during module preloading are handled: ``\"ignore\"`` (default) silently ignores failures, ``\"warn\"`` causes the forkserver subprocess to emit an :exc:`ImportWarning` to stderr, and ``\"fail\"`` causes the forkserver subprocess to exit with the exception traceback on stderr, making subsequent process creation fail with :exc:`EOFError` or :exc:`ConnectionError`."
 msgstr "پارامتر *on_error* نحوه‌ی مدیریت استثناهای :exc:`ImportError` را در طول پیش‌بارگذاری ماژول کنترل می‌کند: گزینه‌ی ``\"ignore\"`` (پیش‌فرض) خطاهای شکست را به‌طور بی‌صدا نادیده می‌گیرد، ``\"warn\"`` باعث می‌شود که زیرفرایند forkserver یک :exc:`ImportWarning` روی stderr صادر کند، و ``\"fail\"`` باعث می‌شود زیرفرایند forkserver با ردگیری استثنا روی stderr خارج شود و در نتیجه ایجاد فرایند بعدی با :exc:`EOFError` یا :exc:`ConnectionError` با شکست مواجه شود."
@@ -1290,10 +1280,8 @@ msgstr "یک پیام کامل از داده‌های بایتی ارسال‌ش
 msgid "*buf* must be a writable :term:`bytes-like object`.  If *offset* is given then the message will be written into the buffer from that position.  Offset must be a non-negative integer less than the length of *buf* (in bytes)."
 msgstr "*buf* باید یک :term:`bytes-like object` قابل‌نوشتن باشد. اگر *offset* داده شود، پیام از آن موقعیت در بافر نوشته خواهد شد. آفست باید یک عدد صحیح نامنفی باشد که از طول *buf* (بر حسب بایت) کمتر باشد."
 
-#, fuzzy
-#| msgid "If the buffer is too short then a :exc:`BufferTooShort` exception is raised and the complete message is available as ``e.args[0]`` where ``e`` is the exception instance."
 msgid "If the buffer is too short then a :exc:`~multiprocessing.BufferTooShort` exception is raised and the complete message is available as ``e.args[0]`` where ``e`` is the exception instance."
-msgstr "اگر بافربیش از حد کوتاه باشد، استثنای :exc:`BufferTooShort` پرتاب می‌شود و پیام کامل به‌صورت ``e.args[0]`` در دسترس است، که در آن ``e`` نمونه‌ی استثنا است."
+msgstr "اگر بافر بیش از حد کوتاه باشد، استثنای :exc:`~multiprocessing.BufferTooShort` پرتاب می‌شود و پیام کامل به‌صورت ``e.args[0]`` در دسترس است، که در آن ``e`` نمونه‌ی استثنا است."
 
 msgid "Connection objects themselves can now be transferred between processes using :meth:`Connection.send` and :meth:`Connection.recv`."
 msgstr "اکنون می‌توان خود اشیای Connection را با استفاده از :meth:`Connection.send` و :meth:`Connection.recv` بین فرایندها منتقل کرد."
@@ -1342,10 +1330,8 @@ msgstr ""
 msgid "The :meth:`Connection.recv` method automatically unpickles the data it receives, which can be a security risk unless you can trust the process which sent the message."
 msgstr "متد :meth:`Connection.recv` به‌طور خودکار داده‌های دریافتی را از پیکل خارج می‌کند (unpickles)، که می‌تواند یک خطر امنیتی باشد، مگر اینکه بتوانید به فرایندی که پیام را ارسال کرده است اعتماد کنید."
 
-#, fuzzy
-#| msgid "Therefore, unless the connection object was produced using :func:`Pipe` you should only use the :meth:`~Connection.recv` and :meth:`~Connection.send` methods after performing some sort of authentication.  See :ref:`multiprocessing-auth-keys`."
 msgid "Therefore, unless the connection object was produced using :func:`~multiprocessing.Pipe` you should only use the :meth:`~Connection.recv` and :meth:`~Connection.send` methods after performing some sort of authentication.  See :ref:`multiprocessing-auth-keys`."
-msgstr "بنابراین، مگر اینکه شیء اتصال با استفاده از :func:`Pipe` تولید شده باشد، باید تنها پس از انجام نوعی احراز هویت از متدهای :meth:`~Connection.recv` و :meth:`~Connection.send` استفاده کنید. :ref:`multiprocessing-auth-keys` را ببینید."
+msgstr "بنابراین، مگر اینکه شیء اتصال با استفاده از :func:`~multiprocessing.Pipe` تولید شده باشد، باید تنها پس از انجام نوعی احراز هویت از متدهای :meth:`~Connection.recv` و :meth:`~Connection.send` استفاده کنید. :ref:`multiprocessing-auth-keys` را ببینید."
 
 msgid "If a process is killed while it is trying to read or write to a pipe then the data in the pipe is likely to become corrupted, because it may become impossible to be sure where the message boundaries lie."
 msgstr "اگر فرایندی در حالی که تلاش می‌کند از یک پایپبخواند یا در آن بنویسد خاتمه داده شود، احتمال دارد داده‌های درون پایپ خراب شوند، زیرا ممکن است اطمینان از محل مرزهای پیام غیرممکن شود."
@@ -1446,10 +1432,8 @@ msgstr "مقدار فعلی سمافور را برمی‌گرداند."
 msgid "On macOS, ``sem_timedwait`` is unsupported, so calling ``acquire()`` with a timeout will emulate that function's behavior using a sleeping loop."
 msgstr "در macOS، از ``sem_timedwait`` پشتیبانی نمی‌شود، بنابراین فراخوانی ``acquire()`` با یک مهلت زمانی، رفتار آن تابع را با استفاده از یک حلقه‌ی توقف شبیه‌سازی خواهد کرد."
 
-#, fuzzy
-#| msgid "Some of this package's functionality requires a functioning shared semaphore implementation on the host operating system. Without one, the :mod:`multiprocessing.synchronize` module will be disabled, and attempts to import it will result in an :exc:`ImportError`. See :issue:`3770` for additional information."
 msgid "Some of this package's functionality requires a functioning shared semaphore implementation on the host operating system. Without one, the :mod:`!multiprocessing.synchronize` module will be disabled, and attempts to import it will result in an :exc:`ImportError`. See :issue:`3770` for additional information."
-msgstr "برخی از قابلیت‌های این بسته به یک پیاده‌سازی سمافور اشتراکی نیاز دارند که روی سیستم‌عامل میزبان به‌درستی کار کند. بدون وجود آن، ماژول :mod:`multiprocessing.synchronize` غیرفعال خواهد شد و تلاش‌ها برای ایمپورت آن منجر به :exc:`ImportError` خواهند شد. برای اطلاعات بیشتر :issue:`3770` را ببینید."
+msgstr "برخی از قابلیت‌های این بسته به یک پیاده‌سازی سمافور اشتراکی نیاز دارند که روی سیستم‌عامل میزبان به‌درستی کار کند. بدون وجود آن، ماژول :mod:`!multiprocessing.synchronize` غیرفعال خواهد شد و تلاش‌ها برای ایمپورت آن منجر به :exc:`ImportError` خواهند شد. برای اطلاعات بیشتر :issue:`3770` را ببینید."
 
 msgid "Shared :mod:`ctypes` Objects"
 msgstr "اشیای مشترک :mod:`ctypes`"
@@ -1548,10 +1532,8 @@ msgstr "یک شیء ctypes تخصیص‌یافته از حافظه‌ی اشتر
 msgid "Return a process-safe wrapper object for a ctypes object which uses *lock* to synchronize access.  If *lock* is ``None`` (the default) then a :class:`multiprocessing.RLock` object is created automatically."
 msgstr "برای یک شیء ctypes، یک شیء پوششی فرایند‌ایمن برمی‌گرداند؛ این شیء پوششی از *lock* برای همگام‌سازی دسترسی استفاده می‌کند. اگر *lock* برابر ``None`` باشد (پیش‌فرض)، یک شیء :class:`multiprocessing.RLock` به‌طور خودکار ایجاد می‌شود."
 
-#, fuzzy
-#| msgid "A synchronized wrapper will have two methods in addition to those of the object it wraps: :meth:`get_obj` returns the wrapped object and :meth:`get_lock` returns the lock object used for synchronization."
 msgid "A synchronized wrapper will have two methods in addition to those of the object it wraps: :meth:`!get_obj` returns the wrapped object and :meth:`!get_lock` returns the lock object used for synchronization."
-msgstr "یک شیء پوششی همگام‌سازی‌شده علاوه بر متدهای شیء‌ای که می‌پوشاند، دو متد خواهد داشت: :meth:`get_obj` شیء پوشیده‌شده را برمی‌گرداند و :meth:`get_lock` شیء قفل استفاده‌شده برای همگام‌سازی را برمی‌گرداند."
+msgstr "یک شیء پوششی همگام‌سازی‌شده علاوه بر متدهای شیء‌ای که می‌پوشاند، دو متد خواهد داشت: :meth:`!get_obj` شیء پوشیده‌شده را برمی‌گرداند و :meth:`!get_lock` شیء قفل استفاده‌شده برای همگام‌سازی را برمی‌گرداند."
 
 msgid "Note that accessing the ctypes object through the wrapper can be a lot slower than accessing the raw ctypes object."
 msgstr "توجه داشته باشید که دسترسی به شیء ctypes از طریق دربرگیرنده می‌تواند بسیار کندتر از دسترسی به شیء خام ctypes باشد."
@@ -1722,10 +1704,8 @@ msgstr "پارامتر *shutdown_timeout* اضافه شد."
 msgid "Start a subprocess to start the manager.  If *initializer* is not ``None`` then the subprocess will call ``initializer(*initargs)`` when it starts."
 msgstr "برای راه‌اندازی مدیر، یک زیرفرایند را آغاز کنید. اگر *initializer* برابر ``None`` نباشد، زیرفرایند هنگام شروع، ``initializer(*initargs)`` را فراخوانی می‌کند."
 
-#, fuzzy
-#| msgid "Returns a :class:`Server` object which represents the actual server under the control of the Manager. The :class:`Server` object supports the :meth:`serve_forever` method::"
 msgid "Returns a :class:`!Server` object which represents the actual server under the control of the Manager. The :class:`!Server` object supports the :meth:`!serve_forever` method::"
-msgstr "یک شیء :class:`Server` را برمی‌گرداند که نشان‌دهنده سرور واقعی تحت کنترل Manager است. شیء :class:`Server` از متد :meth:`serve_forever` پشتیبانی می‌کند::"
+msgstr "یک شیء :class:`!Server` را برمی‌گرداند که نشان‌دهنده سرور واقعی تحت کنترل Manager است. شیء :class:`Server` از متد :meth:`!serve_forever` پشتیبانی می‌کند::"
 
 msgid ""
 ">>> from multiprocessing.managers import BaseManager\n"
@@ -1738,10 +1718,8 @@ msgstr ""
 ">>> server = manager.get_server()\n"
 ">>> server.serve_forever()"
 
-#, fuzzy
-#| msgid ":class:`Server` additionally has an :attr:`address` attribute."
 msgid ":class:`!Server` additionally has an :attr:`address` attribute."
-msgstr ":class:`Server` همچنین دارای یک ویژگی :attr:`address` است."
+msgstr ":class:`!Server` همچنین دارای یک ویژگی :attr:`address` است."
 
 msgid "Connect a local manager object to a remote manager process::"
 msgstr "یک شیء مدیر محلی را به یک فرایند مدیر راه دور متصل کنید::"
@@ -1773,15 +1751,11 @@ msgstr "*callable* یک شیء فراخوانی‌پذیر است که برای 
 msgid "*proxytype* is a subclass of :class:`BaseProxy` which is used to create proxies for shared objects with this *typeid*.  If ``None`` then a proxy class is created automatically."
 msgstr "*proxytype* زیرکلاسی از :class:`BaseProxy` است که برای ایجاد پراکسی‌هایی برای اشیاء اشتراک‌گذاری‌شده با این *typeid* استفاده می‌شود. اگر ``None`` باشد، یک کلاس پراکسی به‌صورت خودکار ایجاد می‌شود."
 
-#, fuzzy
-#| msgid "*exposed* is used to specify a sequence of method names which proxies for this typeid should be allowed to access using :meth:`BaseProxy._callmethod`.  (If *exposed* is ``None`` then :attr:`proxytype._exposed_` is used instead if it exists.)  In the case where no exposed list is specified, all \"public methods\" of the shared object will be accessible.  (Here a \"public method\" means any attribute which has a :meth:`~object.__call__` method and whose name does not begin with ``'_'``.)"
 msgid "*exposed* is used to specify a sequence of method names which proxies for this typeid should be allowed to access using :meth:`BaseProxy._callmethod`.  (If *exposed* is ``None`` then :attr:`!proxytype._exposed_` is used instead if it exists.)  In the case where no exposed list is specified, all \"public methods\" of the shared object will be accessible.  (Here a \"public method\" means any attribute which has a :meth:`~object.__call__` method and whose name does not begin with ``'_'``.)"
-msgstr "از *exposed* برای مشخص کردن دنباله‌ای از نام متدهایی استفاده می‌شود که پراکسی‌های این typeid باید مجاز به دسترسی به آن‌ها از طریق :meth:`BaseProxy._callmethod` باشند.  (اگر *exposed* برابر ``None`` باشد، در صورت وجود، از :attr:`proxytype._exposed_` به‌جای آن استفاده می‌شود.)  در صورتی که هیچ فهرست exposed مشخص نشده باشد، همه «متدهای عمومی» شیء مشترک قابل دسترسی خواهند بود.  (در اینجا «متد عمومی» به هر ویژگی گفته می‌شود که دارای متد :meth:`~object.__call__` باشد و نام آن با ``'_'`` آغاز نشود.)"
+msgstr "از *exposed* برای مشخص کردن دنباله‌ای از نام متدهایی استفاده می‌شود که پراکسی‌های این typeid باید مجاز به دسترسی به آن‌ها از طریق :meth:`BaseProxy._callmethod` باشند.  (اگر *exposed* برابر ``None`` باشد، در صورت وجود، از :attr:`!proxytype._exposed_` به‌جای آن استفاده می‌شود.)  در صورتی که هیچ فهرست exposed مشخص نشده باشد، همه «متدهای عمومی» شیء مشترک قابل دسترسی خواهند بود.  (در اینجا «متد عمومی» به هر ویژگی گفته می‌شود که دارای متد :meth:`~object.__call__` باشد و نام آن با ``'_'`` آغاز نشود.)"
 
-#, fuzzy
-#| msgid "*method_to_typeid* is a mapping used to specify the return type of those exposed methods which should return a proxy.  It maps method names to typeid strings.  (If *method_to_typeid* is ``None`` then :attr:`proxytype._method_to_typeid_` is used instead if it exists.)  If a method's name is not a key of this mapping or if the mapping is ``None`` then the object returned by the method will be copied by value."
 msgid "*method_to_typeid* is a mapping used to specify the return type of those exposed methods which should return a proxy.  It maps method names to typeid strings.  (If *method_to_typeid* is ``None`` then :attr:`!proxytype._method_to_typeid_` is used instead if it exists.)  If a method's name is not a key of this mapping or if the mapping is ``None`` then the object returned by the method will be copied by value."
-msgstr "*method_to_typeid* یک نگاشت است که برای مشخص کردن نوع بازگشتی آن دسته از متدهای آشکارشده که باید یک پراکسی  بازگردانند، به کار می‌رود. این نگاشت، نام متدها را به رشته‌های typeid نگاشت می‌کند. (اگر *method_to_typeid* برابر ``None`` باشد، در صورت وجود :attr:`proxytype._method_to_typeid_` به‌جای آن استفاده می‌شود.) اگر نام یک متد کلید این نگاشت نباشد یا نگاشت ``None`` باشد، شیء بازگردانده‌شده توسط متد به‌صورت مقدار کپی خواهد شد."
+msgstr "*method_to_typeid* یک نگاشت است که برای مشخص کردن نوع بازگشتی آن دسته از متدهای آشکارشده که باید یک پراکسی  بازگردانند، به کار می‌رود. این نگاشت، نام متدها را به رشته‌های typeid نگاشت می‌کند. (اگر *method_to_typeid* برابر ``None`` باشد، در صورت وجود :attr:`!proxytype._method_to_typeid_` به‌جای آن استفاده می‌شود.) اگر نام یک متد کلید این نگاشت نباشد یا نگاشت ``None`` باشد، شیء بازگردانده‌شده توسط متد به‌صورت مقدار کپی خواهد شد."
 
 msgid "*create_method* determines whether a method should be created with name *typeid* which can be used to tell the server process to create a new shared object and return a proxy for it.  By default it is ``True``."
 msgstr "*create_method* تعیین می‌کند که آیا باید متدی با نام *typeid* ایجاد شود که می‌توان از آن برای درخواست از فرایند سرور جهت ایجاد یک شیء مشترک جدید و بازگرداندن یک پراکسی برای آن استفاده کرد.  به‌طور پیش‌فرض، این مقدار ``True`` است."
@@ -2191,10 +2165,8 @@ msgstr "در فرایند مدیر."
 msgid "The returned value will be a copy of the result of the call or a proxy to a new shared object -- see documentation for the *method_to_typeid* argument of :meth:`BaseManager.register`."
 msgstr "مقدار بازگشتی، یک کپی از نتیجه فراخوانی یا یک پراکسی به یک شیء مشترک جدید خواهد بود — مستندات آرگومان *method_to_typeid* در :meth:`BaseManager.register` را ببینید."
 
-#, fuzzy
-#| msgid "If an exception is raised by the call, then is re-raised by :meth:`_callmethod`.  If some other exception is raised in the manager's process then this is converted into a :exc:`RemoteError` exception and is raised by :meth:`_callmethod`."
 msgid "If an exception is raised by the call, then is re-raised by :meth:`_callmethod`.  If some other exception is raised in the manager's process then this is converted into a :exc:`!RemoteError` exception and is raised by :meth:`_callmethod`."
-msgstr "اگر استثنایی از سوی فراخوانی پرتاب شود، سپس توسط :meth:`_callmethod` دوباره پرتاب می‌شود. اگر استثنای دیگری در فرایند مدیر پرتاب شود، آنگاه این استثنا به یک استثنای :exc:`RemoteError` تبدیل می‌شود و توسط :meth:`_callmethod` پرتاب می‌شود."
+msgstr "اگر استثنایی از سوی فراخوانی پرتاب شود، سپس توسط :meth:`_callmethod` دوباره پرتاب می‌شود. اگر استثنای دیگری در فرایند مدیر پرتاب شود، آنگاه این استثنا به یک استثنای :exc:`!RemoteError` تبدیل می‌شود و توسط :meth:`_callmethod` پرتاب می‌شود."
 
 msgid "Note in particular that an exception will be raised if *methodname* has not been *exposed*."
 msgstr "به‌ویژه توجه داشته باشید که اگر *methodname* *در دسترس قرار نگرفته* باشد، یک استثنا پرتاب خواهد شد."
@@ -2262,10 +2234,8 @@ msgstr "اگر *initializer* برابر ``None`` نباشد، هر فرایند 
 msgid "*maxtasksperchild* is the number of tasks a worker process can complete before it will exit and be replaced with a fresh worker process, to enable unused resources to be freed. The default *maxtasksperchild* is ``None``, which means worker processes will live as long as the pool."
 msgstr "*maxtasksperchild* تعداد وظایفی است که یک فرایند کارگر (worker process) می‌تواند پیش از آن که خارج شود و با یک فرایند کارگر تازه جایگزین شود به انجام برساند، تا امکان آزادسازی منابع استفاده‌نشده فراهم شود. مقدار پیش‌فرض *maxtasksperchild* برابر ``None`` است، به این معنا که فرایندهای کارگر تا زمانی که استخر وجود دارد زنده خواهند ماند."
 
-#, fuzzy
-#| msgid "*context* can be used to specify the context used for starting the worker processes.  Usually a pool is created using the function :func:`multiprocessing.Pool` or the :meth:`Pool` method of a context object.  In both cases *context* is set appropriately. If ``None``, calling this function will have the side effect of setting the current global start method if it has not been set already. See the :func:`get_context` function."
 msgid "*context* can be used to specify the context used for starting the worker processes.  Usually a pool is created using the function :func:`!multiprocessing.Pool` or the :meth:`Pool` method of a context object.  In both cases *context* is set appropriately. If ``None``, calling this function will have the side effect of setting the current global start method if it has not been set already. See the :func:`~multiprocessing.get_context` function."
-msgstr "از *context* می‌توان برای مشخص کردن زمینه‌ای که برای شروع فرایندهای کارگر استفاده می‌شود، استفاده کرد. معمولاً یک استخر با استفاده از تابع :func:`multiprocessing.Pool` یا متد :meth:`Pool` یک شیء زمینه ایجاد می‌شود. در هر دو مورد، *context* به‌طور مناسب تنظیم می‌شود. اگر ``None`` باشد، فراخوانی این تابع روش شروع سراسری کنونی را به‌صورت یک اثر جانبی تنظیم خواهد کرد، اگر قبلاً تنظیم نشده باشد. تابع :func:`get_context` را ببینید."
+msgstr "از *context* می‌توان برای مشخص کردن زمینه‌ای که برای شروع فرایندهای کارگر استفاده می‌شود، استفاده کرد. معمولاً یک استخر با استفاده از تابع :func:`!multiprocessing.Pool` یا متد :meth:`Pool` یک شیء زمینه ایجاد می‌شود. در هر دو مورد، *context* به‌طور مناسب تنظیم می‌شود. اگر ``None`` باشد، فراخوانی این تابع روش شروع سراسری کنونی را به‌صورت یک اثر جانبی تنظیم خواهد کرد، اگر قبلاً تنظیم نشده باشد. تابع :func:`~multiprocessing.get_context` را ببینید."
 
 msgid "Note that the methods of the pool object should only be called by the process which created the pool."
 msgstr "توجه داشته باشید که متدهای شیء استخر را فقط باید فرایندی فراخوانی کند که آن را ایجاد کرده است."
@@ -2905,10 +2875,8 @@ msgstr ":mod:`!multiprocessing` در ابتدا به‌صورت غیرشرطی �
 msgid "os.close(sys.stdin.fileno())"
 msgstr "os.close(sys.stdin.fileno())"
 
-#, fuzzy
-#| msgid "in the :meth:`multiprocessing.Process._bootstrap` method --- this resulted in issues with processes-in-processes. This has been changed to::"
 msgid "in the :meth:`!multiprocessing.Process._bootstrap` method --- this resulted in issues with processes-in-processes. This has been changed to::"
-msgstr "در متد :meth:`multiprocessing.Process._bootstrap` --- این موضوع منجر به مشکلاتی در فرایندهای درون‌فرایند شد. این مورد به صورت زیر تغییر یافته است::"
+msgstr "در متد :meth:`!multiprocessing.Process._bootstrap` --- این موضوع منجر به مشکلاتی در فرایندهای درون‌فرایند شد. این مورد به صورت زیر تغییر یافته است::"
 
 msgid ""
 "sys.stdin.close()\n"
