@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-29)
+(به‌روزرسانی: 2026-12-30)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -301,7 +301,6 @@
 | library/ipaddress.po | 100.0% | 0.0% | 168 | 0 | 0 |
 | library/ipc.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/itertools.po | 100.0% | 0.0% | 200 | 0 | 0 |
-| library/json.po | 100.0% | 0.0% | 183 | 0 | 0 |
 | library/keyword.po | 100.0% | 0.0% | 7 | 0 | 0 |
 | library/language.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/locale.po | 100.0% | 0.0% | 166 | 0 | 0 |
@@ -321,7 +320,6 @@
 | library/modules.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/msilib.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/msvcrt.po | 100.0% | 0.0% | 48 | 0 | 0 |
-| library/multiprocessing.po | 100.0% | 0.0% | 623 | 0 | 0 |
 | library/multiprocessing.shared_memory.po | 100.0% | 0.0% | 56 | 0 | 0 |
 | library/netdata.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/netrc.po | 100.0% | 0.0% | 19 | 0 | 0 |
@@ -530,12 +528,14 @@
 | library/socket.po | 99.2% | 0.0% | 392 | 0 | 3 |
 | howto/asyncio.po | 99.0% | 1.0% | 104 | 1 | 0 |
 | library/asyncio-sync.po | 99.0% | 1.0% | 98 | 1 | 0 |
+| library/json.po | 98.9% | 0.5% | 182 | 1 | 1 |
 | library/test.po | 98.7% | 0.0% | 385 | 0 | 5 |
 | library/asyncio-protocol.po | 98.5% | 0.5% | 191 | 1 | 2 |
 | library/asyncio-queue.po | 98.0% | 2.0% | 48 | 1 | 0 |
 | library/glob.po | 97.8% | 2.2% | 45 | 1 | 0 |
 | library/asyncio-subprocess.po | 97.5% | 2.5% | 78 | 2 | 0 |
-| whatsnew/changelog.po | 97.4% | 0.6% | 15732 | 93 | 326 |
+| library/multiprocessing.po | 97.4% | 2.6% | 607 | 16 | 0 |
+| whatsnew/changelog.po | 97.4% | 0.6% | 15732 | 94 | 331 |
 | howto/index.po | 96.9% | 0.0% | 31 | 0 | 1 |
 | glossary.po | 96.7% | 1.6% | 495 | 8 | 9 |
 | library/asyncio-stream.po | 96.4% | 0.0% | 107 | 0 | 4 |
@@ -559,5 +559,5 @@
 | library/superseded.po | 50.0% | 50.0% | 2 | 2 | 0 |
 | library/asyncio-threading.po | 45.5% | 36.4% | 10 | 8 | 4 |
 | library/asyncio-extending.po | 21.3% | 19.1% | 10 | 9 | 28 |
-| **مجموع** | **99.0%** | **0.3%** | **90894** | **290** | **585** |
+| **مجموع** | **99.0%** | **0.3%** | **90877** | **308** | **591** |
 <!-- TRANSLATION_STATUS_END -->
