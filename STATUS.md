@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2026-12-30)
+(به‌روزرسانی: 2026-12-31)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -426,7 +426,6 @@
 | library/urllib.error.po | 100.0% | 0.0% | 14 | 0 | 0 |
 | library/urllib.parse.po | 100.0% | 0.0% | 176 | 0 | 0 |
 | library/urllib.po | 100.0% | 0.0% | 7 | 0 | 0 |
-| library/urllib.request.po | 100.0% | 0.0% | 303 | 0 | 0 |
 | library/urllib.robotparser.po | 100.0% | 0.0% | 19 | 0 | 0 |
 | library/uu.po | 100.0% | 0.0% | 4 | 0 | 0 |
 | library/uuid.po | 100.0% | 0.0% | 79 | 0 | 0 |
@@ -530,12 +529,13 @@
 | library/asyncio-sync.po | 99.0% | 1.0% | 98 | 1 | 0 |
 | library/json.po | 98.9% | 0.5% | 182 | 1 | 1 |
 | library/test.po | 98.7% | 0.0% | 385 | 0 | 5 |
+| library/urllib.request.po | 98.7% | 1.3% | 300 | 4 | 0 |
 | library/asyncio-protocol.po | 98.5% | 0.5% | 191 | 1 | 2 |
 | library/asyncio-queue.po | 98.0% | 2.0% | 48 | 1 | 0 |
 | library/glob.po | 97.8% | 2.2% | 45 | 1 | 0 |
 | library/asyncio-subprocess.po | 97.5% | 2.5% | 78 | 2 | 0 |
 | library/multiprocessing.po | 97.4% | 2.6% | 607 | 16 | 0 |
-| whatsnew/changelog.po | 97.4% | 0.6% | 15732 | 94 | 331 |
+| whatsnew/changelog.po | 97.4% | 0.6% | 15732 | 95 | 332 |
 | howto/index.po | 96.9% | 0.0% | 31 | 0 | 1 |
 | glossary.po | 96.7% | 1.6% | 495 | 8 | 9 |
 | library/asyncio-stream.po | 96.4% | 0.0% | 107 | 0 | 4 |
@@ -559,5 +559,5 @@
 | library/superseded.po | 50.0% | 50.0% | 2 | 2 | 0 |
 | library/asyncio-threading.po | 45.5% | 36.4% | 10 | 8 | 4 |
 | library/asyncio-extending.po | 21.3% | 19.1% | 10 | 9 | 28 |
-| **مجموع** | **99.0%** | **0.3%** | **90877** | **308** | **591** |
+| **مجموع** | **99.0%** | **0.3%** | **90874** | **313** | **592** |
 <!-- TRANSLATION_STATUS_END -->
