@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 04:10+0000\n"
+"POT-Creation-Date: 2027-01-01 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -60,6 +60,9 @@ msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
 
 msgid ":gh:`164748`: Preserve the :const:`~inspect.CO_METHOD` code flag on generic synchronous and asynchronous methods (defined with :pep:`695` type parameters), ensuring they receive deferred reference counting and free-threaded bytecode specialization."
+msgstr ""
+
+msgid ":gh:`164677`: Fix a crash when reinitializing :class:`!_remote_debugging.BinaryWriter` if a :meth:`~os.PathLike.__fspath__` callback closes the writer."
 msgstr ""
 
 msgid ":gh:`164370`: Fix a :exc:`SystemError` when hashing a :class:`types.GenericAlias` whose origin and argument hashes XOR to ``-1``."
@@ -156,6 +159,12 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 
 msgid "Library"
 msgstr "کتابخانه"
+
+msgid ":gh:`116738`: Fix a crash in the private :mod:`!_posixsubprocess` module on the :term:`free-threaded build` when the argument list is modified by another thread while it is being converted. :class:`subprocess.Popen` is not affected."
+msgstr ""
+
+msgid ":gh:`165099`: Restore :func:`pty.fork` on AIX and make :func:`os.login_tty` available there. Prevent the child from resuming the caller's code if terminal setup fails."
+msgstr ""
 
 msgid ":gh:`164958`: Fix :func:`locale.currency` adding an extra space after the international currency symbol when the symbol precedes the value and is separated from it by a space."
 msgstr ""
@@ -296,6 +305,9 @@ msgstr ""
 msgid ":gh:`163849`: Fix :func:`ast.unparse` producing invalid syntax for complex constants used as keys in mapping patterns in optimized ASTs."
 msgstr ":gh:`125008`: رفع مشکل تابع :func:`tokenize.untokenize` که برای آکولادهای دوتایی که پیش از آن‌ها کاراکترهای گریز خاصی آمده است، سینتکس نامعتبر تولید می‌کند."
 
+msgid ":gh:`163762`: Use the code object's first line for function definitions in Gecko profiles from :mod:`profiling.sampling`. Leave the line unknown when unavailable."
+msgstr ""
+
 msgid ":gh:`163636`: Fix :meth:`asyncio.Future.add_done_callback` and :meth:`asyncio.Task.add_done_callback` in the C implementation. An explicit ``context=None`` now behaves like omitting *context*. The current context is copied when the callback is registered, not when the future completes."
 msgstr ":gh:`163636`: رفع اشکال :meth:`asyncio.Future.add_done_callback` و :meth:`asyncio.Task.add_done_callback` در پیاده‌سازی C. یک ``context=None`` صریح اکنون مانند حذف *context* رفتار می‌کند. زمینه‌ی جاری هنگام ثبت کال‌بک کپی می‌شود، نه هنگام کامل شدن future."
 
@@ -305,12 +317,18 @@ msgstr ""
 msgid ":gh:`163645`: Fix :mod:`asyncio` proactor transports leaving the socket open and :meth:`asyncio.Server.wait_closed` hanging when :meth:`socket.socket.shutdown` fails while closing. :data:`errno.ENOTCONN` from ``shutdown()`` is now ignored, like :exc:`ConnectionResetError`."
 msgstr ":gh:`163645`: رفع اشکال ترابری‌های proactor در :mod:`asyncio` در باز گذاشتن سوکت و رفع معلق ماندن :meth:`asyncio.Server.wait_closed` هنگامی که :meth:`socket.socket.shutdown` در حین بستن شکست می‌خورد. اکنون :data:`errno.ENOTCONN` ناشی از ``shutdown()`` نادیده گرفته می‌شود، مانند :exc:`ConnectionResetError`."
 
+msgid ":gh:`163546`: Fix ``--no-summary`` in :mod:`profiling.sampling` to suppress the legend."
+msgstr ""
+
 #, fuzzy
 #| msgid ":gh:`136470`: Correct :class:`concurrent.futures.InterpreterPoolExecutor`'s default thread name."
 msgid ":gh:`163431`: Reject :class:`~concurrent.futures.InterpreterPoolExecutor` in :meth:`asyncio.loop.set_default_executor`"
 msgstr ":gh:`136470`: اصلاح نام پیش‌فرض نخ در :class:`concurrent.futures.InterpreterPoolExecutor`."
 
 msgid ":gh:`163474`: :mod:`asyncio` no longer fails to write with :exc:`ValueError` when ``os.sysconf(\"SC_IOV_MAX\")`` returns -1. It falls back to the POSIX minimum of 16."
+msgstr ""
+
+msgid ":gh:`163462`: Preserve the sampling profile format when saving a profile with :meth:`pstats.Stats.dump_stats`."
 msgstr ""
 
 #, fuzzy
@@ -321,10 +339,16 @@ msgstr ":gh:`159894`: ارتقای نسخه‌ی :pypi:`pip` بسته‌بندی
 msgid ":gh:`163287`: Fix a memory leak in :class:`io.FileIO` :meth:`~io.RawIOBase.readall` on allocation failure."
 msgstr ""
 
+msgid ":gh:`163217`: Include tasks in asyncio await cycles in async-aware stack dumps and profiles. Patch by Timofei Ivankov."
+msgstr ""
+
 msgid ":gh:`162654`: Fix use-after-free crashes in :mod:`tkinter` when the callback or the file object of a file handler is finalized while running Python code that services the Tcl event loop or deletes other file handlers, and when file handlers for the same file descriptor are created or deleted in different threads. Replacing a file handler with :meth:`!createfilehandler` now releases the previous callback and file object immediately. File handlers which were not deleted are now released at thread exit."
 msgstr ""
 
 msgid ":gh:`156360`: Fix the docstrings of the :mod:`turtle` functions generated from methods. The names of the example turtle and screen are now only removed from the example code, and no longer from the prose."
+msgstr ""
+
+msgid ":gh:`138122`: Fix empty CPU profiles in :mod:`profiling.sampling` when running 32-bit Python on Windows."
 msgstr ""
 
 msgid ":gh:`163064`: Reusing a single-use context manager created by :func:`contextlib.contextmanager` or :func:`contextlib.asynccontextmanager` now raises the documented :exc:`RuntimeError` instead of an :exc:`AttributeError`."
@@ -417,6 +441,14 @@ msgstr ""
 msgid ":gh:`159117`: Prevent deallocation of a :mod:`profiling.tracing` profiler from disabling an unrelated :func:`sys.setprofile` callback."
 msgstr ""
 
+msgid ":gh:`159175`: Fix over 100% stack presence for recursive functions in the :mod:`profiling.sampling` summary. Patch by Timofei Ivankov"
+msgstr ""
+
+#, fuzzy
+#| msgid ":gh:`159620`: Fix ``python -m asyncio ps``, ``pstree`` and async-aware :mod:`profiling.sampling` stacks stopping at asynchronous generators. Patch by Timofei Ivankov."
+msgid ":gh:`158880`: Fix ``python -m asyncio ps`` and ``pstree`` showing tasks from only one interpreter. Patch by Timofei Ivankov."
+msgstr ":gh:`159620`: رفع دستورات ``python -m asyncio ps``، ``pstree`` و پشته‌های :mod:`profiling.sampling` آگاه از ناهمگامی که در تولیدگرهای ناهمگام متوقف می‌شوند. پچ توسط Timofei Ivankov."
+
 msgid ":gh:`158406`: Fix :meth:`asyncio.loop.run_until_complete` raising :exc:`RuntimeError` when the previous call was interrupted or stopped just as its future completed. This could make :func:`asyncio.run` raise :exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and skip part of its cleanup."
 msgstr ""
 
@@ -491,6 +523,9 @@ msgid ":gh:`164135`: When cross compiling for Linux with the musl C library, use
 msgstr ""
 
 msgid ":gh:`163701`: Add the missing ``PyExpat_`` prefixes to global symbols of the bundled Expat library, fixing duplicate symbol errors when it is statically linked into a program together with another copy of libexpat. ``make smelly`` now also checks the symbols of the bundled Expat and HACL* libraries."
+msgstr ""
+
+msgid ":gh:`163596`: Fix a build failure on 32-bit macOS and with older macOS SDKs. Disable remote debugging and the :mod:`!_remote_debugging` extension when 64-bit dyld image information is unavailable."
 msgstr ""
 
 msgid ":gh:`131372`: Add a :option:`--with-build-details-suffix` configure flag to allow Linux distributions that co-install multiple versions of Python in the same tree to avoid ``build-details.json`` clashes."
