@@ -1,6 +1,6 @@
 <!-- TRANSLATION_STATUS_START -->
 ### وضعیت ترجمه فایل‌ها
-(به‌روزرسانی: 2027-01-01)
+(به‌روزرسانی: 2027-01-02)
 
 | فایل | ترجمه‌شده | مبهم | تعداد ترجمه‌شده | تعداد مبهم | تعداد ترجمه‌نشده |
 |:-----|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|
@@ -224,7 +224,6 @@
 | library/custominterp.po | 100.0% | 0.0% | 3 | 0 | 0 |
 | library/dataclasses.po | 100.0% | 0.0% | 165 | 0 | 0 |
 | library/datatypes.po | 100.0% | 0.0% | 4 | 0 | 0 |
-| library/datetime.po | 100.0% | 0.0% | 693 | 0 | 0 |
 | library/dbm.po | 100.0% | 0.0% | 132 | 0 | 0 |
 | library/debug.po | 100.0% | 0.0% | 2 | 0 | 0 |
 | library/decimal.po | 100.0% | 0.0% | 387 | 0 | 0 |
@@ -520,6 +519,7 @@
 | library/inspect.po | 99.8% | 0.0% | 436 | 0 | 1 |
 | library/threading.po | 99.7% | 0.3% | 307 | 1 | 0 |
 | library/typing.po | 99.7% | 0.3% | 858 | 3 | 0 |
+| library/datetime.po | 99.6% | 0.4% | 690 | 3 | 0 |
 | library/shutil.po | 99.5% | 0.0% | 195 | 0 | 1 |
 | howto/abi3t-migration.po | 99.4% | 0.6% | 178 | 1 | 0 |
 | library/xml.dom.po | 99.3% | 0.7% | 300 | 2 | 0 |
@@ -535,14 +535,14 @@
 | library/glob.po | 97.8% | 2.2% | 45 | 1 | 0 |
 | library/asyncio-subprocess.po | 97.5% | 2.5% | 78 | 2 | 0 |
 | library/multiprocessing.po | 97.4% | 2.6% | 607 | 16 | 0 |
-| whatsnew/changelog.po | 97.3% | 0.6% | 15732 | 96 | 342 |
+| whatsnew/changelog.po | 97.3% | 0.6% | 15732 | 97 | 346 |
 | howto/index.po | 96.9% | 0.0% | 31 | 0 | 1 |
 | glossary.po | 96.7% | 1.6% | 495 | 8 | 9 |
 | library/asyncio-stream.po | 96.4% | 0.0% | 107 | 0 | 4 |
 | library/ssl.po | 96.4% | 2.1% | 557 | 12 | 9 |
 | builtins/stdtypes.po | 96.2% | 2.1% | 1627 | 36 | 29 |
 | library/asyncio-future.po | 95.5% | 4.5% | 63 | 3 | 0 |
-| library/asyncio-eventloop.po | 95.4% | 1.8% | 419 | 8 | 12 |
+| library/asyncio-eventloop.po | 95.2% | 1.8% | 419 | 8 | 13 |
 | library/asyncio-runner.po | 95.1% | 4.9% | 39 | 2 | 0 |
 | library/asyncio-exceptions.po | 94.7% | 5.3% | 18 | 1 | 0 |
 | reference/simple_stmts.po | 94.2% | 1.0% | 295 | 3 | 15 |
@@ -559,5 +559,5 @@
 | library/superseded.po | 50.0% | 50.0% | 2 | 2 | 0 |
 | library/asyncio-threading.po | 45.5% | 36.4% | 10 | 8 | 4 |
 | library/asyncio-extending.po | 21.3% | 19.1% | 10 | 9 | 28 |
-| **مجموع** | **99.0%** | **0.3%** | **90874** | **314** | **602** |
+| **مجموع** | **99.0%** | **0.3%** | **90871** | **318** | **607** |
 <!-- TRANSLATION_STATUS_END -->
