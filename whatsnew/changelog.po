@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 04:10+0000\n"
+"POT-Creation-Date: 2027-01-02 04:10+0000\n"
 "PO-Revision-Date: 2026-12-17 06:36+0000\n"
 "Last-Translator: Hasnain <161151300+hasnain607@users.noreply.github.com>, 2026\n"
 "Language-Team: Persian (https://github.com/python/python-docs-fa/)\n"
@@ -58,6 +58,9 @@ msgstr ""
 
 msgid "Core and Builtins"
 msgstr "هسته و توکارها (Core and Builtins)"
+
+msgid ":gh:`60719`: Improve the :exc:`TypeError` message for :func:`min` and :func:`max` to clarify that they require at least one positional argument."
+msgstr ""
 
 msgid ":gh:`164748`: Preserve the :const:`~inspect.CO_METHOD` code flag on generic synchronous and asynchronous methods (defined with :pep:`695` type parameters), ensuring they receive deferred reference counting and free-threaded bytecode specialization."
 msgstr ""
@@ -160,6 +163,12 @@ msgstr ":gh:`150411`: مشکل رقابت داده را در ساخت نخ‌آ�
 msgid "Library"
 msgstr "کتابخانه"
 
+msgid ":gh:`165311`: Fix incorrect stacks for unstarted :func:`anext` tasks in ``asyncio ps`` and ``asyncio pstree``."
+msgstr ""
+
+msgid ":gh:`165043`: Fix a deadlock when :meth:`subprocess.Popen.wait` is called in a signal handler which interrupts :meth:`~subprocess.Popen.poll` or :meth:`!wait` of the same object."
+msgstr ""
+
 msgid ":gh:`116738`: Fix a crash in the private :mod:`!_posixsubprocess` module on the :term:`free-threaded build` when the argument list is modified by another thread while it is being converted. :class:`subprocess.Popen` is not affected."
 msgstr ""
 
@@ -245,6 +254,11 @@ msgstr ""
 msgid ":gh:`75261`: The recursive debugger created by the :mod:`pdb` ``debug`` command now uses raw input if the parent debugger uses it, so readline editing and completion work in it."
 msgstr ""
 
+#, fuzzy
+#| msgid ":gh:`159739`: Fix resource leaks in :mod:`ssl` when certificate conversion or key log setup fails."
+msgid ":gh:`162412`: Fix a reference leak in :mod:`ctypes` callbacks on Windows when the conversion of an argument fails."
+msgstr ":gh:`159739`: رفع نشت منابع در :mod:`ssl` هنگامی که تبدیل گواهی یا راه‌اندازی ثبت کلید با خطا مواجه می‌شود."
+
 msgid ":gh:`58993`: Fix :mod:`pdb` stopping in its own code when the program was interrupted with Ctrl-C while a breakpoint was set."
 msgstr ""
 
@@ -304,6 +318,9 @@ msgstr ""
 #| msgid ":gh:`125008`: Fix :func:`tokenize.untokenize` producing invalid syntax for double braces preceded by certain escape characters."
 msgid ":gh:`163849`: Fix :func:`ast.unparse` producing invalid syntax for complex constants used as keys in mapping patterns in optimized ASTs."
 msgstr ":gh:`125008`: رفع مشکل تابع :func:`tokenize.untokenize` که برای آکولادهای دوتایی که پیش از آن‌ها کاراکترهای گریز خاصی آمده است، سینتکس نامعتبر تولید می‌کند."
+
+msgid ":gh:`163410`: Fix a potential out-of-bounds memory access in :mod:`ctypes` when the first callback is created on Apple platforms with ARM64."
+msgstr ""
 
 msgid ":gh:`163762`: Use the code object's first line for function definitions in Gecko profiles from :mod:`profiling.sampling`. Leave the line unknown when unavailable."
 msgstr ""
